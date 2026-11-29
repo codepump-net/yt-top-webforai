@@ -215,5 +215,43 @@
     "음식 걸림",
     "삼킴곤란",
     "연하곤란"
+  ],
+  "symptom-respiratory-adult-fever": [
+    "성인 열",
+    "몸에 열이 나요"
+  ],
+  "symptom-respiratory-fever-chills-sepsis": [
+    "심한 오한",
+    "몸이 덜덜 떨려요"
+  ],
+  "symptom-respiratory-colored-sputum-antibiotics": [
+    "누런 가래",
+    "노란 가래"
+  ],
+  "symptom-respiratory-blood-streaked-sputum": [
+    "피가래",
+    "가래에 핏줄"
+  ],
+  "symptom-respiratory-hemoptysis-emergency": [
+    "피를 기침",
+    "피가 계속 나와요"
+  ],
+  "symptom-respiratory-pleuritic-chest-pain": [
+    "숨쉴 때 가슴통증",
+    "숨 쉴 때 가슴 통증"
+  ],
+  "symptom-respiratory-wheezing-asthma-copd": [
+    "쌕쌕거림",
+    "천명음"
+  ],
+  "symptom-respiratory-low-oxygen-saturation": [
+    "산소포화도",
+    "산소 포화도",
+    "SpO₂"
+  ],
+  "symptom-respiratory-persistent-cough-tuberculosis": [
+    "밤에 땀",
+    "식은땀과 기침",
+    "야간 발한"
   ]
 }

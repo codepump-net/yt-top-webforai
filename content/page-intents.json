@@ -67,7 +67,7 @@
   {
     "id": "chronic-cough",
     "path": "/conditions/chronic-cough/",
-    "patientNeed": "지속 기간·가래·발열·숨참 등 기침의 단서를 알고 X선·폐기능검사의 역할을 이해한다."
+    "patientNeed": "기침이 오래가면 복용약과 생활환경, 흉부 X선·폐기능검사, 치료 후 변화를 바탕으로 어떻게 원인을 좁히는지 이해한다."
   },
   {
     "id": "heart-disease",
@@ -262,12 +262,12 @@
   {
     "id": "influenza",
     "path": "/conditions/influenza/",
-    "patientNeed": "독감 의심 증상, 신속항원·PCR의 차이와 음성 결과 해석, 치료가 중요한 시점을 이해한다."
+    "patientNeed": "갑자기 열과 몸살이 생겼을 때 독감 검사의 적절한 시점과 음성 결과의 한계, 고위험군의 항바이러스 치료 시점을 이해한다."
   },
   {
     "id": "covid-19",
     "path": "/conditions/covid-19/",
-    "patientNeed": "코로나 검사 선택과 고위험군 치료 평가, 팍스로비드의 약 상호작용·신장기능별 처방 조건을 이해한다."
+    "patientNeed": "코로나19가 의심될 때 음성 결과 뒤 재검 시점, 증상 시작일과 복용약·신장기능에 따라 치료제를 선택하는 과정을 이해한다."
   },
   {
     "id": "orafang-preparation",
@@ -512,7 +512,7 @@
   {
     "id": "neck-lump",
     "path": "/conditions/thyroid-carotid-neck/neck-lump/",
-    "patientNeed": "목 멍울의 위치·변화·동반 증상을 정리하고 초음파와 추가 조직검사 의뢰의 이유를 알아본다."
+    "patientNeed": "성인의 목에 멍울이 만져질 때 지속 기간·감염력·크기 변화를 어떻게 살피고 초음파·세침흡인·조직검사를 선택하는지 이해한다."
   },
   {
     "id": "kidney-disease",
@@ -793,5 +793,65 @@
     "id": "symptom-gi-change-in-bowel-habits",
     "path": "/symptoms/gi/change-in-bowel-habits/",
     "patientNeed": "변 굵기나 배변 습관 변화가 이어질 때 출혈·빈혈 등 동반 증상과 이전 검사 결과를 바탕으로 대장내시경 필요성을 파악한다."
+  },
+  {
+    "id": "symptom-respiratory-adult-fever",
+    "path": "/symptoms/respiratory/adult-fever/",
+    "patientNeed": "성인이 열이 날 때 집에서 지켜볼 수 있는 조건과 당일 진료나 응급 평가가 필요한 변화를 확인한다."
+  },
+  {
+    "id": "symptom-respiratory-fever-chills-sepsis",
+    "path": "/symptoms/respiratory/fever-chills-sepsis/",
+    "patientNeed": "심하게 떨리는 오한이 있을 때 호흡·의식·소변량의 변화로 위험 신호를 알아보고, 응급실에서는 어떤 평가를 하는지 이해한다."
+  },
+  {
+    "id": "symptom-respiratory-acute-cough",
+    "path": "/symptoms/respiratory/acute-cough/",
+    "patientNeed": "기침이 시작된 뒤 열이나 가래, 숨참이 어떻게 변하는지에 따라 바이러스 검사와 흉부 X선이 언제 필요한지 이해한다."
+  },
+  {
+    "id": "symptom-respiratory-colored-sputum-antibiotics",
+    "path": "/symptoms/respiratory/colored-sputum-antibiotics/",
+    "patientNeed": "가래가 누렇거나 초록빛일 때 폐렴이나 기존 폐질환의 악화를 어떤 단서로 확인하고, 항생제 필요성을 어떻게 판단하는지 이해한다."
+  },
+  {
+    "id": "symptom-respiratory-blood-streaked-sputum",
+    "path": "/symptoms/respiratory/blood-streaked-sputum/",
+    "patientNeed": "가래에 피가 보일 때 코·입안 출혈, 객혈과 토혈을 구분하는 단서와 소량이어도 진료받아야 하는 이유를 확인한다."
+  },
+  {
+    "id": "symptom-respiratory-hemoptysis-emergency",
+    "path": "/symptoms/respiratory/hemoptysis-emergency/",
+    "patientNeed": "기침할 때 피가 나오는 경우, 출혈의 경과와 호흡 상태로 응급 도움을 요청할 때와 병원에서 출혈을 확인하는 과정을 이해한다."
+  },
+  {
+    "id": "symptom-respiratory-pleuritic-chest-pain",
+    "path": "/symptoms/respiratory/pleuritic-chest-pain/",
+    "patientNeed": "숨을 들이쉬거나 기침할 때 가슴이 아프면 폐·심장 원인을 어떻게 살피는지, 갑작스러운 숨참이나 실신에 어떻게 대처할지 확인한다."
+  },
+  {
+    "id": "symptom-respiratory-wheezing-asthma-copd",
+    "path": "/symptoms/respiratory/wheezing-asthma-copd/",
+    "patientNeed": "쌕쌕거림이 반복될 때 천식과 만성폐쇄성폐질환을 구분하는 단서, 폐기능검사와 기관지확장제 반응의 의미를 이해한다."
+  },
+  {
+    "id": "symptom-respiratory-low-oxygen-saturation",
+    "path": "/symptoms/respiratory/low-oxygen-saturation/",
+    "patientNeed": "가정에서 잰 산소포화도가 평소보다 낮을 때 다시 측정할 수 있는 조건과 수치에 관계없이 즉시 도움을 요청할 증상을 확인한다."
+  },
+  {
+    "id": "symptom-respiratory-sore-throat-fever",
+    "path": "/symptoms/respiratory/sore-throat-fever/",
+    "patientNeed": "목이 아프고 열이 날 때 바이러스 검사와 연쇄구균 검사의 차이, 침을 삼키기 어렵거나 목이 붓는 경우의 대처를 확인한다."
+  },
+  {
+    "id": "symptom-respiratory-cough-sputum-dyspnea",
+    "path": "/symptoms/respiratory/cough-sputum-dyspnea/",
+    "patientNeed": "기침·가래·숨참이 겹칠 때 폐렴·천식·심부전의 단서와 흉부 X선, 폐기능검사, 심장검사의 역할을 이해한다."
+  },
+  {
+    "id": "symptom-respiratory-persistent-cough-tuberculosis",
+    "path": "/symptoms/respiratory/persistent-cough-tuberculosis/",
+    "patientNeed": "오래가는 기침에 야간 발한이나 체중 감소가 동반될 때 흉부 X선과 객담검사가 필요한 이유, 진료 전에 알릴 사항을 확인한다."
   }
 ]

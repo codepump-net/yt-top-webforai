@@ -43,7 +43,24 @@ const symptomMembers = {
     'liver-disease',
   ],
   'kidney-urinary': ['symptom-gi-flank-pain'],
-  'respiratory-infection': ['chronic-cough'],
+  'respiratory-infection': [
+    'symptom-respiratory-adult-fever',
+    'symptom-respiratory-fever-chills-sepsis',
+    'symptom-respiratory-acute-cough',
+    'chronic-cough',
+    'symptom-respiratory-colored-sputum-antibiotics',
+    'symptom-respiratory-blood-streaked-sputum',
+    'symptom-respiratory-hemoptysis-emergency',
+    'symptom-respiratory-pleuritic-chest-pain',
+    'symptom-respiratory-wheezing-asthma-copd',
+    'symptom-respiratory-low-oxygen-saturation',
+    'symptom-respiratory-sore-throat-fever',
+    'influenza',
+    'covid-19',
+    'symptom-respiratory-cough-sputum-dyspnea',
+    'symptom-respiratory-persistent-cough-tuberculosis',
+    'neck-lump',
+  ],
   'cancer-treatment': ['cancer-treatment-symptoms', 'fever-during-cancer-treatment'],
 };
 const diseaseMembers = {
@@ -243,8 +260,8 @@ export function guideRole(id) {
     ].includes(id)
   )
     return '관련 해설';
-  if (hubIds('symptoms').includes(id)) return '증상 안내';
   if (hubIds('diseases').includes(id)) return '질환 안내';
+  if (hubIds('symptoms').includes(id)) return '증상 안내';
   return undefined;
 }
 export function sectionId(page) {
@@ -253,7 +270,7 @@ export function sectionId(page) {
     return 'cancer-support';
   if (page.path.startsWith('/notices/')) return 'notices';
   if (page.path.startsWith('/diseases/')) return 'diseases';
-  if (page.id === 'liver-disease') return 'conditions';
+  if (['liver-disease', 'influenza', 'covid-19', 'neck-lump'].includes(page.id)) return 'conditions';
   if (hubIds('symptoms').includes(page.id)) return 'symptoms';
   if (
     ['health', 'preparation', 'heart-test-differences'].includes(page.id) ||

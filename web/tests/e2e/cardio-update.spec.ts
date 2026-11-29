@@ -29,7 +29,10 @@ test('category aliases, actual counts and an empty symptom category work', async
     page.getByRole('heading', { name: '이 분야에 등록된 안내가 없습니다.' }),
   ).toBeVisible();
   await page.getByRole('button', { name: '전체 목록 보기' }).click();
-  await expect(page.locator('.result-card')).toHaveCount(49);
+  await expect(page.locator('.result-card')).toHaveCount(64);
+  await page.getByRole('button', { name: '호흡기·감염 16개', exact: true }).click();
+  await expect(page.locator('.result-card')).toHaveCount(16);
+  await expect(page.locator('.result-card[href$="/conditions/influenza/"]')).toBeVisible();
 });
 
 test('site search includes the introductory definition of a disease', async ({ page }) => {
