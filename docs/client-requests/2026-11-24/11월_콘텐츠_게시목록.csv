@@ -1,0 +1,25 @@
+﻿번호,구분,ID,URL,제목,상태,레퍼런스수
+1,심장·혈관,symptom-cardio-chest-pressure-sweating,/symptoms/cardio/chest-pressure-sweating/,"가슴이 조이고 식은땀이 날 때, 내과로 가도 될까요?",review/pending,6
+2,심장·혈관,symptom-cardio-chest-tightness-causes,/symptoms/cardio/chest-tightness-causes/,가슴이 답답할 때 심장·폐·위식도 원인을 어떻게 구분하나요?,review/pending,6
+3,심장·혈관,symptom-cardio-epigastric-pain-heart,/symptoms/cardio/epigastric-pain-heart/,명치 통증이 위염이 아니라 심장 문제일 수 있나요?,review/pending,6
+4,심장·혈관,symptom-cardio-exertional-chest-pain,/symptoms/cardio/exertional-chest-pain/,운동할 때 가슴통증이 생기면 협심증 검사부터 해야 하나요?,review/pending,6
+5,심장·혈관,symptom-cardio-recurrent-palpitations-normal-ecg,/symptoms/cardio/recurrent-palpitations-normal-ecg/,두근거림이 반복되는데 심전도는 정상입니다. 부정맥이 아닌가요?,review/pending,6
+6,심장·혈관,symptom-cardio-irregular-skipped-heartbeat,/symptoms/cardio/irregular-skipped-heartbeat/,"맥박이 불규칙하고 건너뛰는 느낌, 심방세동이나 조기수축일까요?",review/pending,6
+7,심장·혈관,symptom-cardio-rapid-heart-rate,/symptoms/cardio/rapid-heart-rate/,맥박이 빠를 때 단순 긴장인지 위험한 빈맥인지 확인하는 법,review/pending,6
+8,심장·혈관,symptom-cardio-slow-heart-rate-dizziness,/symptoms/cardio/slow-heart-rate-dizziness/,맥박이 느리고 어지러울 때 약 때문인지 심장 문제인지,review/pending,6
+9,심장·혈관,symptom-cardio-presyncope-cardiac-evaluation,/symptoms/cardio/presyncope-cardiac-evaluation/,"어지럽고 쓰러질 것 같은 느낌, 심장검사가 필요한 경우는?",review/pending,6
+10,심장·혈관,symptom-cardio-syncope-emergency,/symptoms/cardio/syncope-emergency/,"실신했을 때 어떤 검사와 치료가 필요하며, 언제 응급실로 가야 하나요?",review/pending,6
+11,심장·혈관,symptom-cardio-exertional-dyspnea,/symptoms/cardio/exertional-dyspnea/,조금만 걸어도 숨이 찰 때 심장·폐·빈혈을 어떻게 구분하나요?,review/pending,6
+12,심장·혈관,symptom-cardio-orthopnea-leg-edema,/symptoms/cardio/orthopnea-leg-edema/,누우면 숨이 차고 다리가 붓습니다. 심부전을 의심해야 하나요?,review/pending,6
+13,심장·혈관,symptom-cardio-leg-edema-dyspnea,/symptoms/cardio/leg-edema-dyspnea/,"다리가 붓고 숨이 찰 때, 응급 신호와 심장·신장·간 평가",review/pending,6
+14,심장·혈관,symptom-cardio-rapid-weight-gain-edema,/symptoms/cardio/rapid-weight-gain-edema/,갑자기 체중이 늘고 붓는다면 지방보다 체액을 먼저 확인해야 하나요?,review/pending,6
+15,심장·혈관,symptom-cardio-fatigue-exercise-intolerance,/symptoms/cardio/fatigue-exercise-intolerance/,쉽게 지치고 운동능력이 떨어질 때 심장·빈혈·갑상선을 확인하는 이유,review/pending,6
+16,심장·혈관,symptom-cardio-blood-pressure-180,/symptoms/cardio/blood-pressure-180/,혈압이 180 이상이면 모두 응급실로 가야 하나요? 언제 응급실로 가야 하나요?,review/pending,6
+17,심장·혈관,symptom-cardio-orthostatic-dizziness-low-bp,/symptoms/cardio/orthostatic-dizziness-low-bp/,혈압이 낮고 일어설 때 어지러운 원인과 약 조정이 필요한 경우,review/pending,6
+18,심장·혈관,symptom-cardio-valve-regurgitation-follow-up,/symptoms/cardio/valve-regurgitation-follow-up/,심장 판막질환이 발견되었을 때: 4개 판막별 관리·추적검사·시술 시점,review/pending,6
+19,심장·혈관,symptom-cardio-family-history-heart-disease,/symptoms/cardio/family-history-heart-disease/,부모님이 심장병이면 자녀는 어떤 검사와 위험인자 관리를 해야 하나요?,review/pending,6
+20,심장·혈관,symptom-cardio-radiating-chest-pain-119,/symptoms/cardio/radiating-chest-pain-119/,가슴통증이 등·턱·팔로 퍼질 때 즉시 119에 연락해야 하는 경우,review/pending,6
+21,호흡기·감염,symptom-respiratory-chronic-cough-evaluation,/symptoms/respiratory-infection/chronic-cough-evaluation/,기침이 오래갈 때 무엇을 확인하나요?,review/pending,6
+22,속쓰림·소화불량·급만성 복통,symptom-digestive-acute-abdominal-pain-evaluation,/symptoms/digestive-abdominal/acute-abdominal-pain-evaluation/,급성 복통 시 어떻게 검사하고 치료해야 하나요?,review/pending,6
+23,암 치료 중 증상,symptom-cancer-treatment-fever,/symptoms/cancer-treatment/fever-during-chemotherapy/,항암치료 중 열이 날 때,review/pending,6
+24,암과 가족력,disease-cancer-prevention-lifestyle,/diseases/cancer-family-history/cancer-prevention-lifestyle/,일상생활에서 암을 예방하기 위한 생활 수칙,review/pending,8
