@@ -253,5 +253,69 @@
     "밤에 땀",
     "식은땀과 기침",
     "야간 발한"
+  ],
+  "fever-during-cancer-treatment": [
+    "항암 열",
+    "항암 38도"
+  ],
+  "symptom-cancer-chills-sore-throat": [
+    "항암 오한",
+    "항암 목아픔"
+  ],
+  "symptom-cancer-persistent-vomiting": [
+    "항암 구토",
+    "항암 후 토함"
+  ],
+  "symptom-cancer-diarrhea": [
+    "항암 설사",
+    "면역항암제 설사"
+  ],
+  "symptom-cancer-bloody-stool-abdominal-pain": [
+    "항암 혈변",
+    "항암 복통"
+  ],
+  "symptom-cancer-cough-shortness-of-breath": [
+    "항암 숨참",
+    "항암 마른기침"
+  ],
+  "symptom-cancer-severe-fatigue": [
+    "항암 피로",
+    "항암 기력저하"
+  ],
+  "symptom-cancer-dehydration": [
+    "항암 탈수",
+    "항암 식사량 감소"
+  ],
+  "symptom-cancer-constipation-bloating": [
+    "항암 변비",
+    "항암 복부팽만"
+  ],
+  "symptom-cancer-peripheral-neuropathy": [
+    "항암 손발저림",
+    "항암 손끝 저림"
+  ],
+  "symptom-cancer-hand-foot-syndrome": [
+    "항암 손발 물집",
+    "손발증후군"
+  ],
+  "symptom-cancer-rash-itching": [
+    "항암 발진",
+    "항암 가려움"
+  ],
+  "symptom-cancer-oral-mucositis": [
+    "항암 구내염",
+    "항암 입안 헐음"
+  ],
+  "symptom-cancer-port-redness-pain": [
+    "케모포트 통증",
+    "케모포트 발적"
+  ],
+  "symptom-cancer-gcsf-bone-pain": [
+    "백혈구 주사 통증",
+    "백혈구 주사 후 골통"
+  ],
+  "symptom-cancer-back-pain-leg-weakness": [
+    "암환자 등통증",
+    "항암 다리 힘 빠짐"
   ]
 }

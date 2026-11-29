@@ -72,5 +72,9 @@ test('new preparations are discoverable from the examination and local search', 
   await expect(page.locator('h1')).toContainText('플렌뷰');
   await expect(page.locator('.content-steps').first()).toContainText('500mL');
   await page.goto(url('/search/?q=' + encodeURIComponent('후버바늘')));
-  await expect(page.locator('.result-card').first()).toContainText(/암|지지/);
+  await expect(page.locator('.result-card').first()).toHaveAttribute(
+    'href',
+    manifest.basePath + '/symptoms/cancer/port-redness-pain/',
+  );
+  await expect(page.locator('.result-card[href$="/services/cancer-support/"]')).toBeVisible();
 });

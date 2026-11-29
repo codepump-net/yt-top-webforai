@@ -61,7 +61,11 @@ const symptomMembers = {
     'symptom-respiratory-persistent-cough-tuberculosis',
     'neck-lump',
   ],
-  'cancer-treatment': ['cancer-treatment-symptoms', 'fever-during-cancer-treatment'],
+  'cancer-treatment': [
+    'cancer-treatment-symptoms',
+    'fever-during-cancer-treatment',
+    ...pages.filter((page) => page.path.startsWith('/symptoms/cancer/')).map((page) => page.id),
+  ],
 };
 const diseaseMembers = {
   digestive: ['gallstones', 'liver-disease', 'colon-polyp-followup'],

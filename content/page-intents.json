@@ -237,7 +237,7 @@
   {
     "id": "fever-during-cancer-treatment",
     "path": "/health/fever-during-cancer-treatment/",
-    "patientNeed": "항암 중 38도 열이 날 때 호중구감소 감염 가능성을 알고 담당팀 연락·응급진료 행동을 한다."
+    "patientNeed": "항암치료 중 38℃ 이상 발열을 확인하면 치료팀에 즉시 연락하고 응급실이나 119가 필요한 신호를 구분한다."
   },
   {
     "id": "cancer-treatment-symptoms",
@@ -853,5 +853,80 @@
     "id": "symptom-respiratory-persistent-cough-tuberculosis",
     "path": "/symptoms/respiratory/persistent-cough-tuberculosis/",
     "patientNeed": "오래가는 기침에 야간 발한이나 체중 감소가 동반될 때 흉부 X선과 객담검사가 필요한 이유, 진료 전에 알릴 사항을 확인한다."
+  },
+  {
+    "id": "symptom-cancer-chills-sore-throat",
+    "path": "/symptoms/cancer/chills-sore-throat/",
+    "patientNeed": "항암치료 뒤 오한이나 인후통이 생겼을 때 열이 높지 않아도 신속히 알려야 하는 변화를 파악한다."
+  },
+  {
+    "id": "symptom-cancer-persistent-vomiting",
+    "path": "/symptoms/cancer/persistent-vomiting/",
+    "patientNeed": "반복 구토로 물과 약을 유지하지 못할 때 수액 외에 확인할 원인과 당일 연락·응급 평가 기준을 이해한다."
+  },
+  {
+    "id": "symptom-cancer-diarrhea",
+    "path": "/symptoms/cancer/diarrhea/",
+    "patientNeed": "항암치료 중 설사가 생겼을 때 배변 횟수와 동반 증상을 기록하고 지사제 사용 전 치료팀에 알릴 변화를 확인한다."
+  },
+  {
+    "id": "symptom-cancer-bloody-stool-abdominal-pain",
+    "path": "/symptoms/cancer/bloody-stool-abdominal-pain/",
+    "patientNeed": "항암치료 중 혈변과 복통이 있을 때 출혈 양상과 전신 상태에 따라 치료팀 연락 또는 응급실 이용을 결정한다."
+  },
+  {
+    "id": "symptom-cancer-cough-shortness-of-breath",
+    "path": "/symptoms/cancer/cough-shortness-of-breath/",
+    "patientNeed": "새 기침과 숨참이 생겼을 때 치료팀에 당일 알려야 할 변화와 119가 필요한 호흡 이상을 구분한다."
+  },
+  {
+    "id": "symptom-cancer-severe-fatigue",
+    "path": "/symptoms/cancer/severe-fatigue/",
+    "patientNeed": "항암치료 중 심해진 피로를 진료에서 어떻게 설명하고 빈혈·내분비 이상 등 어떤 원인을 확인하는지 이해한다."
+  },
+  {
+    "id": "symptom-cancer-dehydration",
+    "path": "/symptoms/cancer/dehydration/",
+    "patientNeed": "암 치료 중 식사량이 줄 때 탈수와 영양 문제를 구분하고 수액의 이득·위험과 진료 시점을 확인한다."
+  },
+  {
+    "id": "symptom-cancer-constipation-bloating",
+    "path": "/symptoms/cancer/constipation-bloating/",
+    "patientNeed": "항암치료 중 변비와 팽만이 심해질 때 하제·관장을 추가하기 전 장폐색을 평가해야 할 신호를 알아본다."
+  },
+  {
+    "id": "symptom-cancer-peripheral-neuropathy",
+    "path": "/symptoms/cancer/peripheral-neuropathy/",
+    "patientNeed": "손발 감각이나 보행이 달라질 때 치료팀과 약제 조정을 상의할 시점과 응급 신경 증상을 구분한다."
+  },
+  {
+    "id": "symptom-cancer-hand-foot-syndrome",
+    "path": "/symptoms/cancer/hand-foot-syndrome/",
+    "patientNeed": "항암제 복용 중 손발바닥 통증·물집이 일상에 미치는 영향을 살피고 약제별로 치료팀에 연락할 때를 확인한다."
+  },
+  {
+    "id": "symptom-cancer-rash-itching",
+    "path": "/symptoms/cancer/rash-itching/",
+    "patientNeed": "항암치료 중 발진을 집에서 관찰할 수 있는 범위와 물집·점막 상처 등 응급 평가가 필요한 변화를 구분한다."
+  },
+  {
+    "id": "symptom-cancer-oral-mucositis",
+    "path": "/symptoms/cancer/oral-mucositis/",
+    "patientNeed": "구내염이 있을 때 입안을 관리하고 섭취·출혈·삼킴 상태에 따라 당일 연락과 응급 평가가 필요한 경우를 판단한다."
+  },
+  {
+    "id": "symptom-cancer-port-redness-pain",
+    "path": "/symptoms/cancer/port-redness-pain/",
+    "patientNeed": "케모포트 주변 발적·통증이나 발열을 언제 알릴지 확인하고 후버바늘 처치와 포트 기기 제거를 구분한다."
+  },
+  {
+    "id": "symptom-cancer-gcsf-bone-pain",
+    "path": "/symptoms/cancer/gcsf-bone-pain/",
+    "patientNeed": "백혈구 증가 주사 뒤 뼈 통증이 있을 때 예상되는 경과와 감염 등 다른 원인을 확인할 위험 신호를 구분한다."
+  },
+  {
+    "id": "symptom-cancer-back-pain-leg-weakness",
+    "path": "/symptoms/cancer/back-pain-leg-weakness/",
+    "patientNeed": "암 진단력이 있는 사람이 새 등통증과 다리 힘 빠짐을 겪을 때 응급 평가가 필요한 이유와 안전한 이동 방법을 이해한다."
   }
 ]

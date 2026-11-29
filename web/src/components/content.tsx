@@ -543,6 +543,7 @@ function articleText(text: string, page: Page) {
   return text.split(/(\*\*[^*]+\*\*|\[[\d, –-]+\])/g).map((part, i) => {
     if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
     if (!/^\[[\d, –-]+\]$/.test(part)) return part;
+    const separator = part.includes(', ') ? ', ' : ',';
     const numbers = part
       .slice(1, -1)
       .split(',')
@@ -555,7 +556,7 @@ function articleText(text: string, page: Page) {
         [
         {numbers.map((number, index) => (
           <span key={number}>
-            {index > 0 && ', '}
+            {index > 0 && separator}
             <a href={`#ref-${number}`} aria-label={`참고문헌 ${number}번`}>
               {number}
             </a>
@@ -668,7 +669,7 @@ function BodyBlocks({ page }: { page: Page }) {
                   <span>Q.</span>
                   {q.question}
                 </summary>
-                <p>{q.answer}</p>
+                <p>{articleText(q.answer, page)}</p>
                 <AnswerSources page={page} ids={q.sourceIds} />
                 <ContextLinks links={q.links} />
               </details>
