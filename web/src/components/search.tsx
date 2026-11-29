@@ -1,11 +1,12 @@
 'use client';
-import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, Search as SearchIcon } from 'lucide-react';
 
 export type SearchItem = {
   title: string;
   description: string;
   category: string;
+  categories?: string[];
   url: string;
   text: string;
   headings?: string;
@@ -14,6 +15,8 @@ export type SearchItem = {
   external?: boolean;
   aliases?: string;
 };
+const inCategory = (item: SearchItem, category: string) =>
+  category === '전체' || (item.categories ?? [item.category]).includes(category);
 const subscribeToUrl = (callback: () => void) => {
   window.addEventListener('popstate', callback);
   window.addEventListener('hashchange', callback);
@@ -37,6 +40,7 @@ export function Search({
   categories: orderedCategories,
   idlePrompt = false,
   sitemapUrl,
+  fullTextIndexUrl,
 }: {
   items: SearchItem[];
   label?: string;
@@ -45,10 +49,29 @@ export function Search({
   categories?: string[];
   idlePrompt?: boolean;
   sitemapUrl?: string;
+  fullTextIndexUrl?: string;
 }) {
   const initialQuery = useSyncExternalStore(subscribeToUrl, queryFromUrl, emptyQuery);
   const [editedQuery, setQuery] = useState<string | null>(null);
   const query = editedQuery ?? initialQuery;
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [indexTexts, setIndexTexts] = useState<Map<string, string> | null>(null);
+  const [indexFailed, setIndexFailed] = useState(false);
+  const needsIndex = searchFocused || Boolean(query.trim());
+  useEffect(() => {
+    if (!fullTextIndexUrl || !needsIndex) return;
+    const controller = new AbortController();
+    fetch(fullTextIndexUrl, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json() as Promise<SearchItem[]>;
+      })
+      .then((index) => setIndexTexts(new Map(index.map((item) => [item.url, item.text]))))
+      .catch(() => {
+        if (!controller.signal.aborted) setIndexFailed(true);
+      });
+    return () => controller.abort();
+  }, [fullTextIndexUrl, needsIndex]);
   const [category, setCategory] = useState('전체');
   const [showAll, setShowAll] = useState(false);
   const waiting = idlePrompt && !query.trim() && category === '전체' && !showAll;
@@ -60,7 +83,7 @@ export function Search({
       value.normalize('NFKC').toLocaleLowerCase('ko').trim().replace(/\s+/g, ' ');
     const phrase = normalize(query);
     const words = phrase.split(' ').filter(Boolean);
-    const candidates = items.filter((p) => category === '전체' || p.category === category);
+    const candidates = items.filter((p) => inCategory(p, category));
     if (!words.length)
       return alphabetical
         ? candidates.sort((a, b) => a.title.localeCompare(b.title, 'ko'))
@@ -69,10 +92,14 @@ export function Search({
       .map((item) => {
         const title = normalize(item.title),
           description = normalize(item.description);
-        const text = normalize(item.text);
+        const text = normalize(indexTexts?.get(item.url) ?? item.text);
         const headings = normalize(item.headings ?? '');
         const terms = normalize(`${item.category} ${item.aliases ?? ''}`);
-        if (!words.every((word) => `${title} ${description} ${text} ${terms}`.includes(word)))
+        if (
+          !words.every((word) =>
+            `${title} ${description} ${headings} ${text} ${terms}`.includes(word),
+          )
+        )
           return null;
         let score = 0;
         if (phrase) {
@@ -107,7 +134,7 @@ export function Search({
           b.score - a.score || (alphabetical ? a.item.title.localeCompare(b.item.title, 'ko') : 0),
       )
       .map(({ item }) => item);
-  }, [items, query, category, alphabetical, waiting]);
+  }, [items, query, category, alphabetical, waiting, indexTexts]);
   return (
     <div className={`search-widget ${alphabetical ? 'encyclopedia-search' : ''}`}>
       <label className="search-label" htmlFor="site-query">
@@ -120,6 +147,7 @@ export function Search({
           id="site-query"
           type="search"
           value={query}
+          onFocus={() => setSearchFocused(true)}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={
             alphabetical ? '증상이나 질환 이름을 입력하세요' : '예: 심장초음파, 내시경, 진료시간'
@@ -143,7 +171,7 @@ export function Search({
             >
               {c}{' '}
               <span className="filter-count">
-                {c === '전체' ? items.length : items.filter((p) => p.category === c).length}개
+                {c === '전체' ? items.length : items.filter((p) => inCategory(p, c)).length}개
               </span>
             </button>
           ))}
@@ -179,6 +207,13 @@ export function Search({
           전체 페이지에서 찾기
         </a>
       )}
+      {fullTextIndexUrl && query.trim() && !indexTexts && (
+        <p className="small" role="status">
+          {indexFailed
+            ? '본문 검색을 불러오지 못했습니다. 제목과 증상 이름으로 안내를 찾을 수 있습니다.'
+            : '본문에서도 검색하고 있습니다.'}
+        </p>
+      )}
       <div className="search-results library-grid">
         {!waiting &&
           results.map((p) => (
@@ -191,7 +226,7 @@ export function Search({
             >
               <div>
                 <span className="eyebrow">
-                  {p.category}
+                  {category === '전체' ? p.category : category}
                   {p.guideRole ? ` · ${p.guideRole}` : ''}
                 </span>
                 <h2>{p.title}</h2>
@@ -206,28 +241,30 @@ export function Search({
             </a>
           ))}
       </div>
-      {!waiting && results.length === 0 && (
-        <div className="empty-state">
-          <h2>{query.trim() ? '검색 결과가 없습니다.' : '이 분야에 등록된 안내가 없습니다.'}</h2>
-          <p>
-            {query.trim()
-              ? '다른 검사 이름이나 짧은 단어로 검색해 주세요.'
-              : '전체 목록에서 다른 증상·질환 안내를 살펴보세요.'}
-          </p>
-          <button
-            className="button secondary"
-            type="button"
-            onClick={() => {
-              setQuery('');
-              setCategory('전체');
-              setShowAll(true);
-              input.current?.focus();
-            }}
-          >
-            전체 목록 보기
-          </button>
-        </div>
-      )}
+      {!waiting &&
+        results.length === 0 &&
+        (!fullTextIndexUrl || !query.trim() || indexTexts || indexFailed) && (
+          <div className="empty-state">
+            <h2>{query.trim() ? '검색 결과가 없습니다.' : '이 분야에 등록된 안내가 없습니다.'}</h2>
+            <p>
+              {query.trim()
+                ? '다른 검사 이름이나 짧은 단어로 검색해 주세요.'
+                : '전체 목록에서 다른 증상·질환 안내를 살펴보세요.'}
+            </p>
+            <button
+              className="button secondary"
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setCategory('전체');
+                setShowAll(true);
+                input.current?.focus();
+              }}
+            >
+              전체 목록 보기
+            </button>
+          </div>
+        )}
     </div>
   );
 }

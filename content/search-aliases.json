@@ -179,5 +179,41 @@
     "왼팔 가슴통증",
     "턱으로 퍼짐",
     "등 가슴 통증"
+  ],
+  "symptom-gi-right-lower-abdominal-pain": [
+    "맹장",
+    "맹장염",
+    "오른쪽아랫배"
+  ],
+  "symptom-gi-flank-pain": [
+    "옆구리",
+    "결석"
+  ],
+  "symptom-gi-persistent-diarrhea": [
+    "물설사"
+  ],
+  "symptom-gi-rectal-bleeding": [
+    "피똥",
+    "피변",
+    "선홍색변"
+  ],
+  "symptom-gi-black-stool": [
+    "흑변",
+    "짜장색변",
+    "짜장색 변"
+  ],
+  "symptom-gi-vomiting-blood": [
+    "피토함",
+    "커피색구토"
+  ],
+  "symptom-gi-jaundice": [
+    "눈 흰자 노랗게",
+    "눈흰자",
+    "황달"
+  ],
+  "symptom-gi-dysphagia": [
+    "음식 걸림",
+    "삼킴곤란",
+    "연하곤란"
   ]
 }

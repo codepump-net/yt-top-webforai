@@ -16,15 +16,20 @@ test('category aliases, actual counts and an empty symptom category work', async
   await expect(page.locator('.result-count')).toHaveText('심장·혈관 · “심장혈관” 검색 결과 20개');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.goto(url('/symptoms/'));
-  await expect(page.locator('.filter-row button')).toHaveCount(8);
-  await page.getByRole('button', { name: '신장 0개', exact: true }).click();
+  await expect(page.locator('.filter-row button')).toHaveCount(9);
+  await page.getByRole('button', { name: '신장 1개', exact: true }).click();
+  await expect(page.locator('.result-card')).toHaveAttribute(
+    'href',
+    manifest.basePath + '/symptoms/gi/flank-pain/',
+  );
+  await page.getByRole('button', { name: '당뇨·갑상선·고지혈증 0개', exact: true }).click();
   await expect(page.locator('.result-card')).toHaveCount(0);
-  await expect(page.locator('.result-count')).toHaveText('신장 · 0개');
+  await expect(page.locator('.result-count')).toHaveText('당뇨·갑상선·고지혈증 · 0개');
   await expect(
     page.getByRole('heading', { name: '이 분야에 등록된 안내가 없습니다.' }),
   ).toBeVisible();
   await page.getByRole('button', { name: '전체 목록 보기' }).click();
-  await expect(page.locator('.result-card')).toHaveCount(25);
+  await expect(page.locator('.result-card')).toHaveCount(49);
 });
 
 test('site search includes the introductory definition of a disease', async ({ page }) => {

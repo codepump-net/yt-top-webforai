@@ -247,7 +247,7 @@
   {
     "id": "abdominal-pain",
     "path": "/conditions/abdominal-pain/",
-    "patientNeed": "급성 복통의 위치와 동반 증상별로 응급수술·입원이 필요한 신호와 본원 초음파 평가를 이해한다."
+    "patientNeed": "복통이 갑자기 시작됐을 때 응급실로 가야 할 변화와 진찰·혈액검사·초음파·CT로 확인하는 내용을 이해한다."
   },
   {
     "id": "respiratory-infections",
@@ -312,7 +312,7 @@
   {
     "id": "liver-disease",
     "path": "/conditions/liver-disease/",
-    "patientNeed": "간수치 상승이 지속될 때 지방간·바이러스·약 등의 원인과 추가검사의 목적을 이해한다."
+    "patientNeed": "반복되는 간수치 상승에서 검사 항목별 의미와 약물·간염·담도질환 등의 원인, 간섬유화 평가와 추적검사 시점을 파악한다."
   },
   {
     "id": "colon-polyp-followup",
@@ -678,5 +678,120 @@
     "id": "disease-cancer-prevention-lifestyle",
     "path": "/diseases/cancer-family-history/cancer-prevention-lifestyle/",
     "patientNeed": "일상에서 실천할 암 예방 수칙을 이해하고 예방접종과 개인 위험에 맞는 암검진을 확인한다."
+  },
+  {
+    "id": "symptom-gi-epigastric-pain",
+    "path": "/symptoms/gi/epigastric-pain/",
+    "patientNeed": "명치 통증과 함께 나타나는 증상에 따라 심장·위·담낭·췌장을 어떻게 확인하는지, 어떤 때 검사가 필요한지 파악한다."
+  },
+  {
+    "id": "symptom-gi-right-upper-abdominal-pain",
+    "path": "/symptoms/gi/right-upper-abdominal-pain/",
+    "patientNeed": "오른쪽 갈비뼈 아래 통증에서 담석과 담낭염을 의심하는 단서, 초음파의 역할과 추가 검사가 필요한 경우를 확인한다."
+  },
+  {
+    "id": "symptom-gi-right-lower-abdominal-pain",
+    "path": "/symptoms/gi/right-lower-abdominal-pain/",
+    "patientNeed": "오른쪽 아랫배로 옮겨가는 통증, 충수염 검사와 초음파 결과가 불확실할 때 다시 진찰받아야 하는 변화를 파악한다."
+  },
+  {
+    "id": "symptom-gi-left-lower-abdominal-pain",
+    "path": "/symptoms/gi/left-lower-abdominal-pain/",
+    "patientNeed": "왼쪽 아랫배가 아프고 열이 날 때 게실염과 대장염을 확인하는 검사, 치료 선택과 회복 후 내시경 시점을 이해한다."
+  },
+  {
+    "id": "symptom-gi-periumbilical-abdominal-pain",
+    "path": "/symptoms/gi/periumbilical-abdominal-pain/",
+    "patientNeed": "배꼽 주변에서 시작된 통증의 위치가 바뀌거나 구토·팽만이 동반될 때 어떤 변화를 기록하고 진료받아야 하는지 파악한다."
+  },
+  {
+    "id": "symptom-gi-flank-pain",
+    "path": "/symptoms/gi/flank-pain/",
+    "patientNeed": "옆구리 통증에 열이나 소변 변화가 동반될 때 결석·신우신염 등 원인을 좁히는 검사와 응급 진료가 필요한 경우를 확인한다."
+  },
+  {
+    "id": "symptom-gi-sudden-severe-abdominal-pain",
+    "path": "/symptoms/gi/sudden-severe-abdominal-pain/",
+    "patientNeed": "배 전체가 갑자기 심하게 아플 때 필요한 응급 평가와 도움을 기다리는 동안 의료진에게 전달할 정보를 확인한다."
+  },
+  {
+    "id": "symptom-gi-abdominal-bloating-distension",
+    "path": "/symptoms/gi/abdominal-bloating-distension/",
+    "patientNeed": "배가 더부룩한 느낌과 실제로 불러오는 변화를 구분하고, 가스·복수·장폐색을 확인하는 검사와 진료 시점을 이해한다."
+  },
+  {
+    "id": "symptom-gi-rigid-tender-abdomen",
+    "path": "/symptoms/gi/rigid-tender-abdomen/",
+    "patientNeed": "배가 딱딱하고 움직이거나 가볍게 건드려도 아플 때 복막 자극을 의심하는 이유와 병원에서 확인하는 내용을 파악한다."
+  },
+  {
+    "id": "symptom-gi-nausea-vomiting",
+    "path": "/symptoms/gi/nausea-vomiting/",
+    "patientNeed": "구역과 구토가 이어질 때 탈수와 전해질 이상, 장폐색·췌장염 등 원인을 어떤 순서로 평가하는지 이해한다."
+  },
+  {
+    "id": "symptom-gi-persistent-vomiting",
+    "path": "/symptoms/gi/persistent-vomiting/",
+    "patientNeed": "물이나 약도 유지하지 못할 때 수액 치료와 함께 필요한 평가, 귀가 전 확인할 조건과 다시 진료받을 신호를 확인한다."
+  },
+  {
+    "id": "symptom-gi-persistent-diarrhea",
+    "path": "/symptoms/gi/persistent-diarrhea/",
+    "patientNeed": "설사가 반복되거나 오래갈 때 동반 증상, 최근 복용약·식사·여행 정보와 검사 및 수분 보충 방법을 이해한다."
+  },
+  {
+    "id": "symptom-gi-rectal-bleeding",
+    "path": "/symptoms/gi/rectal-bleeding/",
+    "patientNeed": "배변 후 피가 보일 때 출혈의 양과 동반 증상, 대장내시경을 고려하는 경우와 응급 평가가 필요한 변화를 확인한다."
+  },
+  {
+    "id": "symptom-gi-black-stool",
+    "path": "/symptoms/gi/black-stool/",
+    "patientNeed": "철분제를 복용하는 중 검은 변을 봤을 때도 확인해야 할 출혈 신호, 혈액검사와 위내시경의 역할을 파악한다."
+  },
+  {
+    "id": "symptom-gi-vomiting-blood",
+    "path": "/symptoms/gi/vomiting-blood/",
+    "patientNeed": "선홍색 피나 커피 찌꺼기 같은 내용물을 토했을 때 필요한 응급 평가와 안정화, 위내시경으로 확인하는 내용을 이해한다."
+  },
+  {
+    "id": "symptom-gi-constipation-warning-signs",
+    "path": "/symptoms/gi/constipation-warning-signs/",
+    "patientNeed": "심한 변비에서 배가 붓고 토하거나 가스 배출이 줄 때, 완하제나 관장에 앞서 확인해야 할 위험 신호를 파악한다."
+  },
+  {
+    "id": "symptom-gi-possible-bowel-obstruction",
+    "path": "/symptoms/gi/possible-bowel-obstruction/",
+    "patientNeed": "배가 불러오고 대변·방귀가 멈출 때 장폐색을 의심하는 변화, 영상검사와 외과 평가가 필요한 경우를 이해한다."
+  },
+  {
+    "id": "symptom-gi-early-satiety",
+    "path": "/symptoms/gi/early-satiety/",
+    "patientNeed": "조금만 먹어도 금세 배가 부를 때 식사와 약물의 영향, 위·췌장·복수 평가 및 진료를 서둘러야 할 동반 증상을 확인한다."
+  },
+  {
+    "id": "symptom-gi-unintentional-weight-loss",
+    "path": "/symptoms/gi/unintentional-weight-loss/",
+    "patientNeed": "의도하지 않은 체중 감소에서 식사·약물·생활 변화를 살피고, 혈액검사·내시경과 추적 진료를 결정하는 과정을 파악한다."
+  },
+  {
+    "id": "symptom-gi-jaundice",
+    "path": "/symptoms/gi/jaundice/",
+    "patientNeed": "눈 흰자나 피부가 노래질 때 혈액검사와 초음파로 간·담도를 확인하는 과정, 열이나 복통이 동반될 때의 대처를 이해한다."
+  },
+  {
+    "id": "symptom-gi-dysphagia",
+    "path": "/symptoms/gi/dysphagia/",
+    "patientNeed": "음식이 걸리거나 삼키기 어려울 때 입·목과 식도에서 나타나는 차이, 위내시경을 서둘러야 하는 증상을 파악한다."
+  },
+  {
+    "id": "symptom-gi-reflux-and-cardiac-symptoms",
+    "path": "/symptoms/gi/reflux-and-cardiac-symptoms/",
+    "patientNeed": "반복되는 속쓰림과 역류에서 심장 원인을 먼저 확인할 때, 위내시경·약물치료와 재평가가 필요한 경우를 이해한다."
+  },
+  {
+    "id": "symptom-gi-change-in-bowel-habits",
+    "path": "/symptoms/gi/change-in-bowel-habits/",
+    "patientNeed": "변 굵기나 배변 습관 변화가 이어질 때 출혈·빈혈 등 동반 증상과 이전 검사 결과를 바탕으로 대장내시경 필요성을 파악한다."
   }
 ]

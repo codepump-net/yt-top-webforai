@@ -7,13 +7,18 @@ export const sha256 = (value) =>
     .createHash('sha256')
     .update(typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value))
     .digest('hex');
+const sourceUrl = z.url().refine((s) => s.startsWith('https://'), 'HTTPS source required');
 const source = z.object({
   id: z
     .string()
     .regex(/^[a-z0-9-]+$/)
     .optional(),
   title: z.string().min(3),
-  url: z.url().refine((s) => s.startsWith('https://'), 'HTTPS source required'),
+  url: sourceUrl,
+  additionalLinks: z
+    .array(z.object({ label: z.string().min(1), url: sourceUrl }).strict())
+    .min(1)
+    .optional(),
   kind: z.enum(['clinic', 'medical']).optional(),
   checkedAt: z
     .string()
@@ -66,6 +71,18 @@ export const pageSchema = z
           heading: z.string().min(2),
           text: z.string().refine((t) => t.length === 0 || t.length >= 20, 'Paragraph too short'),
           paragraphs: z.array(z.string().min(10)).optional(),
+          followingParagraphs: z.array(z.string().min(10)).min(1).optional(),
+          subsections: z
+            .array(
+              z
+                .object({
+                  heading: z.string().min(2),
+                  paragraphs: z.array(z.string().min(10)).min(1),
+                })
+                .strict(),
+            )
+            .min(1)
+            .optional(),
           items: z.array(z.string().min(1)).min(1).optional(),
           steps: z.array(z.string().min(1)).min(1).optional(),
           sourceIds: refs,
@@ -74,7 +91,13 @@ export const pageSchema = z
         })
         .strict()
         .refine(
-          (b) => b.text || b.items?.length || b.steps?.length || b.paragraphs?.length,
+          (b) =>
+            b.text ||
+            b.items?.length ||
+            b.steps?.length ||
+            b.paragraphs?.length ||
+            b.followingParagraphs?.length ||
+            b.subsections?.length,
           'Empty block',
         ),
     ),

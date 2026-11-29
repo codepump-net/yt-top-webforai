@@ -36,6 +36,7 @@ it('keeps clinical hubs out of encyclopedias and discovers every new article und
   expect(hubGroups.symptoms.map((g) => g.title)).toEqual([
     '심장·혈관',
     '속쓰림·소화불량·급성·만성 복통',
+    '배변 변화·장출혈',
     '간·췌장·담도·쓸개',
     '당뇨·갑상선·고지혈증',
     '호흡기·감염',

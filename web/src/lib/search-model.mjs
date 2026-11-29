@@ -49,6 +49,8 @@ export function searchItems(pages, href = (path) => path) {
           b.heading,
           b.text,
           ...(b.paragraphs ?? []),
+          ...(b.followingParagraphs ?? []),
+          ...(b.subsections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
           ...(b.items ?? []),
           ...(b.steps ?? []),
           ...(b.table ? [b.table.caption, ...b.table.columns, ...b.table.rows.flat()] : []),

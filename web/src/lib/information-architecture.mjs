@@ -10,7 +10,39 @@ const symptomMembers = {
     ...pages.filter((page) => page.path.startsWith('/symptoms/cardio/')).map((page) => page.id),
     'palpitations-followup',
   ],
-  'upper-gi-abdominal-pain': ['abdominal-pain'],
+  'upper-gi-abdominal-pain': [
+    'abdominal-pain',
+    'symptom-gi-epigastric-pain',
+    'symptom-gi-right-upper-abdominal-pain',
+    'symptom-gi-right-lower-abdominal-pain',
+    'symptom-gi-left-lower-abdominal-pain',
+    'symptom-gi-periumbilical-abdominal-pain',
+    'symptom-gi-flank-pain',
+    'symptom-gi-sudden-severe-abdominal-pain',
+    'symptom-gi-abdominal-bloating-distension',
+    'symptom-gi-rigid-tender-abdomen',
+    'symptom-gi-nausea-vomiting',
+    'symptom-gi-persistent-vomiting',
+    'symptom-gi-vomiting-blood',
+    'symptom-gi-early-satiety',
+    'symptom-gi-unintentional-weight-loss',
+    'symptom-gi-dysphagia',
+    'symptom-gi-reflux-and-cardiac-symptoms',
+  ],
+  'bowel-symptoms': [
+    'symptom-gi-persistent-diarrhea',
+    'symptom-gi-rectal-bleeding',
+    'symptom-gi-black-stool',
+    'symptom-gi-constipation-warning-signs',
+    'symptom-gi-possible-bowel-obstruction',
+    'symptom-gi-change-in-bowel-habits',
+  ],
+  'hepatobiliary-pancreas': [
+    'symptom-gi-right-upper-abdominal-pain',
+    'symptom-gi-jaundice',
+    'liver-disease',
+  ],
+  'kidney-urinary': ['symptom-gi-flank-pain'],
   'respiratory-infection': ['chronic-cough'],
   'cancer-treatment': ['cancer-treatment-symptoms', 'fever-during-cancer-treatment'],
 };
@@ -221,6 +253,7 @@ export function sectionId(page) {
     return 'cancer-support';
   if (page.path.startsWith('/notices/')) return 'notices';
   if (page.path.startsWith('/diseases/')) return 'diseases';
+  if (page.id === 'liver-disease') return 'conditions';
   if (hubIds('symptoms').includes(page.id)) return 'symptoms';
   if (
     ['health', 'preparation', 'heart-test-differences'].includes(page.id) ||

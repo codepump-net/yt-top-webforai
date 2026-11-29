@@ -422,17 +422,27 @@ function HubDirectory({ page }: { page: Page }) {
       </div>
     );
   if (['symptoms', 'diseases'].includes(page.id)) {
-    const items = searchItems(childrenFor(page)).map((item) => ({
-      ...item,
-      category: groups.find((group: { ids: string[] }) =>
-        group.ids.some((id: string) => href(pageById(id)!.path) === item.url),
-      )!.title,
-    }));
+    const items = searchItems(childrenFor(page)).map((item) => {
+      const categories = groups
+        .filter((group: { ids: string[] }) =>
+          group.ids.some((id: string) => href(pageById(id)!.path) === item.url),
+        )
+        .map((group: { title: string }) => group.title);
+      // The symptom directory keeps its full list in static HTML. Full-text matching
+      // can use the existing local search index once a reader starts searching.
+      return {
+        ...item,
+        text: page.id === 'symptoms' ? '' : item.text,
+        category: categories[0],
+        categories,
+      };
+    });
     return (
       <Search
         items={items}
         filter
         alphabetical
+        fullTextIndexUrl={page.id === 'symptoms' ? href('/search-index.json') : undefined}
         categories={groups.map((g: { title: string }) => g.title)}
         label={page.id === 'symptoms' ? '어떤 증상이 불편하신가요?' : '어떤 질환이 궁금하신가요?'}
       />
@@ -499,7 +509,7 @@ function Sources({ page }: { page: Page }) {
             {group.label && <h3>{group.label}</h3>}
             <ul>
               {group.sources.map((s, i) => (
-                <li key={s.url}>
+                <li key={s.url} id={s.id?.startsWith('ref-') ? s.id : undefined}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer">
                     {s.title}
                     {page.sources.filter((t) => t.title === s.title).length > 1
@@ -508,6 +518,17 @@ function Sources({ page }: { page: Page }) {
                     <ArrowUpRight size={13} />
                     <span className="sr-only"> ({t.newWindow})</span>
                   </a>
+                  {s.additionalLinks?.map((link) => (
+                    <span key={link.url}>
+                      {' '}
+                      ·{' '}
+                      <a href={link.url} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                        <ArrowUpRight size={13} />
+                        <span className="sr-only"> ({t.newWindow})</span>
+                      </a>
+                    </span>
+                  ))}
                 </li>
               ))}
             </ul>
@@ -516,27 +537,57 @@ function Sources({ page }: { page: Page }) {
     </aside>
   );
 }
+// Manuscripts use bold emphasis and numbered references, including ranges such as [1–3,5].
+function articleText(text: string, page: Page) {
+  if (!page.sources.some((source) => source.id === 'ref-1')) return text;
+  return text.split(/(\*\*[^*]+\*\*|\[[\d, –-]+\])/g).map((part, i) => {
+    if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (!/^\[[\d, –-]+\]$/.test(part)) return part;
+    const numbers = part
+      .slice(1, -1)
+      .split(',')
+      .flatMap((range) => {
+        const [start, end = start] = range.trim().split(/[–-]/).map(Number);
+        return Array.from({ length: end - start + 1 }, (_, offset) => start + offset);
+      });
+    return (
+      <sup key={i}>
+        [
+        {numbers.map((number, index) => (
+          <span key={number}>
+            {index > 0 && ', '}
+            <a href={`#ref-${number}`} aria-label={`참고문헌 ${number}번`}>
+              {number}
+            </a>
+          </span>
+        ))}
+        ]
+      </sup>
+    );
+  });
+}
+
 function BodyBlocks({ page }: { page: Page }) {
   return (
     <>
       {page.blocks.map((b, i) => (
         <section className="article-section" id={b.id ?? `section-${i + 1}`} key={b.heading}>
           <h2 id={b.legacyAnchor}>{b.heading}</h2>
-          {b.text && <p>{b.text}</p>}
+          {b.text && <p>{articleText(b.text, page)}</p>}
           {b.paragraphs?.map((text, n) => (
-            <p key={n}>{text}</p>
+            <p key={n}>{articleText(text, page)}</p>
           ))}
           {b.items && (
             <ul className="content-list">
               {b.items.map((text, n) => (
-                <li key={n}>{text}</li>
+                <li key={n}>{articleText(text, page)}</li>
               ))}
             </ul>
           )}
           {b.steps && (
             <ol className="content-steps">
               {b.steps.map((text, n) => (
-                <li key={n}>{text}</li>
+                <li key={n}>{articleText(text, page)}</li>
               ))}
             </ol>
           )}
@@ -579,10 +630,10 @@ function BodyBlocks({ page }: { page: Page }) {
                       {row.map((cell, j) =>
                         j === 0 ? (
                           <th scope="row" key={j}>
-                            {cell}
+                            {articleText(cell, page)}
                           </th>
                         ) : (
-                          <td key={j}>{cell}</td>
+                          <td key={j}>{articleText(cell, page)}</td>
                         ),
                       )}
                     </tr>
@@ -591,6 +642,17 @@ function BodyBlocks({ page }: { page: Page }) {
               </table>
             </div>
           )}
+          {b.followingParagraphs?.map((text, n) => (
+            <p key={n}>{articleText(text, page)}</p>
+          ))}
+          {b.subsections?.map((section) => (
+            <div key={section.heading}>
+              <h3>{section.heading}</h3>
+              {section.paragraphs.map((text, n) => (
+                <p key={n}>{articleText(text, page)}</p>
+              ))}
+            </div>
+          ))}
           <AnswerSources page={page} ids={b.sourceIds} />
           <ContextLinks links={b.links} />
         </section>
@@ -851,7 +913,8 @@ export function PageContent({ page }: { page: Page }) {
               <h1 id="article-title">{page.title}</h1>
               <p className="page-intro">{page.intro}</p>
               {directory && <PatientBanner pageId={page.id} compact />}
-              {(page.path.startsWith('/symptoms/cardio/') || page.id === 'copyright-policy') && (
+              {((page.path.startsWith('/symptoms/') && page.id !== 'symptoms') ||
+                page.id === 'copyright-policy') && (
                 <p className="content-updated">
                   내용 수정일 <time dateTime={page.updatedAt}>{page.updatedAt}</time>
                 </p>

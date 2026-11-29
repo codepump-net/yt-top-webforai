@@ -21,6 +21,16 @@
       ]
     },
     {
+      "id": "bowel-symptoms",
+      "label": "배변 변화·장출혈",
+      "aliases": [
+        "혈변",
+        "흑변",
+        "변비",
+        "설사"
+      ]
+    },
+    {
       "id": "hepatobiliary-pancreas",
       "label": "간·췌장·담도·쓸개",
       "aliases": [

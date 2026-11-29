@@ -90,6 +90,10 @@ export function createStructuredData({
     ...(page.modifiedAt ? { dateModified: page.modifiedAt } : {}),
     ...(page.publishedAt ? { datePublished: page.publishedAt } : {}),
   };
+  const citations = page.sources.flatMap((source) => [
+    source.url,
+    ...(source.additionalLinks ?? []).map((link) => link.url),
+  ]);
   const pageNode = {
     '@type': doctor
       ? 'ProfilePage'
@@ -109,7 +113,7 @@ export function createStructuredData({
     publisher: ref(clinicId),
     breadcrumb: ref(pageUrl + '#breadcrumb'),
     ...dates,
-    citation: page.sources.map((s) => s.url),
+    citation: citations,
     relatedLink: page.related
       .slice(0, 6)
       .map((id) => pages.find((p) => p.id === id))
@@ -308,7 +312,7 @@ export function createStructuredData({
       mainEntityOfPage: ref(pageId),
       publisher: ref(clinicId),
       ...dates,
-      citation: page.sources.map((s) => s.url),
+      citation: citations,
     });
     pageNode.mainEntity = ref(articleId);
   }

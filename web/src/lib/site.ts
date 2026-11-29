@@ -29,6 +29,7 @@ export type Source = {
   id?: string;
   title: string;
   url: string;
+  additionalLinks?: { label: string; url: string }[];
   kind?: 'clinic' | 'medical';
   checkedAt?: string;
 };
@@ -40,6 +41,8 @@ export type Block = {
   heading: string;
   text: string;
   paragraphs?: string[];
+  followingParagraphs?: string[];
+  subsections?: { heading: string; paragraphs: string[] }[];
   items?: string[];
   steps?: string[];
   sourceIds?: string[];
