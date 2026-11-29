@@ -2981,7 +2981,7 @@
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:12:45+09:00",
     "indexable": true,
-    "reviewStatus": "pending",
+    "reviewStatus": "approved",
     "contentKind": "original-editorial-summary"
   },
   {
@@ -5520,7 +5520,7 @@
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
     "indexable": true,
-    "reviewStatus": "pending",
+    "reviewStatus": "approved",
     "contentKind": "original-editorial-summary"
   },
   {
@@ -5984,7 +5984,7 @@
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:12:45+09:00",
     "indexable": true,
-    "reviewStatus": "pending",
+    "reviewStatus": "approved",
     "contentKind": "original-editorial-summary",
     "urgentNotice": "암 치료 중 새 호흡곤란, 의식 변화, 심한 흉통·출혈·탈수는 119 또는 응급실 진료를 우선하세요. 38.0℃ 이상 발열은 즉시 기존 항암치료팀에 연락해야 합니다."
   },
@@ -9201,7 +9201,7 @@
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:12:45+09:00",
     "indexable": true,
-    "reviewStatus": "pending",
+    "reviewStatus": "approved",
     "contentKind": "original-editorial-summary",
     "urgentNotice": "심한 흉통·호흡곤란 또는 의식 저하가 있다면 예약을 기다리지 말고 119 등 긴급 도움을 요청하세요."
   },
@@ -24539,7 +24539,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-persistent-vomiting",
@@ -24745,7 +24745,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-diarrhea",
@@ -24960,7 +24960,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-bloody-stool-abdominal-pain",
@@ -25166,7 +25166,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-cough-shortness-of-breath",
@@ -25351,7 +25351,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-severe-fatigue",
@@ -25539,7 +25539,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-dehydration",
@@ -25727,7 +25727,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-constipation-bloating",
@@ -25916,7 +25916,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-peripheral-neuropathy",
@@ -26111,7 +26111,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-hand-foot-syndrome",
@@ -26311,7 +26311,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-rash-itching",
@@ -26513,7 +26513,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-oral-mucositis",
@@ -26714,7 +26714,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-port-redness-pain",
@@ -26923,7 +26923,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-gcsf-bone-pain",
@@ -27132,7 +27132,7 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   },
   {
     "id": "symptom-cancer-back-pain-leg-weakness",
@@ -27342,6 +27342,6 @@
     ],
     "updatedAt": "2026-11-30",
     "modifiedAt": "2026-11-30T03:30:56+09:00",
-    "reviewStatus": "pending"
+    "reviewStatus": "approved"
   }
 ]
