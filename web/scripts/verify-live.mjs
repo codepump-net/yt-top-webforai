@@ -58,6 +58,12 @@ const missing = await fetch(site + 'verification-nonexistent-path/', {
 });
 if (missing.status !== 404)
   failures.push(`Unknown route must return HTTP 404, got ${missing.status}`);
+// Framework copies of the error screen must not be published as ordinary HTTP 200 pages.
+for (const copy of ['404/', '_not-found/']) {
+  const response = await fetch(site + copy, { signal: AbortSignal.timeout(30_000) });
+  if (response.status !== 404)
+    failures.push(`Error page copy /${copy} must return HTTP 404, got ${response.status}`);
+}
 const sitemapResponse = await fetch(site + 'sitemap.xml');
 const xml = load(await sitemapResponse.text(), { xmlMode: true });
 const sitemapUrls = xml('url > loc')

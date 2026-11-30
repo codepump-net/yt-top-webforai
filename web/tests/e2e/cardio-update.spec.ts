@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const manifest = JSON.parse(fs.readFileSync('reports/build-manifest.json', 'utf8'));
 const url = (path: string) => `http://127.0.0.1:3000${manifest.basePath}${path}`;
 
-test('category aliases, actual counts and an empty symptom category work', async ({ page }) => {
+test('category aliases, actual counts and expanded symptom categories work', async ({ page }) => {
   await page.goto(url('/diseases/'));
   await page.getByLabel('어떤 질환이 궁금하신가요?').fill('심장혈관');
   await expect(page.locator('.result-card')).toHaveCount(20);
@@ -16,20 +16,15 @@ test('category aliases, actual counts and an empty symptom category work', async
   await expect(page.locator('.result-count')).toHaveText('심장·혈관 · “심장혈관” 검색 결과 20개');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.goto(url('/symptoms/'));
-  await expect(page.locator('.filter-row button')).toHaveCount(9);
-  await page.getByRole('button', { name: '신장 1개', exact: true }).click();
-  await expect(page.locator('.result-card')).toHaveAttribute(
-    'href',
-    manifest.basePath + '/symptoms/gi/flank-pain/',
-  );
-  await page.getByRole('button', { name: '당뇨·갑상선·고지혈증 0개', exact: true }).click();
-  await expect(page.locator('.result-card')).toHaveCount(0);
-  await expect(page.locator('.result-count')).toHaveText('당뇨·갑상선·고지혈증 · 0개');
-  await expect(
-    page.getByRole('heading', { name: '이 분야에 등록된 안내가 없습니다.' }),
-  ).toBeVisible();
-  await page.getByRole('button', { name: '전체 목록 보기' }).click();
-  await expect(page.locator('.result-card')).toHaveCount(79);
+  await expect(page.locator('.filter-row button')).toHaveCount(12);
+  await page.getByRole('button', { name: '신장 9개', exact: true }).click();
+  await expect(page.locator('.result-card')).toHaveCount(9);
+  await expect(page.locator('.result-card[href$="/symptoms/gi/flank-pain/"]')).toBeVisible();
+  await page.getByRole('button', { name: '내분비·대사·전신 증상 22개', exact: true }).click();
+  await expect(page.locator('.result-card')).toHaveCount(22);
+  await expect(page.locator('.result-count')).toHaveText('내분비·대사·전신 증상 · 22개');
+  await page.getByRole('button', { name: '전체 150개', exact: true }).click();
+  await expect(page.locator('.result-card')).toHaveCount(150);
   await page.getByRole('button', { name: '암 치료 중 증상 17개', exact: true }).click();
   await expect(page.locator('.result-card')).toHaveCount(17);
   await page.getByRole('button', { name: '호흡기·감염 16개', exact: true }).click();
@@ -39,8 +34,9 @@ test('category aliases, actual counts and an empty symptom category work', async
 
 test('site search includes the introductory definition of a disease', async ({ page }) => {
   await page.goto(url('/search/?q=높은%20혈압이%20지속되는'));
-  await expect(page.locator('.result-card')).toHaveCount(1);
-  await expect(page.locator('.result-card')).toContainText('고혈압이란 무엇인가요?');
+  const first = page.locator('.result-card').first();
+  await expect(first).toHaveAttribute('href', manifest.basePath + '/diseases/cardio/hypertension/');
+  await expect(first).toContainText('고혈압이란 무엇인가요?');
 });
 
 test('new disease is accessible, uses the disease menu and has one complete footer on mobile', async ({

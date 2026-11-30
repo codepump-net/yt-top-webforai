@@ -317,5 +317,53 @@
   "symptom-cancer-back-pain-leg-weakness": [
     "암환자 등통증",
     "항암 다리 힘 빠짐"
+  ],
+  "health-lab-results-high-white-blood-cell-count-leukemia": [
+    "백혈구 높음",
+    "백혈구 증가"
+  ],
+  "health-lab-results-low-white-blood-cell-count-neutropenia": [
+    "백혈구 낮음",
+    "호중구 감소",
+    "ANC"
+  ],
+  "health-lab-results-low-platelet-count-without-bleeding": [
+    "혈소판 낮음"
+  ],
+  "health-lab-results-high-platelet-count-thrombosis-risk": [
+    "혈소판 높음"
+  ],
+  "health-lab-results-high-hemoglobin-hematocrit-erythrocytosis": [
+    "헤마토크릿 높음"
+  ],
+  "health-lab-results-low-red-white-cells-platelets-pancytopenia": [
+    "범혈구감소"
+  ],
+  "health-lab-results-monoclonal-protein-mgus-myeloma-results": [
+    "M단백",
+    "단클론단백"
+  ],
+  "health-lab-results-positive-ana-test-interpretation": [
+    "ANA 양성",
+    "항핵항체"
+  ],
+  "health-lab-results-rf-anti-ccp-positive-interpretation": [
+    "RF 양성",
+    "항CCP"
+  ],
+  "health-lab-results-esr-crp-high-inflammation-interpretation": [
+    "CRP 상승",
+    "ESR 상승"
+  ],
+  "symptom-blood-easy-bruising-and-bleeding": [
+    "멍이 잘 들어요",
+    "점상출혈"
+  ],
+  "symptom-kidney-foamy-urine-and-kidney-tests": [
+    "거품뇨",
+    "소변 거품"
+  ],
+  "symptom-endocrine-low-blood-sugar-symptoms": [
+    "저혈당 대처"
   ]
 }

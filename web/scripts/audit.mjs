@@ -11,8 +11,15 @@ const titles = new Set();
 const reports = [];
 const schemaDateTime = z.iso.datetime({ offset: true });
 let publicFilesChecked = 0;
+// Every exported HTML document is either a verified route or a search-engine ownership file.
+// Anything else would be reachable with HTTP 200 without a canonical or an indexing decision.
+const routeFiles = new Set(manifest.routes.map((route) => route.file));
+const ownershipFile = /^(?:google|naver)[0-9a-f]+\.html$/;
 for (const file of await fs.readdir('out', { recursive: true })) {
   if (nonPublicArtifact(file)) errors.push(`${file}: internal artifact in public export`);
+  const exported = file.replaceAll('\\', '/');
+  if (exported.endsWith('.html') && !routeFiles.has(exported) && !ownershipFile.test(exported))
+    errors.push(`${exported}: HTML page exported outside the verified routes`);
   if (!/\.(?:html|txt|xml|json)$/.test(file)) continue;
   publicFilesChecked++;
   const raw = await fs.readFile(path.join('out', file), 'utf8');

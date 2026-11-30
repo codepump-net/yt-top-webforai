@@ -15,7 +15,12 @@ const diseases = data.pages.filter((p) => p.path.startsWith('/diseases/cardio/')
 
 it('provides twenty distinct medical disease guides with all sixty manuscript answers and existing URL syntax', () => {
   expect(diseases).toHaveLength(20);
-  expect(diseases.reduce((n, p) => n + p.questions.length, 0)).toBe(60);
+  expect(
+    diseases.reduce(
+      (n, p) => n + p.questions.filter((q) => q.id?.startsWith('question-')).length,
+      0,
+    ),
+  ).toBe(60);
   for (const p of diseases) {
     expect(p.path).toMatch(/^\/diseases\/cardio\/[a-z-]+\/$/);
     expect(p.blocks.map((b) => b.id)).toContain('urgent-signs');
@@ -38,10 +43,13 @@ it('keeps clinical hubs out of encyclopedias and discovers every new article und
     '속쓰림·소화불량·급성·만성 복통',
     '배변 변화·장출혈',
     '간·췌장·담도·쓸개',
-    '당뇨·갑상선·고지혈증',
+    '내분비·대사·전신 증상',
     '호흡기·감염',
     '신장',
     '암 치료 중 증상',
+    '목·갑상선·림프절',
+    '혈액질환 증상',
+    '류마티스질환 증상',
   ]);
   for (const p of diseases) {
     expect(sectionId(p)).toBe('diseases');

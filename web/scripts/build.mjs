@@ -94,6 +94,10 @@ notFound = notFound.replace(
   `<title>${errorPage.metaTitle}</title><meta name="description" content="${errorPage.description}"/><meta name="robots" content="noindex, follow"/><link rel="canonical" href="${absolute('/404.html')}"/></head>`,
 );
 await fs.writeFile('out/404.html', notFound);
+// The framework also exports its error route as ordinary pages. A host would serve those copies
+// with HTTP 200, so a crawler could file the error screen as a page. Only 404.html may remain.
+for (const copy of ['out/404', 'out/_not-found'])
+  await fs.rm(copy, { recursive: true, force: true });
 const sha =
   process.env.GITHUB_SHA ??
   spawnSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();

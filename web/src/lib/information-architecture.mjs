@@ -5,6 +5,9 @@ export const cardiovascularIds = pages
   .filter((page) => page.path.startsWith('/diseases/cardio/'))
   .map((page) => page.id);
 export const discoverable = (page) => !['cases', 'not-found'].includes(page.id);
+const pagesUnder = (path) =>
+  pages.filter((page) => page.path.startsWith(path)).map((page) => page.id);
+const labResults = { title: '검사 결과 이해', ids: pagesUnder('/health/lab-results/') };
 const symptomMembers = {
   cardiovascular: [
     ...pages.filter((page) => page.path.startsWith('/symptoms/cardio/')).map((page) => page.id),
@@ -42,7 +45,31 @@ const symptomMembers = {
     'symptom-gi-jaundice',
     'liver-disease',
   ],
-  'kidney-urinary': ['symptom-gi-flank-pain'],
+  'diabetes-thyroid-lipid': [
+    ...pagesUnder('/symptoms/endocrine/'),
+    'symptom-gi-unintentional-weight-loss',
+    'symptom-cardio-rapid-weight-gain-edema',
+    'symptom-cardio-fatigue-exercise-intolerance',
+    'liver-disease',
+    'cardio-dyslipidemia',
+    'symptom-blood-pallor-dizziness-breathlessness',
+    'symptom-blood-easy-bruising-and-bleeding',
+  ],
+  'kidney-urinary': [
+    'symptom-gi-flank-pain',
+    ...pagesUnder('/symptoms/kidney/'),
+    'pyelonephritis',
+    'health-kidney-cyst-results',
+  ],
+  neck: ['thyroid-ultrasound', 'neck-lump', ...pagesUnder('/symptoms/neck/')],
+  blood: [
+    ...pagesUnder('/symptoms/blood/'),
+    'symptom-gi-jaundice',
+    'symptom-gi-early-satiety',
+    'cardio-deep-vein-thrombosis',
+    'symptom-respiratory-pleuritic-chest-pain',
+  ],
+  rheumatology: [...pagesUnder('/symptoms/rheumatology/'), 'cardio-pericarditis'],
   'respiratory-infection': [
     'symptom-respiratory-adult-fever',
     'symptom-respiratory-fever-chills-sepsis',
@@ -182,6 +209,7 @@ export const hubGroups = {
     { title: '초음파검사', ids: ['ultrasound-index'] },
     { title: '위·대장내시경', ids: ['endoscopy', 'gastroscopy', 'colonoscopy'] },
     { title: '검사 준비와 결과 확인', ids: ['preparation', 'examinations'] },
+    labResults,
   ],
   preparation: [
     {
@@ -211,6 +239,7 @@ export const hubGroups = {
     },
   ],
   health: [
+    labResults,
     { title: '증상·질환 이해하기', ids: ['symptoms', 'diseases'] },
     { title: '검사 선택·준비·검사 후 관리', ids: ['services', 'preparation'] },
     { title: '암 치료 중 증상과 검진', ids: ['cancer-support', 'checkups'] },
@@ -274,7 +303,11 @@ export function sectionId(page) {
     return 'cancer-support';
   if (page.path.startsWith('/notices/')) return 'notices';
   if (page.path.startsWith('/diseases/')) return 'diseases';
-  if (['liver-disease', 'influenza', 'covid-19', 'neck-lump'].includes(page.id)) return 'conditions';
+  if (['liver-disease', 'influenza', 'covid-19', 'neck-lump'].includes(page.id))
+    return 'conditions';
+  if (page.path.startsWith('/services/') || page.path.startsWith('/health/lab-results/'))
+    return 'services';
+  if (page.path.startsWith('/conditions/')) return 'conditions';
   if (hubIds('symptoms').includes(page.id)) return 'symptoms';
   if (
     ['health', 'preparation', 'heart-test-differences'].includes(page.id) ||

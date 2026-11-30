@@ -928,5 +928,385 @@
     "id": "symptom-cancer-back-pain-leg-weakness",
     "path": "/symptoms/cancer/back-pain-leg-weakness/",
     "patientNeed": "암 진단력이 있는 사람이 새 등통증과 다리 힘 빠짐을 겪을 때 응급 평가가 필요한 이유와 안전한 이동 방법을 이해한다."
+  },
+  {
+    "id": "symptom-endocrine-thirst-and-polyuria",
+    "path": "/symptoms/endocrine/thirst-and-polyuria/",
+    "patientNeed": "물을 마셔도 계속 목이 마르고 소변량이 늘었다면 혈당과 탈수 여부를 확인해야 합니다. 다뇨와 빈뇨의 차이, 당뇨 진단검사, 케톤산증·고삼투압 상태의 응급 신호, 안전한 수분 섭취와 진료 준비를 설명합니다."
+  },
+  {
+    "id": "symptom-endocrine-low-blood-sugar-symptoms",
+    "path": "/symptoms/endocrine/low-blood-sugar-symptoms/",
+    "patientNeed": "저혈당이 의심되면 먼저 의식과 삼킴 상태를 확인해야 합니다. 의식이 명료한 성인의 당분 섭취와 재측정, 119가 필요한 상황, 회복 후 재발 관찰, 약물·운동·음주에 따른 원인 평가와 예방 방법을 설명합니다."
+  },
+  {
+    "id": "symptom-endocrine-cold-intolerance-swelling-constipation",
+    "path": "/symptoms/endocrine/cold-intolerance-swelling-constipation/",
+    "patientNeed": "추위·부종·변비와 피로가 함께 생겼다면 갑상선기능저하증을 확인할 수 있습니다. TSH·유리 T4와 초음파의 차이, 경계 수치와 비오틴의 영향, 호르몬 치료·임신 중 확인 사항을 설명합니다."
+  },
+  {
+    "id": "symptom-endocrine-heat-intolerance-palpitations-weight-loss",
+    "path": "/symptoms/endocrine/heat-intolerance-palpitations-weight-loss/",
+    "patientNeed": "더위·땀·두근거림과 체중 감소가 함께 생기면 갑상선 기능을 확인할 수 있습니다. 항진증과 갑상선염의 차이, 혈액검사와 초음파의 역할, 약물 부작용·임신·응급 상황의 대처를 자세히 설명합니다."
+  },
+  {
+    "id": "symptom-blood-pallor-dizziness-breathlessness",
+    "path": "/symptoms/blood/pallor-dizziness-breathlessness/",
+    "patientNeed": "창백함·어지럼·숨참이 있을 때 빈혈을 확인하는 혈액검사와 철결핍·비타민결핍·만성질환의 차이를 설명합니다. 숨은 위장관 출혈을 찾는 이유, 철분 치료와 추적검사, 바로 응급평가가 필요한 증상을 함께 안내합니다."
+  },
+  {
+    "id": "symptom-blood-easy-bruising-and-bleeding",
+    "path": "/symptoms/blood/easy-bruising-and-bleeding/",
+    "patientNeed": "반복되는 멍·코피·잇몸 출혈에서 혈소판 수와 기능, 응고검사·간기능·복용약을 확인하는 이유를 설명합니다. 정상 검사 결과의 한계, 항응고제 복용 중 주의점, 지혈 방법과 응급평가가 필요한 증상도 안내합니다."
+  },
+  {
+    "id": "symptom-endocrine-hand-foot-numbness",
+    "path": "/symptoms/endocrine/hand-foot-numbness/",
+    "patientNeed": "손발 저림의 위치·양쪽 대칭 여부·진행 속도로 당뇨병성 신경병증, 비타민 B12 결핍, 갑상선질환, 신경압박을 구분하는 과정을 설명합니다. 필요한 검사와 한계, 영양제 주의점, 응급 신호와 발 관리도 안내합니다."
+  },
+  {
+    "id": "symptom-endocrine-height-loss-and-fragility-fractures",
+    "path": "/symptoms/endocrine/height-loss-and-fragility-fractures/",
+    "patientNeed": "골다공증은 통증 없이 진행하다 골절로 발견되기도 합니다. 허리통증·키 감소·작은 충격 뒤의 골절이 어떤 의미인지, 골밀도검사와 혈액검사의 차이, 치료와 낙상 예방, 신속한 진료가 필요한 상황을 설명합니다."
+  },
+  {
+    "id": "symptom-endocrine-adrenal-symptoms-and-blood-pressure",
+    "path": "/symptoms/endocrine/adrenal-symptoms-and-blood-pressure/",
+    "patientNeed": "피로와 어지럼, 혈압 변화가 있을 때 부신기능저하·쿠싱증후군·알도스테론증·갈색세포종을 어떻게 구분하는지 살펴봅니다. 스테로이드 사용 이력, 호르몬 검사의 한계와 응급 신호, 원인별 치료 방향을 설명합니다."
+  },
+  {
+    "id": "symptom-endocrine-parathyroid-symptoms-and-calcium",
+    "path": "/symptoms/endocrine/parathyroid-symptoms-and-calcium/",
+    "patientNeed": "손발 저림과 근육경련, 반복되는 요로결석이 부갑상선 문제와 어떻게 연결되는지 설명합니다. 칼슘과 PTH를 함께 해석하는 이유, 검사별 목적과 한계, 원인별 치료와 신속한 진료가 필요한 신호를 살펴봅니다."
+  },
+  {
+    "id": "symptom-endocrine-irregular-periods-and-hot-flashes",
+    "path": "/symptoms/endocrine/irregular-periods-and-hot-flashes/",
+    "patientNeed": "생리불순과 무월경, 안면홍조의 원인을 다낭성난소증후군·조기난소부전·폐경·중추 호르몬 이상으로 나누어 설명합니다. 임신 확인, AMH 해석의 한계, 호르몬 치료와 피임, 골 건강 및 산부인과 정밀평가가 필요한 상황을 알아봅니다."
+  },
+  {
+    "id": "symptom-endocrine-headache-vision-and-pituitary-symptoms",
+    "path": "/symptoms/endocrine/headache-vision-and-pituitary-symptoms/",
+    "patientNeed": "두통과 시야 변화, 생리불순, 심한 피로를 뇌하수체의 압박·호르몬 부족·과다로 나눠 설명합니다. TSH만으로 판단하기 어려운 이유와 호르몬·MRI 검사, 갑작스러운 두통과 시력 저하의 응급 대응을 알아보세요."
+  },
+  {
+    "id": "symptom-endocrine-diabetes-complication-symptoms",
+    "path": "/symptoms/endocrine/diabetes-complication-symptoms/",
+    "patientNeed": "당뇨병 합병증은 눈·콩팥·신경·발·심혈관에 생길 수 있으며 초기에는 증상이 없기도 합니다. 시력 변화, 손발 저림, 발 상처, 부종과 숨참의 의미, 정기검사의 목적과 즉시 진료가 필요한 경고 신호를 설명합니다."
+  },
+  {
+    "id": "symptom-endocrine-hyperthyroidism-complications",
+    "path": "/symptoms/endocrine/hyperthyroidism-complications/",
+    "patientNeed": "갑상선기능항진증에서 두근거림과 심방세동·심부전을 구분하고, 뼈·근육·생식기능 변화와 갑상선안병증의 위험 신호를 설명합니다. 갑상선위기와 항갑상선약 복용 중 발열·인후통의 대처, 검사와 추적 원칙을 안내합니다."
+  },
+  {
+    "id": "symptom-endocrine-hypothyroidism-complications",
+    "path": "/symptoms/endocrine/hypothyroidism-complications/",
+    "patientNeed": "갑상선기능저하증의 콜레스테롤·심장·신경·근육·생식기능 변화를 자세히 설명합니다. 점액수종혼수의 응급 신호와 레보티록신 과다 복용에 따른 부작용을 구분하고, 증상이 남을 때 필요한 검사와 추적 원칙을 안내합니다."
+  },
+  {
+    "id": "symptom-endocrine-thyroiditis-symptom-course",
+    "path": "/symptoms/endocrine/thyroiditis-symptom-course/",
+    "patientNeed": "목 통증과 두근거림, 피로가 갑상선염의 어느 단계에서 나타나는지 설명합니다. 아급성·무통성·산후·자가면역·약물성 갑상선염을 구분하고, 혈액검사와 초음파의 역할, 치료 차이, 기능 회복 추적 및 응급 신호를 알아봅니다."
+  },
+  {
+    "id": "symptom-endocrine-symptoms-after-thyroid-cancer-surgery",
+    "path": "/symptoms/endocrine/symptoms-after-thyroid-cancer-surgery/",
+    "patientNeed": "갑상선암 수술 뒤 목이 붓는 응급 상황, 저칼슘과 목소리 변화, 호르몬 과다·부족을 구분합니다. 수술 범위에 따른 추적, TSH 억제의 개별화와 Tg·항체·초음파의 역할, 재발을 의심할 신호를 자세히 안내합니다."
+  },
+  {
+    "id": "symptom-kidney-foamy-urine-and-kidney-tests",
+    "path": "/symptoms/kidney/foamy-urine-and-kidney-tests/",
+    "patientNeed": "거품뇨가 반복되거나 부종·소변량 감소가 동반될 때 소변 단백검사와 혈액 신장기능검사가 필요한 이유를 설명합니다. 알부민뇨 수치, 재검, 초음파의 역할과 진료 시점을 영통탑내과에서 안내합니다."
+  },
+  {
+    "id": "symptom-kidney-blood-in-urine",
+    "path": "/symptoms/kidney/blood-in-urine/",
+    "patientNeed": "혈뇨의 색과 통증만으로 원인을 정할 수는 없습니다. 육안혈뇨와 미세혈뇨의 차이, 감염·결석·사구체질환의 단서, 위험도에 따른 방광경·영상검사, 혈괴로 소변이 막힐 때의 응급 대응을 설명합니다."
+  },
+  {
+    "id": "symptom-kidney-sudden-decrease-in-urine",
+    "path": "/symptoms/kidney/sudden-decrease-in-urine/",
+    "patientNeed": "갑자기 소변량이 줄었을 때 탈수, 급성 신손상, 소변길 폐쇄를 어떻게 구분하는지 설명합니다. 응급 신호와 필요한 혈액·소변검사, 초음파, 수분·약물 관리 및 회복 후 추적을 영통탑내과에서 안내합니다."
+  },
+  {
+    "id": "symptom-kidney-frequency-and-urgency",
+    "path": "/symptoms/kidney/frequency-and-urgency/",
+    "patientNeed": "소변이 자주 마렵고 참기 어려울 때 빈뇨·다뇨·야간뇨를 구분하는 방법을 설명합니다. 배뇨일지, 감염·혈당·전립선·방광 검사, 생활 관리와 당일 진료·응급평가가 필요한 신호를 확인하세요."
+  },
+  {
+    "id": "symptom-kidney-painful-urination",
+    "path": "/symptoms/kidney/painful-urination/",
+    "patientNeed": "소변을 볼 때 따갑고 아픈 배뇨통에서 방광염·신우신염·요도염과 질·전립선 문제를 구분하는 단서를 설명합니다. 소변검사와 배양검사의 의미, 임신·도뇨관 사용 시 차이와 응급 신호를 확인하세요."
+  },
+  {
+    "id": "symptom-kidney-facial-leg-swelling-and-foamy-urine",
+    "path": "/symptoms/kidney/facial-leg-swelling-and-foamy-urine/",
+    "patientNeed": "얼굴과 다리가 함께 붓고 거품뇨가 생길 때 신증후군과 신염성 부종을 살피는 이유, 심장·간·정맥·약물 원인의 구분, 검사와 이뇨제·수분·영양 관리의 원칙 및 신속한 진료가 필요한 증상을 설명합니다."
+  },
+  {
+    "id": "health-kidney-cyst-results",
+    "path": "/health/kidney-cyst-results/",
+    "patientNeed": "신장에 물혹이 있다는 말만으로 암이나 다낭신을 뜻하지는 않습니다. 단순낭종과 복합성 낭성 병변의 차이, 조영 CT·MRI와 Bosniak 분류의 역할, 추적이 필요한 경우와 통증·혈뇨·발열의 대응을 설명합니다."
+  },
+  {
+    "id": "symptom-neck-persistent-hoarseness",
+    "path": "/symptoms/neck/persistent-hoarseness/",
+    "patientNeed": "2~3주 이상 지속되는 쉰목소리는 어떤 검사가 필요할까요? 감기 후 후두염, 성대 병변, 갑상선과 신경 문제를 구분하고 후두내시경 시점, 초음파·흉부 검사와 의뢰 기준을 설명합니다."
+  },
+  {
+    "id": "symptom-neck-sudden-neck-swelling-breathing-difficulty",
+    "path": "/symptoms/neck/sudden-neck-swelling-breathing-difficulty/",
+    "patientNeed": "목이 갑자기 붓고 숨쉬거나 삼키기 어렵다면 119가 우선입니다. 처방된 에피네프린 사용, 안전한 자세와 심폐소생술 기준, 알레르기·혈관부종·깊은 목 감염·출혈의 차이와 응급 평가 과정을 설명합니다."
+  },
+  {
+    "id": "symptom-blood-ice-cravings-and-brittle-nails",
+    "path": "/symptoms/blood/ice-cravings-and-brittle-nails/",
+    "patientNeed": "얼음을 반복해서 찾거나 손톱이 약해질 때 철결핍을 확인해야 하는 이유를 설명합니다. 빈혈이 없는 철결핍, 생리·위장관 출혈과 흡수 장애의 구분, 철 검사 해석, 보충 치료와 손톱 회복을 살피는 방법을 안내합니다."
+  },
+  {
+    "id": "symptom-blood-anemia-numbness-and-gait-changes",
+    "path": "/symptoms/blood/anemia-numbness-and-gait-changes/",
+    "patientNeed": "빈혈과 손발 저림·보행 불편이 함께 나타날 때 비타민 B12 결핍을 살펴야 하는 이유를 설명합니다. 빈혈이 없는 신경 증상, 흡수 장애와 약물의 영향, 혈액검사의 한계, 엽산 단독 복용의 문제와 치료 후 추적을 안내합니다."
+  },
+  {
+    "id": "symptom-blood-recurrent-nosebleeds-and-bleeding-gums",
+    "path": "/symptoms/blood/recurrent-nosebleeds-and-bleeding-gums/",
+    "patientNeed": "반복되는 코피와 잇몸 출혈에서 코·치과 문제와 혈소판·출혈질환을 구분하는 과정을 설명합니다. 코피를 올바르게 압박하는 방법, 정상 검사로 배제되지 않는 문제, 복용약 확인과 응급진료 기준을 함께 안내합니다."
+  },
+  {
+    "id": "symptom-blood-prolonged-bleeding-after-dental-work",
+    "path": "/symptoms/blood/prolonged-bleeding-after-dental-work/",
+    "patientNeed": "발치나 작은 상처 뒤 출혈이 오래갈 때 국소 상처와 혈소판·응고 기능을 구분하는 과정을 설명합니다. 올바른 압박, 응급진료 신호, 정상 혈액검사의 한계와 항혈전제 복용 중 시술 준비를 자세히 안내합니다."
+  },
+  {
+    "id": "symptom-blood-heavy-periods-with-bruising",
+    "path": "/symptoms/blood/heavy-periods-with-bruising/",
+    "patientNeed": "월경과다에 코피나 멍이 동반되면 산부인과 원인과 전신 출혈 경향을 함께 살펴야 합니다. 출혈 기록, 빈혈과 철결핍, 기본 응고검사의 한계, 폰빌레브란트병 평가와 응급 진료가 필요한 상황을 설명합니다."
+  },
+  {
+    "id": "symptom-blood-joint-and-muscle-bleeding",
+    "path": "/symptoms/blood/joint-and-muscle-bleeding/",
+    "patientNeed": "큰 외상 없이 관절이 붓거나 근육에 혈종이 생기면 응고 기능과 복용약을 확인해야 합니다. 선천성·후천성 출혈질환의 차이, 감염과의 감별, 신경 압박·내부 출혈의 응급 신호와 검사 과정을 설명합니다."
+  },
+  {
+    "id": "symptom-blood-recurrent-infections",
+    "path": "/symptoms/blood/recurrent-infections/",
+    "patientNeed": "감염이 반복될 때는 횟수보다 감염 부위와 중증도, 치료 반응을 함께 봅니다. 흔한 원인과 백혈구·면역 기능 이상을 구분하고, 필요한 검사와 호중구 감소 환자의 발열 응급 신호를 설명합니다."
+  },
+  {
+    "id": "symptom-blood-fatigue-fever-and-bleeding",
+    "path": "/symptoms/blood/fatigue-fever-and-bleeding/",
+    "patientNeed": "며칠에서 수주 사이 심한 피로·발열·출혈이 함께 생겼다면 여러 혈구와 응고 기능의 변화를 확인해야 합니다. 급성백혈병 외의 원인, 필요한 검사 순서와 당일 진료·응급실 기준을 설명합니다."
+  },
+  {
+    "id": "symptom-blood-fever-night-sweats-weight-loss",
+    "path": "/symptoms/blood/fever-night-sweats-weight-loss/",
+    "patientNeed": "원인 모를 발열·흠뻑 젖는 밤땀·체중감소가 이어질 때 확인할 감염과 염증성 질환, 혈액질환을 설명합니다. B증상의 의미, 진료 준비와 단계적 검사, 재평가 및 응급 신호를 정리합니다."
+  },
+  {
+    "id": "symptom-blood-persistent-enlarged-lymph-nodes",
+    "path": "/symptoms/blood/persistent-enlarged-lymph-nodes/",
+    "patientNeed": "목·겨드랑이·사타구니 멍울의 위치와 변화로 감염·약물 반응·림프종 등을 구분하는 과정을 설명합니다. 결핵검사와 혈액검사의 한계, 조직검사 선택, 추적 관찰과 신속한 진료 기준을 정리합니다."
+  },
+  {
+    "id": "symptom-blood-persistent-bone-pain-and-fractures",
+    "path": "/symptoms/blood/persistent-bone-pain-and-fractures/",
+    "patientNeed": "허리와 갈비뼈 통증이 오래가거나 작은 충격으로 골절이 생겼을 때 골다공증과 다발골수종을 구분하는 단서, 혈액검사와 영상검사의 역할, 신속한 전문 진료가 필요한 증상을 설명합니다."
+  },
+  {
+    "id": "symptom-blood-thirst-constipation-and-weakness",
+    "path": "/symptoms/blood/thirst-constipation-and-weakness/",
+    "patientNeed": "갈증과 잦은 소변에 변비와 무기력이 함께 나타날 때 고칼슘혈증을 확인하는 이유, 당뇨와 부갑상선질환 및 혈액질환의 차이, 칼슘검사 해석과 전문 진료가 필요한 상황을 설명합니다."
+  },
+  {
+    "id": "symptom-blood-itching-after-warm-showers",
+    "path": "/symptoms/blood/itching-after-warm-showers/",
+    "patientNeed": "샤워 뒤 반복되는 전신 가려움의 흔한 피부 원인과 진성적혈구증가증의 연관성을 살펴봅니다. 발진 유무, 동반 증상, 혈액검사의 해석과 진료가 필요한 시점을 자세히 안내합니다."
+  },
+  {
+    "id": "symptom-blood-red-burning-hands-and-feet",
+    "path": "/symptoms/blood/red-burning-hands-and-feet/",
+    "patientNeed": "손발이 붉고 뜨거우며 화끈거리는 증상에서 홍색사지통증, 신경병증, 염증과 혈액질환을 구분하는 방법을 설명합니다. 안전한 냉각 방법과 검사 순서, 응급 진료가 필요한 신호도 알아봅니다."
+  },
+  {
+    "id": "symptom-blood-flushing-headache-blurred-vision",
+    "path": "/symptoms/blood/flushing-headache-blurred-vision/",
+    "patientNeed": "얼굴 붉어짐에 두통, 어지럼과 시야 흐림이 반복될 때 흔한 원인과 적혈구 증가 및 과점도 증후군의 단서를 살펴봅니다. 혈액검사의 의미와 응급 신호, 안전한 진료 순서를 안내합니다."
+  },
+  {
+    "id": "symptom-rheumatology-morning-stiffness-swollen-hand-foot-joints",
+    "path": "/symptoms/rheumatology/morning-stiffness-swollen-hand-foot-joints/",
+    "patientNeed": "아침마다 손이 뻣뻣하고 손가락·발가락 관절이 붓는다면 무엇을 확인해야 할까요? 류마티스관절염과 다른 원인의 차이, 혈액검사의 한계, 조기 진료가 필요한 신호와 생활 기록 방법을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-sudden-hot-red-swollen-joint-gout-infection",
+    "path": "/symptoms/rheumatology/sudden-hot-red-swollen-joint-gout-infection/",
+    "patientNeed": "밤사이 엄지발가락이나 무릎이 붉게 붓고 뜨겁다면 통풍뿐 아니라 감염성 관절염도 구분해야 합니다. 응급 신호, 요산검사의 한계, 관절액검사와 급성·장기 치료의 차이를 자세히 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-activity-related-joint-pain-osteoarthritis-rheumatoid",
+    "path": "/symptoms/rheumatology/activity-related-joint-pain-osteoarthritis-rheumatoid/",
+    "patientNeed": "걷거나 손을 쓸수록 아프면 퇴행성관절염일까요? 통증 시간대와 부종, 아픈 관절의 위치를 해석하는 방법부터 엑스레이·혈액검사의 한계, 운동과 약물치료 원칙까지 정리합니다."
+  },
+  {
+    "id": "symptom-rheumatology-dactylitis-nail-changes-psoriatic-arthritis",
+    "path": "/symptoms/rheumatology/dactylitis-nail-changes-psoriatic-arthritis/",
+    "patientNeed": "손가락·발가락 전체가 소시지처럼 붓거나 손톱이 패이고 들뜨는 증상이 함께 있나요? 건선관절염의 단서, 감염과 통풍의 감별, 검사와 치료 원칙 및 진료 준비 방법을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-night-back-pain-inflammatory-axial-spondyloarthritis",
+    "path": "/symptoms/rheumatology/night-back-pain-inflammatory-axial-spondyloarthritis/",
+    "patientNeed": "새벽에 허리가 아파 깨고 움직이면 풀리는 증상이 반복될 때 확인할 내용을 정리합니다. 축성 척추관절염의 단서, HLA-B27·염증수치·MRI의 한계, 동반 증상과 치료·운동 원칙을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-recurrent-heel-achilles-pain-enthesitis",
+    "path": "/symptoms/rheumatology/recurrent-heel-achilles-pain-enthesitis/",
+    "patientNeed": "반복되는 발뒤꿈치 통증이 족저근막염인지 류마티스 질환의 부착부염인지 궁금하다면 확인해 보세요. 통증 위치와 동반 증상, 파열·감염 경고 신호, 검사와 운동·치료 원칙을 정리했습니다."
+  },
+  {
+    "id": "symptom-rheumatology-reactive-arthritis-after-diarrhea-urinary-infection",
+    "path": "/symptoms/rheumatology/reactive-arthritis-after-diarrhea-urinary-infection/",
+    "patientNeed": "장염·설사나 배뇨통이 나은 뒤 무릎과 발목이 붓는다면 반응성 관절염을 살펴볼 수 있습니다. 관절 감염과의 차이, 눈·피부 동반 증상, 감염 검사와 HLA-B27의 한계, 치료 원칙을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-raynaud-finger-color-change",
+    "path": "/symptoms/rheumatology/raynaud-finger-color-change/",
+    "patientNeed": "추위나 긴장에 손가락이 하얗게 또는 파랗게 변하며 저릴 때 레이노 현상을 어떻게 살피는지 설명합니다. 일차성과 이차성의 차이, 상처와 지속 통증의 위험 신호, 검사·보온·치료의 원칙을 정리했습니다."
+  },
+  {
+    "id": "symptom-rheumatology-persistent-dry-eyes-and-mouth",
+    "path": "/symptoms/rheumatology/persistent-dry-eyes-and-mouth/",
+    "patientNeed": "눈과 입이 함께 마르고 마른 음식을 삼키기 어렵다면 약물·환경·혈당 문제와 쇼그렌병을 구분해야 합니다. 건조 증상의 기록법, 눈물·침샘 검사, 항체검사의 한계와 진료가 필요한 신호를 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-painful-red-eye-photophobia-blurred-vision",
+    "path": "/symptoms/rheumatology/painful-red-eye-photophobia-blurred-vision/",
+    "patientNeed": "눈 충혈에 통증·눈부심·시야 흐림이 겹치면 당일 안과 평가가 필요할 수 있습니다. 포도막염과 공막염, 감염성 각막염·급성 녹내장의 차이와 류마티스질환과의 연결, 검사와 치료 원칙을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-photosensitive-rash-with-joint-pain",
+    "path": "/symptoms/rheumatology/photosensitive-rash-with-joint-pain/",
+    "patientNeed": "햇빛 뒤 반복되는 발진과 관절통은 일광 자극·약물 반응부터 루푸스까지 다양한 원인이 있습니다. 피부와 관절 증상의 기록법, 항핵항체 해석, 소변검사가 필요한 이유와 진료를 서둘러야 할 신호를 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-recurrent-oral-and-genital-ulcers",
+    "path": "/symptoms/rheumatology/recurrent-oral-and-genital-ulcers/",
+    "patientNeed": "반복되는 구강·생식기 궤양은 베체트병을 포함해 여러 원인을 구분해야 합니다. 눈·피부·관절·혈관 증상의 확인법, HLA-B51과 검사 한계, 응급 신호와 안전한 관리 방법을 자세히 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-persistent-leg-purpura-and-red-spots",
+    "path": "/symptoms/rheumatology/persistent-leg-purpura-and-red-spots/",
+    "patientNeed": "다리의 붉은 점과 자주색 반점은 혈소판·출혈 문제, 약물, 피부 혈관염 등을 구분해야 합니다. 자반의 양상과 전신 동반 증상, 소변검사·피부생검의 의미, 당일 진료와 응급실이 필요한 기준을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-puffy-fingers-skin-thickening-stiffness",
+    "path": "/symptoms/rheumatology/puffy-fingers-skin-thickening-stiffness/",
+    "patientNeed": "손가락 부종 뒤 피부가 두꺼워지고 펴기 어려워지면 전신경화증을 포함한 여러 원인을 살펴야 합니다. 레이노현상·손끝 상처·속쓰림·숨참의 의미, 항체검사와 장기 평가, 신장 위기의 응급 신호를 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-numbness-with-foot-or-wrist-weakness",
+    "path": "/symptoms/rheumatology/numbness-with-foot-or-wrist-weakness/",
+    "patientNeed": "손발 저림에 발처짐·손목 힘 빠짐이 생기면 신경 손상 위치와 진행 속도를 확인해야 합니다. 혈관염성 신경병증과 당뇨·압박 신경병증의 차이, 응급 신호, 신경전도·근전도 검사 및 치료 원칙을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-proximal-muscle-weakness-stairs-hair-washing",
+    "path": "/symptoms/rheumatology/proximal-muscle-weakness-stairs-hair-washing/",
+    "patientNeed": "허벅지·어깨의 힘이 떨어져 계단 오르기나 머리 감기가 어려울 때 확인할 근염의 증상과 감별질환을 설명합니다. 피부근염·면역매개 괴사성 근병증·봉입체근염, CK 검사 한계, 호흡·삼킴 응급 신호와 치료·재활 원칙을 정리합니다."
+  },
+  {
+    "id": "symptom-rheumatology-shoulder-hip-stiffness-after-50",
+    "path": "/symptoms/rheumatology/shoulder-hip-stiffness-after-50/",
+    "patientNeed": "50세 이후 양쪽 어깨와 엉덩이가 갑자기 아프고 아침에 몸이 굳는다면 류마티스성 다발근통을 비롯한 원인을 확인합니다. 오십견·근염과의 차이, 필요한 검사, 두통·시력 이상을 동반할 때의 대처를 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-new-headache-jaw-pain-visual-symptoms",
+    "path": "/symptoms/rheumatology/new-headache-jaw-pain-visual-symptoms/",
+    "patientNeed": "새 두통에 씹을 때 턱 통증과 시야 변화가 함께 나타나면 거대세포동맥염을 포함한 원인을 신속히 확인해야 합니다. 응급 신호, 염증 검사와 혈관 검사, 치료를 서두르는 이유를 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-widespread-pain-unrefreshing-sleep",
+    "path": "/symptoms/rheumatology/widespread-pain-unrefreshing-sleep/",
+    "patientNeed": "온몸 통증이 오래가고 잠을 자도 개운하지 않을 때 섬유근통과 함께 확인할 원인을 알아봅니다. 피로·수면·집중력 증상, 필요한 검사와 한계, 운동·수면·약물 치료의 원칙을 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-recurrent-fever-rash-joint-pain",
+    "path": "/symptoms/rheumatology/recurrent-fever-rash-joint-pain/",
+    "patientNeed": "원인 모를 발열에 발진과 관절통이 함께 나타날 때 감염, 성인형 스틸병, 루푸스, 혈관염 등을 어떻게 구분하는지 설명합니다. 응급 신호, 체온·발진 기록법, 검사와 치료의 원칙을 알아봅니다."
+  },
+  {
+    "id": "symptom-rheumatology-dry-cough-breathlessness-joint-skin",
+    "path": "/symptoms/rheumatology/dry-cough-breathlessness-joint-skin/",
+    "patientNeed": "마른기침과 숨참에 관절 부종, 레이노현상, 피부 변화가 동반될 때 류마티스 질환 관련 폐질환을 확인하는 과정을 설명합니다. 간질성폐질환과 폐고혈압, 감염·약물 영향, 검사와 응급 신호를 알아봅니다."
+  },
+  {
+    "id": "symptom-rheumatology-foamy-bloody-urine-edema-joint-rash",
+    "path": "/symptoms/rheumatology/foamy-bloody-urine-edema-joint-rash/",
+    "patientNeed": "거품뇨·혈뇨·부종과 관절통·발진이 함께 있을 때 루푸스신염과 혈관염 등 전신 질환의 신장 침범을 확인합니다. 소변·혈액검사, 신장 조직검사, 약물·식사 관리와 응급 신호를 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-dysphagia-skin-tightening-muscle-weakness",
+    "path": "/symptoms/rheumatology/dysphagia-skin-tightening-muscle-weakness/",
+    "patientNeed": "음식이 걸리고 삼키기 어려운 증상에 손가락 피부 변화나 근력 저하가 동반된다면 전신경화증·근염 등도 살펴야 합니다. 연하곤란의 원인, 흡인 위험, 내시경과 삼킴 검사, 응급 신호를 설명합니다."
+  },
+  {
+    "id": "symptom-rheumatology-bowel-symptoms-joint-pain",
+    "path": "/symptoms/rheumatology/bowel-symptoms-joint-pain/",
+    "patientNeed": "복통·설사·혈변과 관절통이 함께 반복될 때 확인할 염증성 장질환과 장 관련 관절염, 감염 후 관절염을 설명합니다. 위험 신호, 대변검사·내시경의 역할, 소화기와 류마티스 진료를 연결하는 방법을 알아봅니다."
+  },
+  {
+    "id": "symptom-rheumatology-recurrent-thrombosis-pregnancy-loss",
+    "path": "/symptoms/rheumatology/recurrent-thrombosis-pregnancy-loss/",
+    "patientNeed": "반복되는 혈전이나 임신 손실을 경험했을 때 항인지질항체증후군을 어떻게 평가하는지 설명합니다. 항체 양성과 질환의 차이, 재검 이유, 응급 신호와 임신 전 상담, 항응고 치료 중 주의할 점을 정리했습니다."
+  },
+  {
+    "id": "health-lab-results-high-white-blood-cell-count-leukemia",
+    "path": "/health/lab-results/high-white-blood-cell-count-leukemia/",
+    "patientNeed": "백혈구 증가가 발견되었을 때 총수와 분획, 절대수, 말초혈액도말, 이전 검사와의 변화를 함께 읽는 방법과 재검·혈액내과 의뢰·응급평가가 필요한 상황을 설명합니다."
+  },
+  {
+    "id": "health-lab-results-low-white-blood-cell-count-neutropenia",
+    "path": "/health/lab-results/low-white-blood-cell-count-neutropenia/",
+    "patientNeed": "낮은 백혈구와 호중구 결과에서 WBC·ANC·분획의 차이, 단위, 약물과 감염 영향, 지속 여부, 추가 검사와 감염 응급 신호를 환자 눈높이에서 자세히 설명합니다."
+  },
+  {
+    "id": "health-lab-results-low-platelet-count-without-bleeding",
+    "path": "/health/lab-results/low-platelet-count-without-bleeding/",
+    "patientNeed": "증상 없이 발견된 혈소판 감소에서 단위와 추세, 검체 응집에 의한 가성감소, ITP·약물·간질환·TTP·HIT 감별, 재검과 긴급 진료 기준을 자세히 설명합니다."
+  },
+  {
+    "id": "health-lab-results-high-platelet-count-thrombosis-risk",
+    "path": "/health/lab-results/high-platelet-count-thrombosis-risk/",
+    "patientNeed": "혈소판 증가가 곧 혈전이나 혈액암을 뜻하지는 않습니다. 결과지의 단위와 변화 추세, 반응성 증가와 본태성 혈소판증가증, 추가 검사와 출혈·혈전 응급 신호를 자세히 설명합니다."
+  },
+  {
+    "id": "health-lab-results-high-hemoglobin-hematocrit-erythrocytosis",
+    "path": "/health/lab-results/high-hemoglobin-hematocrit-erythrocytosis/",
+    "patientNeed": "헤모글로빈과 헤마토크릿 상승을 탈수에 따른 농축, 산소 부족에 대한 반응, 진성적혈구증가증으로 나누어 설명합니다. 단위·추세·추가 검사와 진료 시점, 약물 확인과 자가 사혈을 피해야 하는 이유를 담았습니다."
+  },
+  {
+    "id": "health-lab-results-low-red-white-cells-platelets-pancytopenia",
+    "path": "/health/lab-results/low-red-white-cells-platelets-pancytopenia/",
+    "patientNeed": "혈액검사에서 여러 혈구가 함께 낮은 범혈구감소의 의미를 설명합니다. 헤모글로빈·호중구 절대수·혈소판과 추세를 읽고, 영양·약물·감염·간비장·골수 원인, 추가 검사와 신속한 진료가 필요한 신호를 살펴봅니다."
+  },
+  {
+    "id": "health-lab-results-monoclonal-protein-mgus-myeloma-results",
+    "path": "/health/lab-results/monoclonal-protein-mgus-myeloma-results/",
+    "patientNeed": "M단백·단클론단백이 검출되었을 때 MGUS, 무증상 골수종, 다발골수종을 구분하는 검사와 추적 과정을 설명합니다. 전기영동·면역고정·유리경쇄의 차이, 신장 기능과의 관계, 진료를 서둘러야 할 신호를 정리했습니다."
+  },
+  {
+    "id": "health-lab-results-positive-ana-test-interpretation",
+    "path": "/health/lab-results/positive-ana-test-interpretation/",
+    "patientNeed": "ANA 양성의 의미, 역가와 패턴 읽는 법, 루푸스 진단에 필요한 증상과 추가 검사, 재검이 필요한 경우와 신속히 진료받을 상황을 설명합니다."
+  },
+  {
+    "id": "health-lab-results-rf-anti-ccp-positive-interpretation",
+    "path": "/health/lab-results/rf-anti-ccp-positive-interpretation/",
+    "patientNeed": "RF와 항CCP항체 양성의 의미, 검사 수치와 기준범위, 무증상 양성과 혈청음성 류마티스관절염, 관절부종이 있을 때 필요한 평가와 재검의 한계를 설명합니다."
+  },
+  {
+    "id": "health-lab-results-esr-crp-high-inflammation-interpretation",
+    "path": "/health/lab-results/esr-crp-high-inflammation-interpretation/",
+    "patientNeed": "ESR과 CRP가 높을 때 감염·자가면역질환·다른 원인을 구분하는 법, mg/L와 mg/dL 단위 환산, 정상 수치의 한계, 재검과 신속한 진료가 필요한 상황을 설명합니다."
   }
 ]
