@@ -947,12 +947,7 @@ export function PageContent({ page }: { page: Page }) {
           <div
             className={`container page-content library-page ${directory ? 'library-directory' : 'library-detail'} ${hasToc ? 'article-layout' : ''}`}
           >
-            {hasToc && (
-              <ArticleNavigation
-                label={t.contents}
-                entries={page.blocks.some((b) => b.bodyHtml) ? tocEntries : tocEntries.slice(0, 8)}
-              />
-            )}
+            {hasToc && <ArticleNavigation label={t.contents} entries={tocEntries} />}
             <article className="main-article">
               {notice && <NoticeMeta notice={notice} initialDay={koreaDate()} />}
               {page.id === 'visit' ? (
