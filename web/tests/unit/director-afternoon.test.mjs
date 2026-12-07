@@ -10,7 +10,7 @@ const data = await loadContent();
 const newSymptoms = data.pages.filter((p) => p.path.startsWith('/symptoms/cardio/'));
 it('exposes all 20 symptom guides consistently without replacing disease or follow-up articles', () => {
   expect(newSymptoms).toHaveLength(20);
-  expect(data.pages.filter((p) => p.path.startsWith('/diseases/cardio/'))).toHaveLength(20);
+  expect(data.pages.filter((p) => p.path.startsWith('/diseases/cardio/'))).toHaveLength(23);
   const hub = data.pages.find((p) => p.id === 'symptoms');
   for (const p of newSymptoms) {
     expect(hubIds('symptoms')).toContain(p.id);

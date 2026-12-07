@@ -5,7 +5,7 @@ export function ArticleNavigation({ label, entries }: { label: string; entries: 
       <details className="article-toc sidebar-box">
         <summary>{label}</summary>
         <nav className="toc-content" aria-label={label}>
-          {entries.slice(0, 8).map((entry) => (
+          {entries.map((entry) => (
             <a key={entry.id} href={`#${entry.id}`}>
               {entry.label}
             </a>

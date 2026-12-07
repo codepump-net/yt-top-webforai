@@ -7,13 +7,13 @@ const url = (path: string) => `http://127.0.0.1:3000${manifest.basePath}${path}`
 test('category aliases, actual counts and expanded symptom categories work', async ({ page }) => {
   await page.goto(url('/diseases/'));
   await page.getByLabel('어떤 질환이 궁금하신가요?').fill('심장혈관');
-  await expect(page.locator('.result-card')).toHaveCount(20);
-  await expect(page.locator('.result-count')).toContainText('20개');
-  await page.getByRole('button', { name: '심장·혈관 20개', exact: true }).click();
-  await expect(page.getByRole('button', { name: '심장·혈관 20개', exact: true })).toContainText(
-    '20',
+  await expect(page.locator('.result-card')).toHaveCount(23);
+  await expect(page.locator('.result-count')).toContainText('23개');
+  await page.getByRole('button', { name: '심장·혈관 23개', exact: true }).click();
+  await expect(page.getByRole('button', { name: '심장·혈관 23개', exact: true })).toContainText(
+    '23',
   );
-  await expect(page.locator('.result-count')).toHaveText('심장·혈관 · “심장혈관” 검색 결과 20개');
+  await expect(page.locator('.result-count')).toHaveText('심장·혈관 · “심장혈관” 검색 결과 23개');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.goto(url('/symptoms/'));
   await expect(page.locator('.filter-row button')).toHaveCount(12);
@@ -87,5 +87,55 @@ test('visa safety and document panels match all five translated page languages',
     await expect(page.locator('.document-notice')).toHaveCount(1);
     await expect(page.locator('.article-clinic')).toHaveCount(0);
     expect(await page.locator('.article-footer').innerText()).not.toMatch(/[가-힣]/);
+  }
+});
+
+test('revised cardiovascular articles retain their figures, tables and linked references on mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  // Exercise the local export independently of external video service availability.
+  await page.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ body: '' }));
+  const articles = [
+    ['hypertension', 3, 2, 8],
+    ['secondary-hypertension', 2, 1, 6],
+    ['dyslipidemia', 16, 2, 6],
+    ['atherosclerosis', 6, 0, 6],
+    ['stable-angina', 2, 0, 7],
+    ['acute-myocardial-infarction', 6, 0, 8],
+    ['vasospastic-angina', 3, 0, 5],
+    ['myocardial-bridge', 1, 0, 6],
+  ] as const;
+  for (const [slug, images, tables, references] of articles) {
+    await page.goto(url('/diseases/cardio/' + slug + '/'));
+    const body = page.locator('.article-manuscript');
+    await expect(body.locator('img')).toHaveCount(images);
+    await expect(body.locator('table')).toHaveCount(tables);
+    await expect(page.locator('#sources li[id^="guide-"]')).toHaveCount(references);
+    const links = body.locator('a[href^="#"]');
+    expect(
+      await links.evaluateAll((elements) =>
+        elements.every(
+          (a) => document.querySelectorAll((a as HTMLAnchorElement).hash).length === 1,
+        ),
+      ),
+    ).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    if (slug === 'acute-myocardial-infarction') {
+      await expect(body.locator('iframe')).toHaveAttribute(
+        'src',
+        /youtube-nocookie\.com\/embed\/0Oe39EJvP7Q$/,
+      );
+      const video = body.locator('video');
+      await video.evaluate(async (element: HTMLVideoElement) => {
+        element.muted = true;
+        await element.play();
+      });
+      await expect
+        .poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime))
+        .toBeGreaterThan(0);
+    }
   }
 });

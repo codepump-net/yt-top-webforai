@@ -49,6 +49,7 @@ import { NoticeDocument } from './notice-document';
 import { OfficialChannels } from './official-channels';
 import { koreaDate, recentNotices } from '@/lib/notice-model.mjs';
 import { PatientBanner, PatientDiagram } from './patient-visuals';
+import { articleFragment } from '@/lib/article-fragment.mjs';
 import { ZoomImage } from './zoom-image';
 import { GuideCardImage } from './guide-card-image';
 
@@ -509,7 +510,7 @@ function Sources({ page }: { page: Page }) {
             {group.label && <h3>{group.label}</h3>}
             <ul>
               {group.sources.map((s, i) => (
-                <li key={s.url} id={s.id?.startsWith('ref-') ? s.id : undefined}>
+                <li key={s.id ?? s.url} id={s.id?.match(/^(ref|guide)-/) ? s.id : undefined}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer">
                     {s.title}
                     {page.sources.filter((t) => t.title === s.title).length > 1
@@ -575,6 +576,12 @@ function BodyBlocks({ page }: { page: Page }) {
         <section className="article-section" id={b.id ?? `section-${i + 1}`} key={b.heading}>
           <h2 id={b.legacyAnchor}>{b.heading}</h2>
           {b.text && <p>{articleText(b.text, page)}</p>}
+          {b.bodyHtml && (
+            <div
+              className="article-manuscript"
+              dangerouslySetInnerHTML={{ __html: articleFragment(b.bodyHtml, basePath).html }}
+            />
+          )}
           {b.paragraphs?.map((text, n) => (
             <p key={n}>{articleText(text, page)}</p>
           ))}
@@ -940,7 +947,12 @@ export function PageContent({ page }: { page: Page }) {
           <div
             className={`container page-content library-page ${directory ? 'library-directory' : 'library-detail'} ${hasToc ? 'article-layout' : ''}`}
           >
-            {hasToc && <ArticleNavigation label={t.contents} entries={tocEntries} />}
+            {hasToc && (
+              <ArticleNavigation
+                label={t.contents}
+                entries={page.blocks.some((b) => b.bodyHtml) ? tocEntries : tocEntries.slice(0, 8)}
+              />
+            )}
             <article className="main-article">
               {notice && <NoticeMeta notice={notice} initialDay={koreaDate()} />}
               {page.id === 'visit' ? (

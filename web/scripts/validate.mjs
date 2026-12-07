@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { articleFragment } from '../src/lib/article-fragment.mjs';
 import sharp from 'sharp';
 import { loadContent } from './data.mjs';
 import { sha256, pageDigest, validateContent } from './content-contract.mjs';
@@ -7,6 +8,17 @@ import { validateClinicFavicon } from './clinic-favicon-contract.mjs';
 const data = await loadContent();
 const mode = process.argv[2] ?? 'review';
 const errors = validateContent(data.pages, { ...data, mode });
+const articleFiles = new Set();
+for (const page of data.pages) {
+  for (const block of page.blocks.filter((b) => b.bodyHtml)) {
+    for (const file of articleFragment(block.bodyHtml).media) articleFiles.add(file);
+  }
+}
+for (const file of articleFiles) {
+  const bytes = await fs.readFile('public' + file);
+  if (sha256(bytes) !== file.split('/').pop().split('.')[0])
+    errors.push('Article media integrity: ' + file);
+}
 const suppliedSources = new Map();
 try {
   const [favicon, logo] = await Promise.all([

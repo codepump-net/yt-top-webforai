@@ -40,7 +40,7 @@ test('home search stays in the opening section and opens local aliases without a
   await expect(page.getByRole('button', { name: /^공지사항 \d+개$/ })).toBeVisible();
   await expect(page.locator('.search-privacy')).toContainText('개인정보는 입력하지 마세요');
   await page.getByRole('button', { name: /^질환 \d+개$/ }).click();
-  await expect(page.locator('.result-card[href*="/diseases/cardio/"]')).toHaveCount(20);
+  await expect(page.locator('.result-card[href*="/diseases/cardio/"]')).toHaveCount(23);
   await expect(page.locator('.result-card[href*="/cases/"]')).toHaveCount(0);
 });
 

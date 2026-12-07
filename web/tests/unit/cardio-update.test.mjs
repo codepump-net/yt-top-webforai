@@ -13,8 +13,8 @@ const data = await loadContent();
 const page = (id) => data.pages.find((p) => p.id === id);
 const diseases = data.pages.filter((p) => p.path.startsWith('/diseases/cardio/'));
 
-it('provides twenty distinct medical disease guides with all sixty manuscript answers and existing URL syntax', () => {
-  expect(diseases).toHaveLength(20);
+it('provides twenty-three distinct medical disease guides with all sixty manuscript answers and existing URL syntax', () => {
+  expect(diseases).toHaveLength(23);
   expect(
     diseases.reduce(
       (n, p) => n + p.questions.filter((q) => q.id?.startsWith('question-')).length,

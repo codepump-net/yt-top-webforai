@@ -68,6 +68,7 @@ export const pageSchema = z
         .object({
           id: anchor.optional(),
           legacyAnchor: anchor.optional(),
+          bodyHtml: z.string().min(1).optional(),
           heading: z.string().min(2),
           text: z.string().refine((t) => t.length === 0 || t.length >= 20, 'Paragraph too short'),
           paragraphs: z.array(z.string().min(10)).optional(),
@@ -93,6 +94,7 @@ export const pageSchema = z
         .refine(
           (b) =>
             b.text ||
+            b.bodyHtml ||
             b.items?.length ||
             b.steps?.length ||
             b.paragraphs?.length ||

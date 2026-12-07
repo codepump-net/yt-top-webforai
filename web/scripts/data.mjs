@@ -45,6 +45,7 @@ export async function loadContent() {
     'src/lib/search-model.mjs',
     '../content/search-aliases.json',
     'src/lib/article-guidance.mjs',
+    'src/lib/article-fragment.mjs',
     '../content/encyclopedia-categories.json',
     'src/lib/information-architecture.mjs',
     'src/lib/site.ts',

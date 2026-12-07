@@ -49,8 +49,8 @@ test('encyclopedias filter and search real articles, and reset remains usable', 
   page,
 }) => {
   await page.goto(url('/diseases/'));
-  await page.getByRole('button', { name: '심장·혈관 20개', exact: true }).click();
-  await expect(page.locator('.result-card')).toHaveCount(20);
+  await page.getByRole('button', { name: '심장·혈관 23개', exact: true }).click();
+  await expect(page.locator('.result-card')).toHaveCount(23);
   await page.locator('input').fill('승모판');
   await expect(page.locator('.result-card').first()).toHaveAttribute(
     'href',

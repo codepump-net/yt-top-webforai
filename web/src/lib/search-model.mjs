@@ -1,3 +1,4 @@
+import { articleFragment } from './article-fragment.mjs';
 import aliases from '../../../content/search-aliases.json' with { type: 'json' };
 import notices from '../../../content/notices.json' with { type: 'json' };
 import { directoryTerms, discoverable, guideRole, sectionId } from './information-architecture.mjs';
@@ -48,6 +49,7 @@ export function searchItems(pages, href = (path) => path) {
         [
           b.heading,
           b.text,
+          b.bodyHtml ? articleFragment(b.bodyHtml).text : '',
           ...(b.paragraphs ?? []),
           ...(b.followingParagraphs ?? []),
           ...(b.subsections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),

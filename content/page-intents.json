@@ -1308,5 +1308,20 @@
     "id": "health-lab-results-esr-crp-high-inflammation-interpretation",
     "path": "/health/lab-results/esr-crp-high-inflammation-interpretation/",
     "patientNeed": "ESR과 CRP가 높을 때 감염·자가면역질환·다른 원인을 구분하는 법, mg/L와 mg/dL 단위 환산, 정상 수치의 한계, 재검과 신속한 진료가 필요한 상황을 설명합니다."
+  },
+  {
+    "id": "cardio-secondary-hypertension",
+    "path": "/diseases/cardio/secondary-hypertension/",
+    "patientNeed": "원인 검사가 필요한 상황을 알고 혈압 기록과 복용 중인 약을 준비한다."
+  },
+  {
+    "id": "cardio-vasospastic-angina",
+    "path": "/diseases/cardio/vasospastic-angina/",
+    "patientNeed": "휴식 중 흉통과 관상동맥 경련의 관련성을 이해하고 응급 대응과 추적 진료를 준비한다."
+  },
+  {
+    "id": "cardio-myocardial-bridge",
+    "path": "/diseases/cardio/myocardial-bridge/",
+    "patientNeed": "심근교가 우연히 발견된 경우와 흉통을 동반하는 경우의 평가 차이를 이해한다."
   }
 ]
