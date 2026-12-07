@@ -43,6 +43,8 @@ FAQ 구조화 데이터는 화면의 질문·답변과 일치해야 한다. 공�
 
 XML은 production에서 132개 색인 후보를 제공한다. `/search/`, `/cases/`, `/404.html`은 제외한다. XML 제출은 수집·색인 완료 증거가 아니며, 내부 링크도 함께 유지한다. [Google 사이트맵 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview).
 
+프레임워크가 오류 화면을 일반 경로(`/404/`, `/_not-found/`)로도 내보내면 호스트가 HTTP 200으로 제공한다. 빌드는 이 사본을 지우고 `404.html`만 남기며, 정적 감사는 원장 경로와 검색엔진 소유 확인 파일 외의 HTML을 거절한다.
+
 review/noindex는 인증 수단이 아니다. robots로 검토 문서를 전부 막아 noindex 읽기를 방해하지 않는다. 하위 경로의 robots 파일은 호스트 루트 파일과 역할이 같다고 가정하지 않는다.
 
 ## 6. 검증과 성과 확인

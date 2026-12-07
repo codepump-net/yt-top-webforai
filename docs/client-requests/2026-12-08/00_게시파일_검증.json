@@ -1,0 +1,343 @@
+{
+  "검토PDF": "심장혈관_질환백과_8편_진료지침반영_검토.pdf",
+  "의학적_재서술": false,
+  "글": [
+    {
+      "번호": "001",
+      "제목": "본태성 고혈압",
+      "글폴더": "글별_게시파일/001_본태성_고혈압",
+      "이미지": 3,
+      "표": 2,
+      "MP4": 0,
+      "YouTube": 0,
+      "지침_원문_수": 8,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/01_고혈압성_뇌출혈_CT.png",
+          "bytes": 1566946,
+          "sha256": "207aea3df487c51314e327b1e6dfd4b06d76da7080c449dd9d7001db01d6e69d"
+        },
+        {
+          "file": "media/02_고혈압성_망막병증_안저.jpeg",
+          "bytes": 15822,
+          "sha256": "824db3d680ba6ceabc3eb50cb28a9cc8a9296b50955a247c0df369398b94ddd2"
+        },
+        {
+          "file": "media/03_고혈압성_심부전_흉부_Xray.png",
+          "bytes": 2912466,
+          "sha256": "3dbc801c40278561f5fa03c289fbb565490d3a91efc8ff07573212a48a09255a"
+        }
+      ]
+    },
+    {
+      "번호": "002",
+      "제목": "이차성 고혈압",
+      "글폴더": "글별_게시파일/002_이차성_고혈압",
+      "이미지": 2,
+      "표": 1,
+      "MP4": 0,
+      "YouTube": 0,
+      "지침_원문_수": 6,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/01_원발알도스테론증_부신_CT.jpg",
+          "bytes": 295542,
+          "sha256": "550761609cdd70325cc25794be443b12377428d0bc7351953060931c2d624d6d"
+        },
+        {
+          "file": "media/02_좌측_신동맥_분지협착_혈관조영.png",
+          "bytes": 788521,
+          "sha256": "94870f515308b5d9332942a5533ce6e4dabf14d07e34beb1c792d5a5cf5f193f"
+        }
+      ]
+    },
+    {
+      "번호": "003",
+      "제목": "이상지질혈증",
+      "글폴더": "글별_게시파일/003_이상지질혈증",
+      "이미지": 16,
+      "표": 2,
+      "MP4": 0,
+      "YouTube": 0,
+      "지침_원문_수": 6,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/01_causes.png",
+          "bytes": 1837087,
+          "sha256": "3c65e8cc6a30281d8391e9815a314c4fb17005da513219f274f8095e17e7eadc"
+        },
+        {
+          "file": "media/02_xanthoma.png",
+          "bytes": 584705,
+          "sha256": "8128f4c22e5c281040541966ae85dd56d7754efd525969728df568b4d2361f6e"
+        },
+        {
+          "file": "media/03_blood.jpg",
+          "bytes": 82558,
+          "sha256": "7a52a49e13292bdca474e95a5ab790e4eba7bb7946cba33a13ef42c09960637e"
+        },
+        {
+          "file": "media/04_carotid.jpg",
+          "bytes": 216415,
+          "sha256": "abe49a98ce4f99a38fc5545d8c776c48fb1951a5ab7bd05732607ca4b5254e76"
+        },
+        {
+          "file": "media/05_management.png",
+          "bytes": 1745246,
+          "sha256": "bd0a25e2a377e452ef8c86aa1c3f76d5b3c58c738f4a1b9e139e227031b8c6eb"
+        },
+        {
+          "file": "media/06_foods.png",
+          "bytes": 2000361,
+          "sha256": "48ee619f9defac1b5d98bd8476745b91370658a43a856caf9c704c669b65c2de"
+        },
+        {
+          "file": "media/07_coronary.png",
+          "bytes": 483123,
+          "sha256": "1d364cb4d264f28534a71be4e9fcc21284332f36b30a20143045f96f1aca8514"
+        },
+        {
+          "file": "media/08_stroke.png",
+          "bytes": 117458,
+          "sha256": "e3ab5f782e0530cd7ff8fc1a9e403bf7acc39197b94c0b9022b4567f827670b4"
+        },
+        {
+          "file": "media/08_stroke_original.jpg",
+          "bytes": 92533,
+          "sha256": "8104c54258c8c019cda57553a5e2809a75ea76d444878740ea917a12ae788e6a"
+        },
+        {
+          "file": "media/stroke_ct_annotated.svg",
+          "bytes": 124726,
+          "sha256": "ce391e1567c297cdbe6dfcbebd782d60e842fa7c0fae91a5f47cb5440f652504"
+        },
+        {
+          "file": "media/09_pad.png",
+          "bytes": 755583,
+          "sha256": "590ae9daa6305cb27c321a7b4524d1e8be79d804b7f76e527136501839c5931e"
+        },
+        {
+          "file": "media/09_pad_original.jpg",
+          "bytes": 370919,
+          "sha256": "c799c370340f879295b4dba6fdf98522016e7094e4c9ea6e80e8214810021c2b"
+        },
+        {
+          "file": "media/pad_cta_annotated.svg",
+          "bytes": 495921,
+          "sha256": "9aa053f126a4558296ef127922af7810767c0f1548d96ef5a7b0aff094831b1a"
+        },
+        {
+          "file": "media/10_ed.png",
+          "bytes": 1815008,
+          "sha256": "15bbd712b630de28611b0212efa3b200926615c6199a5b88ffcebb6719337016"
+        },
+        {
+          "file": "media/11_pancreatitis.png",
+          "bytes": 321266,
+          "sha256": "01eb8dbdcf02e41d6b51c8d26d7c8a6d45b39bcde213a2851ed73aa5b6f9ecb4"
+        },
+        {
+          "file": "media/11_pancreatitis_original.jpg",
+          "bytes": 83963,
+          "sha256": "aa2924c1874c968d758b7c3fbdd0853f51221f5c7766332064613b3da1bad878"
+        },
+        {
+          "file": "media/pancreatitis_ct_annotated.svg",
+          "bytes": 113438,
+          "sha256": "c9a88e76a13af5bba27e2c3a40ee424f969a22d8c00e40a961fdf8caedcf6340"
+        },
+        {
+          "file": "media/12_valve.png",
+          "bytes": 747664,
+          "sha256": "3ebac75c7d5d98979a92dede4e308160b1e6445289e3caa709b1ce90eef6c0db"
+        },
+        {
+          "file": "media/12_valve_original.png",
+          "bytes": 2212453,
+          "sha256": "1e4321a71430fcff16626108ad9f9c859833f8396b9dea5016e5eda35f800f1d"
+        },
+        {
+          "file": "media/aortic_valve_left_panel.svg",
+          "bytes": 2951327,
+          "sha256": "bd1768bd97c6a993420d9ea8212a7632a8fcaa041efa6c74f3aa89c0acaca72d"
+        }
+      ]
+    },
+    {
+      "번호": "004",
+      "제목": "죽상경화증",
+      "글폴더": "글별_게시파일/004_죽상경화증",
+      "이미지": 6,
+      "표": 0,
+      "MP4": 0,
+      "YouTube": 0,
+      "지침_원문_수": 6,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/01a_carotid_duplex.png",
+          "bytes": 1324541,
+          "sha256": "30c0922d993c5573392bac7be4c55f981b3a87c59db41b88bb5739976d8e0ccb"
+        },
+        {
+          "file": "media/01b_carotid_stent.png",
+          "bytes": 774588,
+          "sha256": "4dc0c567db146f5e3f52fa75cfe48b48294bb273b0b67b47ba9496610917d60a"
+        },
+        {
+          "file": "media/02_coronary_ct.png",
+          "bytes": 889059,
+          "sha256": "3582ba0fb1ecdddbe0e484f7ef9dae0b9420c905d40fe41648684e1295c28bc2"
+        },
+        {
+          "file": "media/03_retinal_occlusion.png",
+          "bytes": 1577225,
+          "sha256": "7c967790f5cbede32246e260c36f3d52271a21e9eb92cb5ec1097f04f4353cbc"
+        },
+        {
+          "file": "media/04_leg_ct.jpg",
+          "bytes": 1843840,
+          "sha256": "4b554d8fb4cf4f8041ca1116eeca2938f61b95848a0d567323253c092992e08c"
+        },
+        {
+          "file": "media/05_brain_mri_thrombectomy.jpg",
+          "bytes": 333606,
+          "sha256": "23a30dd0955ec4594fd3948879285cc9a266715885b474713d118143d18742c1"
+        }
+      ]
+    },
+    {
+      "번호": "006",
+      "제목": "안정형 협심증",
+      "글폴더": "글별_게시파일/006_안정형_협심증",
+      "이미지": 2,
+      "표": 0,
+      "MP4": 0,
+      "YouTube": 0,
+      "지침_원문_수": 7,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/angina-types.png",
+          "bytes": 251112,
+          "sha256": "090fac97557f27b30e81a84d3d44a9b3fe125c57f4cd1826cdfe3e2f28b8179e"
+        },
+        {
+          "file": "media/spect.png",
+          "bytes": 1851927,
+          "sha256": "a0ca868273ed456358f5696d0ae906f21a14cb3dd5652e6c0b743f63663ac052"
+        }
+      ]
+    },
+    {
+      "번호": "008",
+      "제목": "심근경색",
+      "글폴더": "글별_게시파일/008_심근경색",
+      "이미지": 6,
+      "표": 0,
+      "MP4": 1,
+      "YouTube": 1,
+      "지침_원문_수": 8,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/01_stemi_nstemi.png",
+          "bytes": 244059,
+          "sha256": "256d5e7e7e71ddabc41d792cfa8979318e514c63a8470ba1a626592dfaaf8815"
+        },
+        {
+          "file": "media/03_echo.png",
+          "bytes": 66945,
+          "sha256": "d8cc565241dda5fbd06af68e297877ebbae6f51f14fd3bd4bf6f784dd03f97e4"
+        },
+        {
+          "file": "media/03_echo.mp4",
+          "bytes": 533897,
+          "sha256": "f1fb5c83335687b3fb9fb79513e448a0109a86d92fc0a57721b3399455272c63"
+        },
+        {
+          "file": "media/02_ecg_original.png",
+          "bytes": 1798779,
+          "sha256": "5ec9c3f4c2a8c7e50874874338fd205782d2366afed654524a4aef8d329b3981"
+        },
+        {
+          "file": "media/04_acute_treatment.png",
+          "bytes": 349783,
+          "sha256": "93d229abc373b7e9f6b2320e388749394f55f51b2d1ff4b86b270dc3aa1c6eef"
+        },
+        {
+          "file": "media/05_pci.jpg",
+          "bytes": 136106,
+          "sha256": "8a8267cda03135e9df388935c532e019d19fec1e3d3b5a95fdd1c793a6e7b694"
+        },
+        {
+          "file": "media/06_cabg.jpg",
+          "bytes": 321292,
+          "sha256": "dd10b7115c3b60d399d5f8222994406b354312d16c8e1b52804f8cf8b81f2d80"
+        },
+        {
+          "file": "media/07_spect.png",
+          "bytes": 498335,
+          "sha256": "60185a87001cc75f5c61664888f8221580fac4737df05d2ae21868841faa1f4f"
+        }
+      ]
+    },
+    {
+      "번호": "056",
+      "제목": "변이형 협심증",
+      "글폴더": "글별_게시파일/056_변이형_협심증",
+      "이미지": 3,
+      "표": 0,
+      "MP4": 0,
+      "YouTube": 0,
+      "지침_원문_수": 5,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/01_vasospasm.png",
+          "bytes": 202036,
+          "sha256": "8f31afa27ada3788ad37ecb6fbf2783b6e59bb65eb2d6e4b56732c3df226c938"
+        },
+        {
+          "file": "media/02_existing_angiography.png",
+          "bytes": 1464470,
+          "sha256": "96db4a709f21ffa6e8624db5132ec998d3ad1ac1d0c56608c37dea93b3d44077"
+        },
+        {
+          "file": "media/03_prevention.png",
+          "bytes": 327042,
+          "sha256": "06c7fa8db2970445f1f58f3c89473c431bf2b1df314d0134802321d43e763cf7"
+        }
+      ]
+    },
+    {
+      "번호": "057",
+      "제목": "심근교",
+      "글폴더": "글별_게시파일/057_심근교",
+      "이미지": 1,
+      "표": 0,
+      "MP4": 0,
+      "YouTube": 0,
+      "지침_원문_수": 6,
+      "원본과_의학문구_동일": true,
+      "원본과_외부링크_동일": true,
+      "파일": [
+        {
+          "file": "media/057_bridge_original.png",
+          "bytes": 1464470,
+          "sha256": "96db4a709f21ffa6e8624db5132ec998d3ad1ac1d0c56608c37dea93b3d44077"
+        }
+      ]
+    }
+  ]
+}
