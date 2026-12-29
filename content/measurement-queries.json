@@ -1,6 +1,6 @@
 {
-  "site": "https://codepump-net.github.io/yt-top-webforai/",
-  "version": "2026-09-28-v4",
+  "site": "https://yttop.kr/",
+  "version": "2026-12-30-v5",
   "originalSites": [
     "https://yttop.co.kr/",
     "http://yttop.co.kr/",
@@ -11,8 +11,20 @@
     "영통탑내과",
     "영통 탑내과"
   ],
-  "selection": "Editorial evaluation set: previous 53 questions retained and 20 distinct symptom-page questions added. No search-frequency, independent demand, indexing or AI citation result is claimed.",
+  "selection": "Editorial evaluation set. Includes single questions for the arrhythmia and cardiomyopathy guides. No claim of search frequency, indexing or observed AI citations.",
   "frequencyEvidence": null,
+  "legacySites": [
+    "https://codepump-net.github.io/yt-top-webforai/"
+  ],
+  "siteAliases": [
+    "TOP 건강백과",
+    "TOP건강백과"
+  ],
+  "previousVersions": {
+    "2026-09-11-v2": 32,
+    "2026-09-25-v3": 53,
+    "2026-09-28-v4": 73
+  },
   "queries": [
     {
       "id": "location",
@@ -428,6 +440,171 @@
       "id": "symptom-radiating-chest-pain-119",
       "query": "가슴통증이 등·턱·팔로 퍼질 때 즉시 119에 연락해야 하는 경우",
       "target": "/symptoms/cardio/radiating-chest-pain-119/"
+    },
+    {
+      "id": "cardio-arrhythmia",
+      "query": "심전도 결과지에 적힌 부정맥 이름과 약어를 어디에서 찾아볼 수 있나요?",
+      "target": "/diseases/cardio/arrhythmia/"
+    },
+    {
+      "id": "cardio-arrhythmia-tests",
+      "query": "부정맥을 확인할 때 일반 심전도와 홀터 검사는 어떻게 선택하나요?",
+      "target": "/diseases/cardio/arrhythmia/tests/"
+    },
+    {
+      "id": "cardio-atrial-fibrillation",
+      "query": "심방세동이 있는데 증상이 없어도 치료가 필요한가요?",
+      "target": "/diseases/cardio/atrial-fibrillation/"
+    },
+    {
+      "id": "cardio-atrial-flutter",
+      "query": "맥박이 분당 150회로 일정하면 심방조동인가요?",
+      "target": "/diseases/cardio/atrial-flutter/"
+    },
+    {
+      "id": "cardio-atrial-tachycardia",
+      "query": "심전도의 AT는 무엇이고 심방조동과 어떻게 다른가요?",
+      "target": "/diseases/cardio/atrial-tachycardia/"
+    },
+    {
+      "id": "cardio-supraventricular-tachycardia",
+      "query": "갑자기 맥박이 빨라졌다 멎는 발작성 상심실성 빈맥은 어떻게 확인하나요?",
+      "target": "/diseases/cardio/supraventricular-tachycardia/"
+    },
+    {
+      "id": "cardio-premature-atrial-contractions",
+      "query": "심방조기수축이 있으면 맥이 한 번 건너뛰는 느낌이 나는 이유는 뭔가요?",
+      "target": "/diseases/cardio/premature-atrial-contractions/"
+    },
+    {
+      "id": "cardio-premature-ventricular-contractions",
+      "query": "홀터 결과에 나온 PVC 부담률은 어떻게 읽나요?",
+      "target": "/diseases/cardio/premature-ventricular-contractions/"
+    },
+    {
+      "id": "cardio-ventricular-tachycardia",
+      "query": "홀터 검사에서 짧은 심실빈맥이 발견되면 무엇을 확인해야 하나요?",
+      "target": "/diseases/cardio/ventricular-tachycardia/"
+    },
+    {
+      "id": "cardio-sudden-cardiac-death-arrhythmias",
+      "query": "심정지와 관련된 부정맥에는 어떤 종류가 있나요?",
+      "target": "/diseases/cardio/sudden-cardiac-death-arrhythmias/"
+    },
+    {
+      "id": "cardio-ventricular-fibrillation",
+      "query": "심실세동이 의심되고 사람이 쓰러져 반응이 없으면 어떻게 해야 하나요?",
+      "target": "/diseases/cardio/ventricular-fibrillation/"
+    },
+    {
+      "id": "cardio-brugada-syndrome",
+      "query": "브루가다 증후군과 발열은 어떤 관련이 있나요?",
+      "target": "/diseases/cardio/brugada-syndrome/"
+    },
+    {
+      "id": "cardio-long-qt-syndrome",
+      "query": "건강검진에서 QT 연장이 나왔을 때 어떤 약과 검사를 확인하나요?",
+      "target": "/diseases/cardio/long-qt-syndrome/"
+    },
+    {
+      "id": "cardio-short-qt-syndrome",
+      "query": "QT가 짧게 측정되면 모두 짧은 QT 증후군인가요?",
+      "target": "/diseases/cardio/short-qt-syndrome/"
+    },
+    {
+      "id": "cardio-catecholaminergic-polymorphic-ventricular-tachycardia",
+      "query": "운동 중 실신과 CPVT는 어떤 관계가 있나요?",
+      "target": "/diseases/cardio/catecholaminergic-polymorphic-ventricular-tachycardia/"
+    },
+    {
+      "id": "cardio-early-repolarization-syndrome",
+      "query": "조기 재분극 소견과 조기 재분극 증후군은 어떻게 구별하나요?",
+      "target": "/diseases/cardio/early-repolarization-syndrome/"
+    },
+    {
+      "id": "cardio-wpw-syndrome",
+      "query": "심전도에서 델타파가 보이면 WPW 시술이 필요한가요?",
+      "target": "/diseases/cardio/wpw-syndrome/"
+    },
+    {
+      "id": "cardio-first-degree-av-block",
+      "query": "1도 방실차단에서 PR 간격이 길다는 말은 무슨 뜻인가요?",
+      "target": "/diseases/cardio/first-degree-av-block/"
+    },
+    {
+      "id": "cardio-bradyarrhythmia",
+      "query": "서맥성 부정맥에서 지켜봐도 되는 경우와 빠른 평가가 필요한 경우는 어떻게 다른가요?",
+      "target": "/diseases/cardio/bradyarrhythmia/"
+    },
+    {
+      "id": "cardio-sinus-bradycardia",
+      "query": "검진에서 맥박이 느리다는데 동성서맥은 무엇인가요?",
+      "target": "/diseases/cardio/sinus-bradycardia/"
+    },
+    {
+      "id": "cardio-secondary-bradycardia",
+      "query": "맥박이 느릴 때 복용 중인 약과 혈액검사를 확인하는 이유는 무엇인가요?",
+      "target": "/diseases/cardio/secondary-bradycardia/"
+    },
+    {
+      "id": "cardio-sinus-node-dysfunction",
+      "query": "빠른 맥박과 느린 맥박이 번갈아 나타나는 동기능부전은 어떻게 검사하나요?",
+      "target": "/diseases/cardio/sinus-node-dysfunction/"
+    },
+    {
+      "id": "cardio-atrial-fibrillation-slow-ventricular-response",
+      "query": "심방세동인데 맥박이 느릴 수도 있나요?",
+      "target": "/diseases/cardio/atrial-fibrillation-slow-ventricular-response/"
+    },
+    {
+      "id": "cardio-complete-av-block",
+      "query": "완전 방실차단인데도 맥박이 잡히는 이유는 무엇인가요?",
+      "target": "/diseases/cardio/complete-av-block/"
+    },
+    {
+      "id": "cardio-second-degree-av-block",
+      "query": "2도 방실차단의 유형은 심전도에서 어떻게 구별하나요?",
+      "target": "/diseases/cardio/second-degree-av-block/"
+    },
+    {
+      "id": "cardio-two-to-one-av-block",
+      "query": "2대1 방실차단은 2도 방실차단 중 어느 유형인가요?",
+      "target": "/diseases/cardio/two-to-one-av-block/"
+    },
+    {
+      "id": "cardio-mobitz-type-ii-av-block",
+      "query": "모비츠 II형 방실차단을 처음 확인하면 무엇부터 해야 하나요?",
+      "target": "/diseases/cardio/mobitz-type-ii-av-block/"
+    },
+    {
+      "id": "cardio-cardiomyopathy",
+      "query": "심근병증의 네 가지 유형과 검사 방법을 한눈에 비교할 수 있나요?",
+      "target": "/diseases/cardio/cardiomyopathy/"
+    },
+    {
+      "id": "cardio-dilated-cardiomyopathy",
+      "query": "확장성 심근병증에서 좌심실 크기와 박출률은 무엇을 의미하나요?",
+      "target": "/diseases/cardio/dilated-cardiomyopathy/"
+    },
+    {
+      "id": "cardio-hypertrophic-cardiomyopathy",
+      "query": "비후성 심근병증 진단을 받으면 가족은 어떤 검사를 상담하나요?",
+      "target": "/diseases/cardio/hypertrophic-cardiomyopathy/"
+    },
+    {
+      "id": "cardio-restrictive-cardiomyopathy",
+      "query": "제한성 심근병증에서 심장에 피가 차는 과정은 어떻게 달라지나요?",
+      "target": "/diseases/cardio/restrictive-cardiomyopathy/"
+    },
+    {
+      "id": "cardio-arrhythmogenic-cardiomyopathy",
+      "query": "부정맥유발성 심근병증에서 홀터와 심장 MRI는 무엇을 확인하나요?",
+      "target": "/diseases/cardio/arrhythmogenic-cardiomyopathy/"
+    },
+    {
+      "id": "cardio-high-grade-av-block",
+      "query": "고도 방실차단에서 여러 신호가 연달아 막히면 어떤 평가가 필요한가요?",
+      "target": "/diseases/cardio/high-grade-av-block/"
     }
   ]
 }

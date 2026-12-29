@@ -21,6 +21,8 @@ NFKC·소문자·공백으로 정규화하고 입력 단어 모두가 포함되�
 
 입력 전 안내, 색인 로딩·실패·재시도, 결과 수·분야 필터, 결과 없음·전체 목록 복구 상태를 다룬다. 입력은 최대 120자다.
 
+검색 결과에서 안내를 열면 브라우저 방문 기록에 선택 위치·분류·표시 개수와 필요한 경우 목록 순서·부분 결과 여부를 남긴다. 입력한 검색어와 본문 발췌는 이 복원 정보에 넣지 않는다. URL에 검색어가 있으면 본문 색인을 읽은 뒤 순위가 바뀌어도 선택한 안내로 돌아간다. 화면에서만 입력한 검색어로 본문 검색이 끝나기 전에 이동했다면 복원한 목록이 일부임을 알리고 전체 검색을 위한 재입력을 안내한다. 입력·초기화·필터 변경 시 이전 복원 정보를 지운다.
+
 ## 완료 조건
 
 - AC01: 대표 환자 용어로 의도한 기존 안내가 검색되며 관련성 있는 제목이 우선한다.
@@ -33,4 +35,4 @@ NFKC·소문자·공백으로 정규화하고 입력 단어 모두가 포함되�
 
 작업 예시: 기존 검색어와 해당 원고를 확인 → 별칭 1개 추가 → 다른 결과와 순위 확인 → 사례 제외·검색어 전송 방지 회귀 확인. 별칭을 의학적 근거나 검색량 증거로 사용하지 않는다.
 
-검증 접점: `tests/unit/integrated-update.test.mjs`, `analytics.test.mjs`; `tests/e2e/discovery.spec.ts`, `ui-regressions.spec.ts`, `analytics.spec.ts`.
+검증 접점: `tests/unit/integrated-update.test.mjs`, `analytics.test.mjs`; `tests/e2e/discovery.spec.ts`, `ui-regressions.spec.ts`, `analytics.spec.ts`, `reader-history.spec.ts`, `search-regressions.spec.ts`.

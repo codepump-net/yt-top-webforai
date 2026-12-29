@@ -1,5 +1,10 @@
+import cardioImages from '../../../content/cardio-images.json' with { type: 'json' };
+
 // Only select an image already assigned to, and displayed on, this page.
 export function pageImage(page, { assets, visuals, physicians }) {
+  // Explicit selection only. Other graphics in these guides include clinical
+  // recordings, third-party material and QR codes unsuitable for link previews.
+  if (Object.hasOwn(cardioImages, page.id)) return cardioImages[page.id];
   const visual =
     visuals.banners.find((item) => item.pageId === page.id) ??
     visuals.diagrams.find((item) => item.pageId === page.id);

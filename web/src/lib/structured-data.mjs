@@ -216,6 +216,7 @@ export function createStructuredData({
       width: imageAsset.width,
       height: imageAsset.height,
       caption: imageAsset.caption,
+      ...(imageAsset.preview ? { thumbnailUrl: absolute(imageAsset.preview) } : {}),
     });
   for (const p of staff)
     graph.push({
@@ -306,6 +307,7 @@ export function createStructuredData({
       headline: page.title,
       description: page.description,
       abstract: page.intro,
+      ...(imageAsset ? { image: ref(pageUrl + '#image') } : {}),
       articleSection: page.category,
       inLanguage: page.language ?? 'ko',
       url: pageUrl,

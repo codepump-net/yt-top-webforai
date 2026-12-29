@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { loadContent } from './data.mjs';
 import { sha256 } from './content-contract.mjs';
+import { exportedVideoPaths, videoSample } from './video-range.mjs';
 import { absoluteUrl, normalizeBase } from '../src/lib/urls.mjs';
 import { discoverable } from '../src/lib/information-architecture.mjs';
 import siteIdentity from '../../content/site.json' with { type: 'json' };
@@ -118,8 +119,13 @@ for (const page of data.pages) {
     file,
     sha256: sha256(html),
     bytes: html.length,
+    videoPaths: exportedVideoPaths(html, basePath),
     indexable: mode === 'production' && page.indexable,
   });
+}
+const videos = {};
+for (const url of new Set(routes.flatMap((route) => route.videoPaths))) {
+  videos[url] = videoSample(await fs.readFile('out' + url));
 }
 await fs.writeFile(
   'reports/build-manifest.json',
@@ -132,6 +138,7 @@ await fs.writeFile(
       basePath,
       builtAt: new Date().toISOString(),
       contentDigest: sha256(data),
+      videos,
       routes,
     },
     null,

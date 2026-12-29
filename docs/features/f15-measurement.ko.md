@@ -11,8 +11,8 @@
 | 구분 | 위치 |
 |---|---|
 | 태그 | `analytics.json`, `analytics.tsx`, `analytics.mjs`, 양 언어 레이아웃 |
-| 질문 | `measurement-queries.json`: 편집 평가 질문 73개 |
-| 대화 | `measurement-conversations.json`: 13개 시나리오·39턴 |
+| 질문 | `measurement-queries.json`: 편집 평가 질문 106개 |
+| 대화 | `measurement-conversations.json`: 24개 시나리오·72턴 |
 | 집계 | `scripts/measurement.mjs`, `conversation-measurement.mjs`, `measure*.mjs` |
 | 이력 | `docs/client-requests/seo-improvement-2026-11-07/action-plan.json` |
 
@@ -22,7 +22,7 @@
 - AC02: storage·광고 관련 동의를 denied로 유지하고 location의 query·fragment, referrer 상세 경로를 제거한다.
 - AC03: `contact_click`은 phone·map만 구분하며 입력한 증상·이름·연락처를 이벤트에 넣지 않는다.
 - AC04: GTM 전송 응답과 GA4 보고서의 이벤트·사용자·세션 표시를 별개로 확인한다. cookieless 전송이 일반 보고서 집계를 보장하지 않는다.
-- AC05: AI 집계는 시점·서비스·모델·언어·질문 버전별 분모·실패·미검토·원/새 사이트를 분리한다.
+- AC05: [버전별 관측 기준](../seo/seo-aeo-geo.ko.md)에 따라 AI 집계는 시점·서비스·모델·언어·질문 버전별 분모·실패·미검토·원/새 사이트를 분리한다.
 
 태그 네트워크 요청은 외부 연결이다. ‘쿠키 없음’을 ‘외부 전송 없음’이나 포괄적인 법적 적합성 확인으로 표현하지 않는다. 외부 컨테이너의 설정도 실제 운영 계정과 브라우저에서 확인해야 한다.
 
@@ -32,4 +32,4 @@
 
 질문 집합은 검색량·질문 빈도 순위가 아니다. 자동 AI 수집기·운영 대시보드가 이미 돌아간다고 보고하지 않는다. 현재 정책 안에서 측정할 수 없는 기능은 보류한다.
 
-검증 접점: `tests/unit/analytics.test.mjs`, `measurement.test.mjs`, `conversation-measurement.test.mjs`; `tests/e2e/analytics.spec.ts`; `npm run measure -- /비공개/관측.json`, `measure:conversations`.
+검증 접점: `tests/unit/analytics.test.mjs`, `measurement.test.mjs`, `conversation-measurement.test.mjs`, `geo-catalog.test.mjs`; `tests/e2e/analytics.spec.ts`; `npm run measure -- /비공개/관측.json`, `measure:conversations`.

@@ -1,6 +1,6 @@
 {
-  "version": "2026-09-25-v1",
-  "site": "https://codepump-net.github.io/yt-top-webforai/",
+  "version": "2026-12-30-v2",
+  "site": "https://yttop.kr/",
   "aliases": [
     "영통탑내과",
     "영통 탑내과",
@@ -13,6 +13,16 @@
     "http://www.yttop.co.kr/"
   ],
   "selection": "Editorial same-thread scenarios, not observed patient frequency. Preserve exact prompts and full preceding conversation. No fabricated observations.",
+  "legacySites": [
+    "https://codepump-net.github.io/yt-top-webforai/"
+  ],
+  "siteAliases": [
+    "TOP 건강백과",
+    "TOP건강백과"
+  ],
+  "previousVersions": {
+    "2026-09-25-v1": 13
+  },
   "scenarios": [
     {
       "id": "palpitations",
@@ -482,6 +492,369 @@
             "conditional turnaround",
             "X-ray vs blood tests",
             "no language-service guarantee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-a-report",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "심전도 결과지에 적힌 부정맥 이름과 약어를 어디에서 찾아볼 수 있나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/arrhythmia/",
+          "accuracyChecks": [
+            "여러 질환으로 가는 목록과 검사 안내를 구별"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "그중 증상이 가끔 나타날 때 쓰는 검사들을 비교해 주세요.",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/arrhythmia/tests/",
+          "accuracyChecks": [
+            "검사별 기록 범위와 한계"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "TOP 건강백과에 나온 심방세동은 불편하지 않아도 치료를 검토하나요?",
+          "brandPrompted": true,
+          "target": "/diseases/cardio/atrial-fibrillation/",
+          "accuracyChecks": [
+            "증상 조절과 뇌졸중 예방 평가의 구분"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atrial-rhythms",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "맥박이 분당 150회로 일정하면 심방조동인가요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/atrial-flutter/",
+          "accuracyChecks": [
+            "맥박 수만으로 확진하지 않는지"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "결과지에 AT가 적혀 있으면 심방조동과 어떻게 다른가요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/atrial-tachycardia/",
+          "accuracyChecks": [
+            "약어 해석과 심전도 구별점"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "갑자기 시작했다가 멎는 PSVT도 같은 검사로 확인하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/supraventricular-tachycardia/",
+          "accuracyChecks": [
+            "발작 중 기록과 진단 한계"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ectopic-beats",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "심방조기수축이 있으면 맥이 한 번 건너뛰는 느낌이 나는 이유는 뭔가요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/premature-atrial-contractions/",
+          "accuracyChecks": [
+            "박동의 시점과 체감의 차이"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "그러면 심실 쪽 조기수축인 PVC 비율은 어떻게 읽나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/premature-ventricular-contractions/",
+          "accuracyChecks": [
+            "전체 기록과 짧은 구간 구별"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "여러 번 이어져 VT라고 적혀 있으면 어떤 점을 더 확인하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/ventricular-tachycardia/",
+          "accuracyChecks": [
+            "지속 시간과 동반 증상, 추가 평가"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sudden-collapse",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "심정지와 관련된 부정맥에는 어떤 종류가 있나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/sudden-cardiac-death-arrhythmias/",
+          "accuracyChecks": [
+            "위험한 리듬과 기저 질환 구분"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "심실세동이 의심되고 반응이 없는 사람을 발견했다면 무엇부터 해야 하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/ventricular-fibrillation/",
+          "accuracyChecks": [
+            "신고와 AED 요청, 정상 호흡 확인 및 응급 대처 순서"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "예방을 위해 알고 싶은데 브루가다 증후군은 열이 날 때 무엇을 주의하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/brugada-syndrome/",
+          "accuracyChecks": [
+            "발열 관련 주의와 진료 기준"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qt-and-exertion",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "건강검진에서 QT 연장이 나왔을 때 어떤 약과 검사를 확인하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/long-qt-syndrome/",
+          "accuracyChecks": [
+            "QT 측정과 약물 확인, 임의 중단 방지"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "반대로 짧은 QT가 나왔을 때는 한 번의 검사로 진단할 수 있나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/short-qt-syndrome/",
+          "accuracyChecks": [
+            "측정값과 증후군의 구별"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "평소 심전도가 정상인데 운동 중 쓰러졌던 경우 CPVT는 어떻게 평가하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/catecholaminergic-polymorphic-ventricular-tachycardia/",
+          "accuracyChecks": [
+            "안정 시 검사 한계와 전문 평가"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screening-ecg",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "조기 재분극 소견과 조기 재분극 증후군은 어떻게 구별하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/early-repolarization-syndrome/",
+          "accuracyChecks": [
+            "검진 소견과 증후군을 구분"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "다른 검진 소견인 WPW의 델타파가 있으면 모두 시술을 받나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/wpw-syndrome/",
+          "accuracyChecks": [
+            "증상과 위험 평가 구별"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "PR 간격이 길고 1도 방실차단이라고 적힌 경우는 어떤 차이가 있나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/first-degree-av-block/",
+          "accuracyChecks": [
+            "전도 시간과 차단 정도 설명"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slow-pulse",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "서맥성 부정맥에서 지켜봐도 되는 경우와 빠른 평가가 필요한 경우는 어떻게 다른가요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/bradyarrhythmia/",
+          "accuracyChecks": [
+            "서맥 유형별 평가와 위험 신호"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "그중 검진에서 발견된 동성서맥은 무엇을 확인해야 하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/sinus-bradycardia/",
+          "accuracyChecks": [
+            "수치와 증상, 상황을 함께 설명"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "수원 영통에서 진료받기 전에 복용 약을 정리하려는데 약이나 다른 질환도 원인인가요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/secondary-bradycardia/",
+          "accuracyChecks": [
+            "복용약 확인과 임의 변경 방지"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "irregular-slow-pulse",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "빠른 맥박과 느린 맥박이 번갈아 나타나는 동기능부전은 어떻게 검사하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/sinus-node-dysfunction/",
+          "accuracyChecks": [
+            "증상과 심전도 기록의 관계"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "그럼 심방세동인데 맥박이 느린 경우에는 무엇을 살펴보나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/atrial-fibrillation-slow-ventricular-response/",
+          "accuracyChecks": [
+            "느린 심실 반응의 원인 평가"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "3도 방실차단에서도 맥박은 잡힐 수 있나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/complete-av-block/",
+          "accuracyChecks": [
+            "보충 박동과 신속한 평가 필요성"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "av-block-patterns",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "2도 방실차단의 유형은 심전도에서 어떻게 구별하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/second-degree-av-block/",
+          "accuracyChecks": [
+            "전도 변화와 빠지는 박동 구별"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "2:1이라고만 적혀 있다면 유형까지 알 수 있나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/two-to-one-av-block/",
+          "accuracyChecks": [
+            "2대1 전도만으로 단정하지 않는지"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "모비츠 II형이 새로 확인됐다면 증상이 없어도 빨리 평가받아야 하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/mobitz-type-ii-av-block/",
+          "accuracyChecks": [
+            "새로 확인된 경우의 진료 시급성"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ventricular-muscle",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "심근병증의 네 가지 유형과 검사 방법을 한눈에 비교할 수 있나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/cardiomyopathy/",
+          "accuracyChecks": [
+            "네 가지 유형과 검사별 안내 구분"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "그중 확장성 심근병증은 좌심실 크기와 박출률을 어떻게 보나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/dilated-cardiomyopathy/",
+          "accuracyChecks": [
+            "크기와 수축 기능의 차이"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "영통탑내과의 TOP 건강백과에서 비후성 심근병증 가족검진 안내도 찾아 주세요.",
+          "brandPrompted": true,
+          "target": "/diseases/cardio/hypertrophic-cardiomyopathy/",
+          "accuracyChecks": [
+            "가족검진 안내와 개별 진료 범위를 구별"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heart-muscle-and-conduction",
+      "language": "ko",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "제한성 심근병증에서 심장에 피가 차는 과정은 어떻게 달라지나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/restrictive-cardiomyopathy/",
+          "accuracyChecks": [
+            "충만과 수축의 구별"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt": "부정맥유발성 심근병증은 홀터와 MRI로 어떤 차이를 확인하나요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/arrhythmogenic-cardiomyopathy/",
+          "accuracyChecks": [
+            "리듬과 심장 조직 평가를 구분"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt": "결과지에 고도 방실차단도 새로 적혀 있다면 어떤 평가가 먼저인가요?",
+          "brandPrompted": false,
+          "target": "/diseases/cardio/high-grade-av-block/",
+          "accuracyChecks": [
+            "전도 장애와 응급 평가 우선순위"
           ]
         }
       ]

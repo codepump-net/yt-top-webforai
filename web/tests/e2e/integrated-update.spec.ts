@@ -40,7 +40,14 @@ test('home search stays in the opening section and opens local aliases without a
   await expect(page.getByRole('button', { name: /^공지사항 \d+개$/ })).toBeVisible();
   await expect(page.locator('.search-privacy')).toContainText('개인정보는 입력하지 마세요');
   await page.getByRole('button', { name: /^질환 \d+개$/ }).click();
-  await expect(page.locator('.result-card[href*="/diseases/cardio/"]')).toHaveCount(23);
+  // Site search also lists the two directories and the common test guide.
+  const cardio = page.locator('.result-card[href*="/diseases/cardio/"]');
+  await expect(cardio).toHaveCount(48 + 3);
+  for (const slug of ['arrhythmia', 'arrhythmia/tests', 'cardiomyopathy']) {
+    await expect(cardio.and(page.locator('[href$="/diseases/cardio/' + slug + '/"]'))).toHaveCount(
+      1,
+    );
+  }
   await expect(page.locator('.result-card[href*="/cases/"]')).toHaveCount(0);
 });
 

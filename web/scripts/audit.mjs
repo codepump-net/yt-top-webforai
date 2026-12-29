@@ -5,6 +5,7 @@ import { load } from 'cheerio';
 import { z } from 'zod';
 import { publicTextErrors, nonPublicArtifact } from './public-content-policy.mjs';
 import siteIdentity from '../../content/site.json' with { type: 'json' };
+import cardioImages from '../../content/cardio-images.json' with { type: 'json' };
 const manifest = JSON.parse(await fs.readFile('reports/build-manifest.json', 'utf8'));
 const errors = [];
 const titles = new Set();
@@ -137,6 +138,22 @@ for (const route of manifest.routes) {
       );
       if (pageNode?.inLanguage !== (route.language ?? 'ko'))
         errors.push(`${route.path}: schema language`);
+      const selected = cardioImages[route.id];
+      if (selected) {
+        const file = manifest.basePath + selected.file;
+        const preview = manifest.origin + manifest.basePath + (selected.preview ?? selected.file);
+        const image = graph.find((n) => n['@id'] === pageNode?.primaryImageOfPage?.['@id']);
+        if (
+          !$('main img, main video')
+            .toArray()
+            .some((el) => $(el).attr('src') === file || $(el).attr('poster') === file) ||
+          image?.contentUrl !== manifest.origin + file ||
+          (image.thumbnailUrl ?? image.contentUrl) !== preview ||
+          $('meta[property="og:image"]').attr('content') !== preview ||
+          $('meta[name="twitter:image"]').attr('content') !== preview
+        )
+          errors.push(route.path + ': preview must match a visible illustration or video poster');
+      }
       for (const node of graph)
         for (const field of ['dateModified', 'datePublished'])
           if (node[field] !== undefined && !schemaDateTime.safeParse(node[field]).success)
@@ -166,8 +183,14 @@ for (const route of manifest.routes) {
   }
   if (route.id !== 'not-found' && $('main').text().trim().length < 150)
     errors.push(`${route.path}: insufficient static text`);
-  for (const el of $('a[href],img[src],script[src],link[rel=stylesheet][href]').toArray()) {
-    const url = $(el).attr('href') ?? $(el).attr('src');
+  const resources = $(
+    'a[href],img[src],script[src],link[rel=stylesheet][href],video,video source,meta[property="og:image"],meta[name="twitter:image"]',
+  );
+  for (const url of resources
+    .toArray()
+    .flatMap((el) =>
+      ['href', 'src', 'poster', 'data-plain', 'content'].map((attr) => $(el).attr(attr)),
+    )) {
     if (!url || /^(tel:|mailto:)/.test(url)) continue;
     try {
       const target = localFile(url, route.path);

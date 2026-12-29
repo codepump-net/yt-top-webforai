@@ -4,6 +4,7 @@ harness/runs/
 artifacts/
 .local/
 web/node_modules/
+web/tools/cheerio-domutils/node_modules/
 web/.next/
 web/out/
 web/reports/

@@ -365,5 +365,183 @@
   ],
   "symptom-endocrine-low-blood-sugar-symptoms": [
     "저혈당 대처"
+  ],
+  "cardio-atrial-fibrillation": [
+    "부정맥",
+    "AF",
+    "Atrial fibrillation",
+    "AFib"
+  ],
+  "cardio-atrial-flutter": [
+    "부정맥",
+    "AFL",
+    "Atrial flutter"
+  ],
+  "cardio-premature-atrial-contractions": [
+    "부정맥",
+    "PAC",
+    "Premature atrial contraction",
+    "맥이 툭"
+  ],
+  "cardio-premature-ventricular-contractions": [
+    "부정맥",
+    "PVC",
+    "Premature ventricular contraction"
+  ],
+  "cardio-supraventricular-tachycardia": [
+    "부정맥",
+    "PSVT",
+    "AVNRT",
+    "AVRT"
+  ],
+  "cardio-atrial-tachycardia": [
+    "부정맥",
+    "AT",
+    "Atrial tachycardia"
+  ],
+  "cardio-wpw-syndrome": [
+    "부정맥",
+    "Wolff–Parkinson–White syndrome",
+    "조기흥분"
+  ],
+  "cardio-ventricular-tachycardia": [
+    "부정맥",
+    "VT",
+    "NSVT",
+    "Ventricular tachycardia"
+  ],
+  "cardio-sudden-cardiac-death-arrhythmias": [
+    "부정맥",
+    "개요",
+    "심정지와 유전성 부정맥"
+  ],
+  "cardio-ventricular-fibrillation": [
+    "부정맥",
+    "VF",
+    "Ventricular fibrillation"
+  ],
+  "cardio-long-qt-syndrome": [
+    "부정맥",
+    "LQTS",
+    "Long QT syndrome"
+  ],
+  "cardio-short-qt-syndrome": [
+    "부정맥",
+    "SQTS",
+    "Short QT syndrome"
+  ],
+  "cardio-brugada-syndrome": [
+    "부정맥",
+    "Brugada syndrome",
+    "BrS"
+  ],
+  "cardio-catecholaminergic-polymorphic-ventricular-tachycardia": [
+    "부정맥",
+    "CPVT",
+    "Catecholaminergic polymorphic VT"
+  ],
+  "cardio-early-repolarization-syndrome": [
+    "부정맥",
+    "ERS",
+    "Early repolarization syndrome"
+  ],
+  "cardio-bradyarrhythmia": [
+    "부정맥",
+    "개요",
+    "느린 맥박"
+  ],
+  "cardio-sinus-bradycardia": [
+    "부정맥",
+    "Sinus bradycardia"
+  ],
+  "cardio-first-degree-av-block": [
+    "부정맥",
+    "First-degree AV block"
+  ],
+  "cardio-second-degree-av-block": [
+    "부정맥",
+    "Second-degree AV block",
+    "모비츠 I형과 II형"
+  ],
+  "cardio-secondary-bradycardia": [
+    "부정맥",
+    "이차성 서맥",
+    "약물과 대사 이상"
+  ],
+  "cardio-sinus-node-dysfunction": [
+    "부정맥",
+    "SND",
+    "Sinus node dysfunction"
+  ],
+  "cardio-atrial-fibrillation-slow-ventricular-response": [
+    "부정맥",
+    "AF with slow ventricular response"
+  ],
+  "cardio-two-to-one-av-block": [
+    "부정맥",
+    "2:1 AV block",
+    "2대1 방실차단",
+    "2대1",
+    "2 대 1",
+    "2:1"
+  ],
+  "cardio-mobitz-type-ii-av-block": [
+    "부정맥",
+    "Mobitz II",
+    "모비츠 2형",
+    "모비츠 II형"
+  ],
+  "cardio-high-grade-av-block": [
+    "부정맥",
+    "High-grade AV block",
+    "3:1 전도"
+  ],
+  "cardio-complete-av-block": [
+    "부정맥",
+    "Complete AV block",
+    "완전방실차단"
+  ],
+  "cardio-arrhythmia": [
+    "부정맥",
+    "부정맥 종류",
+    "부정맥 검사"
+  ],
+  "cardio-arrhythmia-tests": [
+    "활동심전도",
+    "부정맥 검사",
+    "홀터",
+    "심전도"
+  ],
+  "cardio-dilated-cardiomyopathy": [
+    "DCM",
+    "Dilated cardiomyopathy",
+    "확장형 심근병증",
+    "박출률"
+  ],
+  "cardio-hypertrophic-cardiomyopathy": [
+    "HCM",
+    "Hypertrophic cardiomyopathy",
+    "비대성 심근병증",
+    "비후형 심근병증",
+    "HOCM"
+  ],
+  "cardio-restrictive-cardiomyopathy": [
+    "RCM",
+    "Restrictive cardiomyopathy",
+    "제한형 심근병증"
+  ],
+  "cardio-arrhythmogenic-cardiomyopathy": [
+    "ACM",
+    "Arrhythmogenic cardiomyopathy",
+    "ARVC",
+    "부정맥성 심근병증",
+    "부정맥유발 우심실 이형성증"
+  ],
+  "cardio-cardiomyopathy": [
+    "심장 근육",
+    "심근증",
+    "심근병",
+    "가족검진",
+    "cardiomyopathy"
   ]
 }

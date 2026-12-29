@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`records the directory membership with its edit date when listing links change > diseases 1`] = `
+{
+  "id": "diseases",
+  "links": "14dc21bca3e887d118b3351347ae570dc9b3c8d7868a6f0cbf5351c0d0aa8325",
+  "modifiedAt": "2026-12-29T13:37:52.282Z",
+}
+`;
+
+exports[`records the directory membership with its edit date when listing links change > sitemap 1`] = `
+{
+  "id": "sitemap",
+  "links": "cbed975987d2644df23a0397b151b9e6e795c407537ab14624421561626f1bdf",
+  "modifiedAt": "2026-12-29T13:37:52.282Z",
+}
+`;

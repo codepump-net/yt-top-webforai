@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { load } from 'cheerio';
 import fs from 'node:fs';
 import pages from '../../../content/pages.json';
+import cardioImages from '../../../content/cardio-images.json';
 const manifest = JSON.parse(fs.readFileSync('reports/build-manifest.json', 'utf8'));
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
 test('discovery files expose exactly the intended publication scope', async ({ request }) => {
@@ -10,6 +11,19 @@ test('discovery files expose exactly the intended publication scope', async ({ r
   const sitemapResponse = await request.get(`${manifest.basePath}/sitemap.xml`);
   expect(sitemapResponse.status()).toBe(200);
   const xml = load(await sitemapResponse.text(), { xmlMode: true });
+  const planned =
+    manifest.mode === 'production'
+      ? xml
+      : load(fs.readFileSync('reports/planned-sitemap.xml', 'utf8'), { xmlMode: true });
+  const dates = planned('url')
+    .toArray()
+    .map((el) => [planned(el).find('loc').text(), planned(el).find('lastmod').text()]);
+  expect(dates.sort()).toEqual(
+    pages
+      .filter((p) => p.indexable)
+      .map((p) => [site + p.path, p.updatedAt])
+      .sort(),
+  );
   if (manifest.mode === 'production') {
     const versions = pages.filter(
       (page) => page.id === 'visa-checkup' || page.translationOf === 'visa-checkup',
@@ -53,7 +67,13 @@ test('every FAQ answer and collection URL in JSON-LD is available in patient HTM
     if (contents.length) {
       const anchors = contents.find('nav a');
       expect(anchors.length, route.path).toBeGreaterThan(0);
-      expect(anchors.length, route.path).toBeLessThanOrEqual(8);
+      expect(contents.find('nav > a').length, route.path).toBeLessThanOrEqual(8);
+      if (anchors.length > 8) {
+        expect(route.path).toMatch(/^\/diseases\/cardio\//);
+        expect(contents.find('details.more-sections:not([open]) a').length).toBe(
+          anchors.length - contents.find('nav > a').length,
+        );
+      }
       for (const anchor of anchors.toArray()) {
         const target = $(anchor).attr('href')!;
         expect($(target).length, `${route.path}: ${target}`).toBe(1);
@@ -67,6 +87,36 @@ test('every FAQ answer and collection URL in JSON-LD is available in patient HTM
       }
     }
     const graph = JSON.parse($('script[type="application/ld+json"]').first().text())['@graph'];
+    const record = pages.find((p) => p.id === route.id)!;
+    if (route.path.startsWith('/diseases/')) {
+      const time = $('main .content-updated time');
+      expect(time.length, route.path).toBe(1);
+      expect(time.text()).toBe(record.updatedAt);
+      expect(time.attr('datetime')).toBe(record.updatedAt);
+    }
+    if (route.path.startsWith('/diseases/') || route.id === 'sitemap') {
+      const webPage = graph.find((n: { '@id': string }) => n['@id'].endsWith('#webpage'));
+      expect(webPage.dateModified, route.path).toBe(record.modifiedAt);
+    }
+    const selected = cardioImages[record.id as keyof typeof cardioImages];
+    if (selected) {
+      const url = manifest.origin + manifest.basePath;
+      const preview = 'preview' in selected ? selected.preview : selected.file;
+      expect($('meta[property="og:image"]').attr('content')).toBe(url + preview);
+      expect($('meta[property="og:image:alt"]').attr('content')).toBe(selected.caption);
+      expect($('meta[property="og:image:width"]').attr('content')).toBe(
+        String('previewWidth' in selected ? selected.previewWidth : selected.width),
+      );
+      expect($('meta[property="og:image:height"]').attr('content')).toBe(
+        String('previewHeight' in selected ? selected.previewHeight : selected.height),
+      );
+      const webPage = graph.find((n: { '@id': string }) => n['@id'].endsWith('#webpage'));
+      expect(webPage.primaryImageOfPage['@id']).toBe(url + record.path + '#image');
+      if (record.template === 'article-detail') {
+        const article = graph.find((n: { '@type': string }) => n['@type'] === 'Article');
+        expect(article.image).toEqual(webPage.primaryImageOfPage);
+      }
+    }
     for (const node of graph.filter(
       (entry: { primaryImageOfPage?: object }) => entry.primaryImageOfPage,
     )) {
@@ -75,11 +125,16 @@ test('every FAQ answer and collection URL in JSON-LD is available in patient HTM
       );
       const imagePath = new URL(image.contentUrl).pathname;
       expect(
-        $(`main img[src="${imagePath}"]`).length,
+        $(
+          selected?.file.endsWith('.jpg')
+            ? `main video[poster="${imagePath}"]`
+            : `main img[src="${imagePath}"]`,
+        ).length,
         `${route.path}: primary image must appear on the page`,
       ).toBeGreaterThan(0);
-      expect($('meta[property="og:image"]').first().attr('content')).toBe(image.contentUrl);
-      expect($('meta[name="twitter:image"]').attr('content')).toBe(image.contentUrl);
+      const preview = image.thumbnailUrl ?? image.contentUrl;
+      expect($('meta[property="og:image"]').first().attr('content')).toBe(preview);
+      expect($('meta[name="twitter:image"]').attr('content')).toBe(preview);
     }
     for (const faq of graph.filter((n: { '@type': string }) => n['@type'] === 'FAQPage')) {
       for (const q of faq.mainEntity) {
@@ -142,4 +197,25 @@ test('SearchAction URL opens the requested search and remains editable', async (
   await expect(page.locator('.result-card').first()).toContainText('심장초음파');
   await page.locator('#site-query').fill('기숙사');
   await expect(page.locator('.result-card').first()).toContainText('기숙사');
+});
+
+test('the build records each video source in page order including fallback files', async () => {
+  const found = new Set<string>();
+  for (const route of manifest.routes) {
+    const html = fs.readFileSync('out/' + route.file, 'utf8');
+    const paths: string[] = [];
+    if (html.includes('<video')) {
+      const $ = load(html);
+      for (const node of $('video[src],video source[src]').toArray()) {
+        const src = $(node).attr('src')!;
+        expect(src.startsWith(manifest.basePath + '/assets/cardio/')).toBe(true);
+        const path = src.slice(manifest.basePath.length);
+        paths.push(path);
+        found.add(path);
+      }
+    }
+    expect(route.videoPaths, route.path).toEqual(paths);
+  }
+  expect([...found].sort()).toEqual(Object.keys(manifest.videos).sort());
+  expect(found.size).toBeGreaterThan(0);
 });

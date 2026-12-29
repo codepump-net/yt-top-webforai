@@ -6,7 +6,7 @@ import reviewData from '../../../content/reviews.json';
 import assetData from '../../../content/assets.json';
 export { default as siteIdentity } from '../../../content/site.json';
 import siteIdentity from '../../../content/site.json';
-import { navigation, sectionId } from './information-architecture.mjs';
+import { navigation, sectionId, cardioParent } from './information-architecture.mjs';
 export {
   hubGroups,
   hubIds,
@@ -107,6 +107,7 @@ export function pageMetadata(page: Page): Metadata {
     height: 417,
     caption: '영통탑내과 접수 공간',
   };
+  const previewUrl = absolute(image.preview ?? image.file);
   return {
     title: page.metaTitle,
     description: page.description,
@@ -144,9 +145,9 @@ export function pageMetadata(page: Page): Metadata {
       url,
       images: [
         {
-          url: absolute(image.file),
-          width: image.width,
-          height: image.height,
+          url: previewUrl,
+          width: image.previewWidth ?? image.width,
+          height: image.previewHeight ?? image.height,
           alt: image.caption,
         },
       ],
@@ -155,7 +156,7 @@ export function pageMetadata(page: Page): Metadata {
       card: 'summary_large_image',
       title: page.metaTitle,
       description: page.description,
-      images: [{ url: absolute(image.file), alt: image.caption }],
+      images: [{ url: previewUrl, alt: image.caption }],
     },
   };
 }
@@ -174,6 +175,8 @@ export function breadcrumbs(page: Page) {
   }
   const section = sectionFor(page);
   const parents = ancestors.filter((p) => !['health', section.id].includes(p.id));
+  const parentId = cardioParent(page.id);
+  if (parentId) parents.push(pageById(parentId)!);
   return page.id === 'home'
     ? [page]
     : [pages[0], ...(section.id !== page.id ? [section] : []), ...parents, page];

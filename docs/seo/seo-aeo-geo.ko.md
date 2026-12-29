@@ -1,6 +1,6 @@
 # SEO·AEO·GEO 설계와 관측
 
-기준일: 2026-11-16. 저장소 구현과 이 날짜에 확인한 공식 문서를 구분해 설명한다. 사이트의 실시간 색인·순위·AI 인용 성과를 이번에 측정한 것은 아니다.
+2026-12-30 기준의 로컬 구현과 검증 절차다. 실시간 색인·순위·AI 인용 성과는 별도 관측이 필요하다.
 
 ## 1. 목적과 용어
 
@@ -41,7 +41,7 @@ FAQ 구조화 데이터는 화면의 질문·답변과 일치해야 한다. 공�
 
 현재 전면 다국어 사이트가 아니라 **비자검진 안내 한 주제의 한국어+번역 5개**다. 서로 대응하는 안내만 hreflang으로 연결한다. `/zh-hans/` URL과 `zh-Hans` 언어 태그의 표기를 구분한다. [Google 다국어 안내](https://developers.google.com/search/docs/specialty/international/localized-versions).
 
-XML은 production에서 132개 색인 후보를 제공한다. `/search/`, `/cases/`, `/404.html`은 제외한다. XML 제출은 수집·색인 완료 증거가 아니며, 내부 링크도 함께 유지한다. [Google 사이트맵 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview).
+현재 293개 경로 중 290개가 색인 후보다. `/search/`, `/cases/`, `/404.html`은 제외한다. 검토 빌드에서는 `web/reports/planned-sitemap.xml`로 후보와 날짜를 확인한다. 공개용 XML은 검토 중에 비워 둔다. XML 제출은 수집·색인 완료 증거가 아니며, 내부 링크도 함께 유지한다. [Google 사이트맵 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview).
 
 프레임워크가 오류 화면을 일반 경로(`/404/`, `/_not-found/`)로도 내보내면 호스트가 HTTP 200으로 제공한다. 빌드는 이 사본을 지우고 `404.html`만 남기며, 정적 감사는 원장 경로와 검색엔진 소유 확인 파일 외의 HTML을 거절한다.
 
@@ -60,6 +60,31 @@ review/noindex는 인증 수단이 아니다. robots로 검토 문서를 전부 
 발견 감사는 검색·사이트맵·브레드크럼을 제외한 **정적 본문 링크 그래프**를 분석한다. 이를 실제 크롤러 데이터로 보고하지 않는다. AI 관측은 새 사이트·원 사이트·둘 중 하나의 인용, 브랜드 언급, 오류·미검토를 분리한다. 미측정은 0이 아니다.
 
 계정 소유 확인 파일·태그가 존재해도 계정 연결·권한·색인이 확인된 것은 아니다. 이번 문서 작업에서는 루트의 미추적 Google·Naver 확인 파일을 변경·배포하지 않는다.
+
+### 로컬 점검과 측정
+
+`web/`에서 빌드 후 `npm run audit:seo`를 실행하면 `reports/seo-review/`에 경로별 JSON과 CSV가 생성된다. 본문과 글 도입부, 질문형 제목, 별도 문답, 표, 각주와 출처 링크를 내보낸 HTML에서 센다. 질문 합계는 질문형 제목과 문답의 합이다. 과거 비교가 필요하면 `npm run audit:seo -- --compare`를 사용한다. 보관 자료가 없는 곳은 `missingBaselines`에 표시한다. 이전 요청의 보고서는 기본 출력 경로에서 제외한다.
+
+`metrics.json`과 `page-metrics.csv`에서 `inlineCitationCount`는 본문 각주 링크의 등장 횟수다. `sourceLinkCount`는 하단 출처, 각주가 가리키는 번호별 참고문헌, 보충 자료와 문답 출처, 각주에서 직접 연결한 외부 URL을 합쳐 페이지 안에서 중복을 제거한 수다. 하단·번호별·보충 출처는 각각 `footerSourceLinkCount`, `referenceLinkCount`, `supportingSourceLinkCount`로도 확인할 수 있다. 그림·영상의 출처 표기는 `mediaSourceLinkCount`로 별도 집계한다. 보고서 합계는 각 페이지의 수치를 더하므로 같은 URL이 여러 페이지에 나오면 페이지마다 집계된다.
+
+`declaredSourceCount`는 원고의 `sources` 항목 수다. `sourceCount`는 이 목록과 화면의 출처 링크를 합쳐 중복을 제거한 URL 수다. 이 중 병원 홈페이지와 건강백과 도메인을 제외한 목록과 개수는 `externalSourceUrls`와 `externalSourceCount`에 기록한다. 출처로 표시되지 않은 일반 링크는 자동으로 근거 자료로 분류하지 않는다.
+
+질환백과와 전체 페이지 안내의 링크·제목·설명 변경은 목록 스냅숏 검사에서 확인한다. 항목 추가나 삭제처럼 중요한 변경이면 해당 목록의 실제 변경 시각을 `modifiedAt`에, 한국 날짜를 `updatedAt`에 기록하고 변경 내역을 확인한 뒤 스냅숏을 갱신한다. 단순 빌드 시각을 사용하지 않는다. 질환백과 화면에도 수정일을 표시한다.
+
+심장 질환 글의 대표 이미지는 `content/cardio-images.json`에서 직접 지정한다. 본문에 보이는 모식도 또는 교육 영상 표지만 선택한다. SVG를 선택한 경우 `node scripts/prepare-cardio-previews.mjs`로 공유용 PNG를 출력하고 한글과 도판을 확인한다. 이미지와 파일 경로는 공개 검증 범위에 포함된다.
+
+| 실행 명령 | 평가 대상 |
+|---|---|
+| `npm run measure -- <관측 JSON>` | 단일 질문 106개 중 해당 버전의 질문 |
+| `npm run measure:conversations -- <관측 JSON>` | 같은 대화를 유지하는 24개 시나리오, 총 72개 질문 |
+
+두 평가 세트 모두 부정맥·심근병증 33개 경로를 포함한다. 기존 순서와 ID를 보존하고 새 항목을 끝에 추가한다. 운영 관측에는 실제 답변과 표시된 인용 주소만 넣고 수집 당시의 `querySetVersion`을 함께 기록한다.
+
+단일 질문의 분모는 `2026-09-11-v2` 32개, `2026-09-25-v3` 53개, `2026-09-28-v4` 73개, `2026-12-30-v5` 106개다. 대화는 `2026-09-25-v1` 13개와 `2026-12-30-v2` 24개 시나리오를 지원하며 한 입력에 한 버전만 사용한다. 두 명령 모두 버전이 생략된 행을 현재 버전으로 채운 뒤 그룹화와 중복 검사를 수행한다. 입력에 `querySetVersion`을 명시하면 등록된 버전 문자열만 허용한다. `null`·배열·숫자·빈 문자열은 집계 전에 거부한다. 단일 질문 보고서의 `catalogVersion`은 현재 버전, `versions`는 관측에 사용된 버전 목록이다. 여러 버전을 함께 집계하면 보고서의 `version`은 `null`이며 그룹별 `querySetVersion`을 확인한다.
+
+- `currentSiteCitedAnswers`는 `https://yttop.kr/`, `legacySiteCitedAnswers`는 이전 GitHub Pages 프로젝트 경로를 집계한다. 둘 다 인용해도 `newSiteCitedAnswers`에는 한 번만 포함한다. 기존 병원 홈페이지는 `originalSiteCitedAnswers`로 구분한다.
+- `targetCitationRate`는 목표 경로가 있는 유효 답변 중 해당 경로를 인용한 비율이다. 질의 문자열과 문단 주소는 제외한다.
+- `clinicMentionRate`와 `siteMentionRate`는 각각 병원명과 건강백과 명칭을 집계한다. `brandMentionRate`는 어느 한쪽이라도 등장한 답변의 비율이다. 대화에서 `unprompted`로 시작하는 지표는 명칭을 먼저 제시한 질문부터 이후 답변까지 제외한다.
 
 ## 7. 변경 시 절차
 

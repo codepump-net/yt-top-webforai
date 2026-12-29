@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "Repository configuration only; not live deployment, approval, indexing or search performance evidence.",
-  "sourceDigest": "9c2e9e036e683a90b8140fc9f7f829031c9112151225909a1ae0198121fd24d6",
+  "sourceDigest": "6288429aee504725117de527b315e9911591fa7d5035a8680b5a291f158f7c2a",
   "sourceFiles": [
     "content/pages.json",
     "content/page-intents.json",
@@ -17,6 +17,8 @@
     "web/package.json",
     "web/src/lib/information-architecture.mjs",
     "content/encyclopedia-categories.json",
+    "content/arrhythmia.json",
+    "content/cardiomyopathy.json",
     "docs/features/catalog.json",
     "docs/tools/update-inventory.mjs"
   ],
@@ -28,17 +30,17 @@
     "tailwindcss": "4.3.3"
   },
   "routes": {
-    "total": 136,
-    "intendedIndexable": 133,
+    "total": 293,
+    "intendedIndexable": 290,
     "notIndexable": [
       "/404.html",
       "/cases/",
       "/search/"
     ],
-    "patientIntents": 136,
+    "patientIntents": 293,
     "byLanguage": {
       "en": 1,
-      "ko": 131,
+      "ko": 288,
       "ne": 1,
       "ru": 1,
       "th": 1,
@@ -46,13 +48,14 @@
     },
     "byTemplate": {
       "about": 1,
-      "article-detail": 57,
+      "article-detail": 212,
       "article-index": 4,
       "case-index": 1,
       "checkup-detail": 12,
       "checkup-index": 1,
       "condition-detail": 19,
       "condition-index": 4,
+      "disease-hub": 2,
       "fees": 1,
       "home": 1,
       "not-found": 1,
@@ -73,11 +76,11 @@
       "about": 12,
       "cancer-support": 3,
       "checkups": 14,
-      "conditions": 22,
-      "diseases": 28,
+      "conditions": 23,
+      "diseases": 59,
       "notices": 7,
-      "services": 26,
-      "symptoms": 24
+      "services": 37,
+      "symptoms": 138
     }
   },
   "content": {
@@ -89,9 +92,9 @@
     "namedReviewRecords": 0,
     "configuredBanners": 12,
     "configuredDiagrams": 4,
-    "measurementQuestions": 73,
-    "conversationScenarios": 13,
-    "conversationTurns": 39
+    "measurementQuestions": 106,
+    "conversationScenarios": 24,
+    "conversationTurns": 72
   },
   "features": [
     {
@@ -113,14 +116,14 @@
       "title": "증상·질환·준비 허브",
       "status": "implemented",
       "document": "f03-directories.ko.md",
-      "primaryRouteCount": 4
+      "primaryRouteCount": 6
     },
     {
       "id": "F04",
       "title": "환자 안내·질문·출처 읽기",
       "status": "implemented",
       "document": "f04-patient-articles.ko.md",
-      "primaryRouteCount": 57
+      "primaryRouteCount": 212
     },
     {
       "id": "F05",

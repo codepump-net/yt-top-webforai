@@ -131,7 +131,7 @@ jobs:
         run: |
           mkdir -p web/reports
           cp .verification/reports/build-manifest.json web/reports/build-manifest.json
-      - name: Verify deployed commit and all pages
+      - name: Verify deployed commit, all pages and video ranges
         env:
           DEPLOY_URL: ${{ steps.deployment.outputs.page_url }}
           EXPECTED_SHA: ${{ github.sha }}

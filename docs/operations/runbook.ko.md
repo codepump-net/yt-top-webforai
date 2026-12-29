@@ -1,6 +1,6 @@
 # 운영·출판·배포 런북
 
-기준일: 2026-11-16. 현재 워크플로와 코드 기준이다. [정책](../patient-content-policy.ko.md), [콘텐츠 계약](../architecture/content-model.ko.md), [검사 기준](../development/testing.ko.md)을 함께 사용한다.
+경로와 배포 검증 기준일은 2026-12-30이다. 현재 워크플로와 코드 기준이다. [정책](../patient-content-policy.ko.md), [콘텐츠 계약](../architecture/content-model.ko.md), [검사 기준](../development/testing.ko.md)을 함께 사용한다.
 
 ## 1. 운영 경계
 
@@ -19,7 +19,7 @@
 | 실행 | `npm run build` | `npm run build:release` |
 | 용도 | 로컬·PR 검토 | 실제 공개 배포 |
 | robots 메타 | 일반 페이지 noindex | 원장 indexable 대상 허용·예외 유지 |
-| XML | 빈 공개 XML, 후보는 `reports/` | 허용 후보 132개(현재 원장 기준) |
+| XML | 빈 공개 XML, 후보는 `reports/` | [원장](../architecture/inventory.json) 기준 후보 290개 |
 | 공개 근거 | 원고 품질 검사는 유지 | 현재 범위·내용·렌더러·기간 확인 추가 |
 | 분석 태그 | 삽입하지 않음 | 컴포넌트 삽입 후 도메인·URL 조건 추가 검사 |
 
@@ -40,6 +40,10 @@
 `pages.yml`의 root/project 행렬 각각 설치 → 의존성 감사 → lint·단위·Python 하네스 → 빌드·출력 감사 → 타입 → 브라우저·성능 검사를 수행한다. 두 검사가 성공한 후 project 레이아웃의 `out/`을 Pages에 배포한다. PR은 배포하지 않는다.
 
 배포 전 원격 main과 실행 SHA가 같은지 확인해 오래된 실행을 거절한다. 배포 후 같은 실행의 `checks-project` artifact에서 매니페스트를 읽어 모든 HTML 해시·canonical·색인 지시·사이트맵·robots·HTTP 404를 확인한다. 매니페스트를 공개 사이트에 올리지 않는다. CI 보고 artifact의 보관 기간은 현재 30일이다.
+
+배포 검증 명령 `node scripts/verify-live.mjs`는 페이지별 동영상 소스의 순서와 중복 횟수를 대조한다. 각 MP4·WebM 파일에는 한 번씩 `Range: bytes=32-63`을 요청한다. HTTP 206, 미디어 유형, `Content-Range`의 구간과 전체 크기, 32바이트 표본의 해시를 확인한다. 실패하면 `reports/live-verification.json`의 `videos`와 `failures`에서 해당 경로를 확인한다.
+
+HTML 검사 도구인 Cheerio의 선택자 라이브러리 두 곳은 `domutils`에서 `isTag`를 가져온다. `web/tools/cheerio-domutils`는 4.x 기능을 그대로 내보내고 `isTag`만 `domhandler`에서 가져온다. Cheerio를 올릴 때에는 이 호환 코드와 `package.json`의 관련 버전 지정이 여전히 필요한지 확인한다. `npm ci`, `npm run audit:dependencies`, 단위 테스트, 정적 출력 검사를 함께 실행한다.
 
 ## 5. 정기 점검 제안
 

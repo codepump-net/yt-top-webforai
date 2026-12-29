@@ -1,0 +1,231 @@
+{
+  "cards": [
+    {
+      "id": "cardio-dilated-cardiomyopathy",
+      "abbreviation": "DCM",
+      "image": "/assets/cardio/12ee01cb6b0f7dd0b27953e5106277f6da5807ea3cebfa7f8d351340d818f600.svg",
+      "summary": "좌심실이 늘어나고 피를 내보내는 힘이 약해집니다.",
+      "keywords": {
+        "p1": "확장형 심근병증",
+        "p3": "증상",
+        "p6": "심전도",
+        "p8": "심장초음파",
+        "p10": "영상 동영상",
+        "p11": "영상 동영상",
+        "p12": "심장 MRI",
+        "p14": "가족검진 가족상담 유전상담 가족 검사",
+        "p15": "치료",
+        "p18": "장기 예후",
+        "p20": "진료 준비"
+      }
+    },
+    {
+      "id": "cardio-hypertrophic-cardiomyopathy",
+      "abbreviation": "HCM",
+      "image": "/assets/cardio/4e82809c6667f697c3ce4aecc66bd472342a567f3411e95e866050bc80a5cf89.svg",
+      "summary": "심장 근육이 두꺼워져 혈액이 나가는 길이 좁아질 수 있습니다.",
+      "keywords": {
+        "p1": "비대성심근병증 비후형 심근병증 HOCM",
+        "p2": "증상",
+        "p5": "심전도",
+        "p6": "심장초음파",
+        "p7": "영상 동영상",
+        "p11": "심장 MRI",
+        "p12": "치료",
+        "p17": "가족검진 가족상담 유전상담 가족 검사",
+        "p19": "장기 예후",
+        "p20": "진료 준비"
+      }
+    },
+    {
+      "id": "cardio-restrictive-cardiomyopathy",
+      "abbreviation": "RCM",
+      "image": "/assets/cardio/de6a5759eff8175167c7bb1d9631d6b2d55d7f73d9218c0abc367b7bdd7c5392.svg",
+      "summary": "심장 근육이 뻣뻣해져 심실이 피를 충분히 받아들이기 어렵습니다.",
+      "keywords": {
+        "p1": "제한형 심근병증",
+        "p2": "증상",
+        "p6": "심전도",
+        "p7": "심장초음파",
+        "p8": "영상 동영상",
+        "p10": "심장 MRI",
+        "p12": "치료",
+        "p15": "가족검진 가족상담 유전상담 가족 검사",
+        "p16": "장기 예후",
+        "p19": "진료 준비"
+      }
+    },
+    {
+      "id": "cardio-arrhythmogenic-cardiomyopathy",
+      "abbreviation": "ACM",
+      "image": "/assets/cardio/439cd29b5139da9a05c9b5e77e851ac1a33e4b9f45ab03d4962b44ff9f56f215.svg",
+      "summary": "손상된 심장 근육에 흉터가 생기면서 심실부정맥이 나타날 수 있습니다.",
+      "keywords": {
+        "p1": "ARVC 부정맥성 심근병증 부정맥유발 우심실 이형성증",
+        "p3": "증상",
+        "p5": "심전도",
+        "p8": "심장초음파 영상 동영상",
+        "p10": "영상 동영상",
+        "p11": "심장 MRI",
+        "p13": "치료",
+        "p18": "가족검진 가족상담 유전상담 가족 검사",
+        "p19": "장기 예후",
+        "p20": "진료 준비"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "label": "증상",
+      "anchors": [
+        "p3",
+        "p2",
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "label": "심전도",
+      "anchors": [
+        "p6",
+        "p5",
+        "p6",
+        "p5"
+      ]
+    },
+    {
+      "label": "심장초음파",
+      "anchors": [
+        "p8",
+        "p6",
+        "p7",
+        "p8"
+      ]
+    },
+    {
+      "label": "심장 MRI",
+      "anchors": [
+        "p12",
+        "p11",
+        "p10",
+        "p11"
+      ]
+    },
+    {
+      "label": "치료",
+      "anchors": [
+        "p15",
+        "p12",
+        "p12",
+        "p13"
+      ]
+    },
+    {
+      "label": "가족검진",
+      "anchors": [
+        "p14",
+        "p17",
+        "p15",
+        "p18"
+      ]
+    },
+    {
+      "label": "장기 예후",
+      "anchors": [
+        "p18",
+        "p19",
+        "p16",
+        "p19"
+      ]
+    },
+    {
+      "label": "진료 준비",
+      "anchors": [
+        "p20",
+        "p20",
+        "p19",
+        "p20"
+      ]
+    }
+  ],
+  "playback": {
+    "cardio-dilated-cardiomyopathy#p10": {
+      "fps": 51,
+      "stills": [
+        {
+          "label": "이완기 말",
+          "frame": 0
+        },
+        {
+          "label": "수축 후기",
+          "frame": 17
+        }
+      ]
+    },
+    "cardio-dilated-cardiomyopathy#p11": {
+      "fps": 51,
+      "stills": [
+        {
+          "label": "수축기 역류",
+          "frame": 10
+        },
+        {
+          "label": "이완기 유입",
+          "frame": 27
+        }
+      ]
+    },
+    "cardio-hypertrophic-cardiomyopathy#p7": {
+      "fps": 43,
+      "stills": [
+        {
+          "label": "이완기",
+          "frame": 0
+        },
+        {
+          "label": "수축기",
+          "frame": 16
+        }
+      ]
+    },
+    "cardio-restrictive-cardiomyopathy#p8": {
+      "fps": 50,
+      "stills": [
+        {
+          "label": "장면 A",
+          "frame": 0
+        },
+        {
+          "label": "장면 B",
+          "frame": 17
+        }
+      ]
+    },
+    "cardio-arrhythmogenic-cardiomyopathy#p8": {
+      "fps": 24,
+      "stills": [
+        {
+          "label": "첫 장면",
+          "frame": 0
+        },
+        {
+          "label": "다음 장면",
+          "frame": 9
+        }
+      ]
+    },
+    "cardio-arrhythmogenic-cardiomyopathy#p10": {
+      "fps": 20,
+      "stills": [
+        {
+          "label": "시작 장면",
+          "frame": 0
+        },
+        {
+          "label": "수축 부근",
+          "frame": 12
+        }
+      ]
+    }
+  }
+}

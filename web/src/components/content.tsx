@@ -36,6 +36,10 @@ import {
 import { languageNames, pageLabels } from '@/lib/languages';
 import caseLinks from '../../../content/case-links.json';
 import { ArticleNavigation } from './article-navigation';
+import { arrhythmiaCard, cardioParent } from '@/lib/information-architecture.mjs';
+import { ArrhythmiaDirectory, ConductionDiagram, HeartCollections } from './arrhythmia';
+import { CardiomyopathyBody, CardiomyopathyDirectory } from './cardiomyopathy';
+import { CardioReader } from './cardio-reader';
 import { VisitInfo } from './chrome';
 import { Search, type SearchItem } from './search';
 import { SiteSearch } from './site-search';
@@ -403,6 +407,8 @@ function PageLinks({ ids, cards = false }: { ids: string[]; cards?: boolean }) {
 }
 function HubDirectory({ page }: { page: Page }) {
   const groups = hubGroups[page.id];
+  if (page.id === 'cardio-arrhythmia') return <ArrhythmiaDirectory />;
+  if (page.id === 'cardio-cardiomyopathy') return <CardiomyopathyDirectory page={page} />;
   if (page.id === 'conditions')
     return (
       <div className="care-directory library-grid">
@@ -429,24 +435,26 @@ function HubDirectory({ page }: { page: Page }) {
           group.ids.some((id: string) => href(pageById(id)!.path) === item.url),
         )
         .map((group: { title: string }) => group.title);
-      // The symptom directory keeps its full list in static HTML. Full-text matching
-      // can use the existing local search index once a reader starts searching.
+      // Render every link, and only load the full manuscript index for a search.
       return {
         ...item,
-        text: page.id === 'symptoms' ? '' : item.text,
+        text: '',
         category: categories[0],
         categories,
       };
     });
     return (
-      <Search
-        items={items}
-        filter
-        alphabetical
-        fullTextIndexUrl={page.id === 'symptoms' ? href('/search-index.json') : undefined}
-        categories={groups.map((g: { title: string }) => g.title)}
-        label={page.id === 'symptoms' ? '어떤 증상이 불편하신가요?' : '어떤 질환이 궁금하신가요?'}
-      />
+      <>
+        {page.id === 'diseases' && <HeartCollections />}
+        <Search
+          items={items}
+          filter
+          alphabetical
+          fullTextIndexUrl={href('/search-index.json')}
+          categories={groups.map((g: { title: string }) => g.title)}
+          label={page.id === 'symptoms' ? '어떤 증상이 불편하신가요?' : '어떤 질환이 궁금하신가요?'}
+        />
+      </>
     );
   }
   if (groups)
@@ -570,18 +578,29 @@ function articleText(text: string, page: Page) {
 }
 
 function BodyBlocks({ page }: { page: Page }) {
+  const collection = cardioParent(page.id);
+  const rhythm = collection === 'cardio-arrhythmia' || page.id === 'cardio-arrhythmia-tests';
   return (
     <>
       {page.blocks.map((b, i) => (
-        <section className="article-section" id={b.id ?? `section-${i + 1}`} key={b.heading}>
+        <section
+          className="article-section"
+          id={b.id ?? `section-${i + 1}`}
+          key={b.id ?? b.heading}
+        >
           <h2 id={b.legacyAnchor}>{b.heading}</h2>
           {b.text && <p>{articleText(b.text, page)}</p>}
-          {b.bodyHtml && (
-            <div
-              className="article-manuscript"
-              dangerouslySetInnerHTML={{ __html: articleFragment(b.bodyHtml, basePath).html }}
-            />
-          )}
+          {b.bodyHtml &&
+            (collection === 'cardio-cardiomyopathy' ? (
+              <CardiomyopathyBody page={page} block={b} />
+            ) : (
+              <div
+                className={rhythm ? 'article-manuscript rhythm-body' : 'article-manuscript'}
+                dangerouslySetInnerHTML={{
+                  __html: articleFragment(b.bodyHtml, basePath, { deferEmbeds: rhythm }).html,
+                }}
+              />
+            ))}
           {b.paragraphs?.map((text, n) => (
             <p key={n}>{articleText(text, page)}</p>
           ))}
@@ -861,6 +880,7 @@ export function PageContent({ page }: { page: Page }) {
   const t = pageLabels(page.language);
   const notice = notices.find((item) => item.id === page.id);
   const versions = languageVersions(page);
+  const rhythmCard = arrhythmiaCard(page.id);
   const tocEntries = [
     ...(page.template === 'physician-detail'
       ? doctorSections(page).map((s) => ({ id: s.id, label: s.title }))
@@ -868,7 +888,7 @@ export function PageContent({ page }: { page: Page }) {
     ...(page.id === 'about'
       ? clinicValues.map((v, i) => ({ id: `value-${i + 1}`, label: v.title }))
       : []),
-    ...(!['symptoms', 'diseases'].includes(page.id)
+    ...(!['symptoms', 'diseases'].includes(page.id) && page.template !== 'disease-hub'
       ? (hubGroups[page.id] ?? []).map((g: { title: string }, i: number) => ({
           id: `directory-${i + 1}`,
           label: g.title,
@@ -886,6 +906,7 @@ export function PageContent({ page }: { page: Page }) {
     tocEntries.length > 0 &&
     !['visit', 'doctors', 'sitemap', 'search', 'cases', 'conditions'].includes(page.id);
   const section = sectionFor(page);
+  const reader = !!cardioParent(page.id) || page.id === 'cardio-arrhythmia-tests';
   const directory =
     /index|hub/.test(page.template) && !['doctors', 'cases', 'notices'].includes(page.id);
   return (
@@ -919,9 +940,16 @@ export function PageContent({ page }: { page: Page }) {
                 </a>
               )}
               <h1 id="article-title">{page.title}</h1>
+              {rhythmCard && (
+                <p className="rhythm-term">
+                  <span>부정맥 {rhythmCard.number}편</span> {rhythmCard.term}
+                </p>
+              )}
               <p className="page-intro">{page.intro}</p>
+              {page.id === 'cardio-arrhythmia' && <ConductionDiagram />}
               {directory && <PatientBanner pageId={page.id} compact />}
               {((page.path.startsWith('/symptoms/') && page.id !== 'symptoms') ||
+                page.path.startsWith('/diseases/') ||
                 page.id === 'copyright-policy') && (
                 <p className="content-updated">
                   내용 수정일 <time dateTime={page.updatedAt}>{page.updatedAt}</time>
@@ -947,7 +975,14 @@ export function PageContent({ page }: { page: Page }) {
           <div
             className={`container page-content library-page ${directory ? 'library-directory' : 'library-detail'} ${hasToc ? 'article-layout' : ''}`}
           >
-            {hasToc && <ArticleNavigation label={t.contents} entries={tocEntries} />}
+            {hasToc && (
+              <ArticleNavigation
+                pageId={page.id}
+                label={t.contents}
+                entries={tocEntries}
+                expandable={reader}
+              />
+            )}
             <article className="main-article">
               {notice && <NoticeMeta notice={notice} initialDay={koreaDate()} />}
               {page.id === 'visit' ? (
@@ -1025,6 +1060,7 @@ export function PageContent({ page }: { page: Page }) {
               <HubDirectory page={page} />
               <PatientDiagram pageId={page.id} />
               {!['cases', 'notices'].includes(page.id) && <BodyBlocks page={page} />}
+              {reader && <CardioReader />}
               {notice && <NoticeDocument notice={notice} />}
               {page.id === 'fees' && (
                 <div className="article-section" id="fee-enquiry">

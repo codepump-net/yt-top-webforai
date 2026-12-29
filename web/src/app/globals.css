@@ -2798,6 +2798,11 @@ body:has(.mobile-nav[open]) .mobile-contact {
   font-variant-numeric: tabular-nums;
   opacity: 0.8;
 }
+.filter-count-slot {
+  display: inline-block;
+  min-inline-size: calc(3ch + 1.45em);
+  font-variant-numeric: tabular-nums;
+}
 .home-search {
   padding-top: 38px;
   padding-bottom: 38px;
@@ -2899,10 +2904,10 @@ body:has(.mobile-nav[open]) .mobile-contact {
   line-height: 1.6;
 }
 @media (min-width: 851px) {
-  .article-toc::details-content {
+  .article-toc:not([data-responsive])::details-content {
     content-visibility: visible;
   }
-  .article-toc:not([open]) > .toc-content {
+  .article-toc:not([data-responsive]):not([open]) > .toc-content {
     display: flex;
   }
 }

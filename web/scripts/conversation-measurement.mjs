@@ -1,10 +1,24 @@
-import { citationBelongsToSite, measureObservations } from './measurement.mjs';
+import {
+  citationBelongsToSite,
+  measureObservations,
+  mentionRates,
+  versionedObservations,
+} from './measurement.mjs';
 
 // Observations must come from the same real conversation, with the fixed prompts
 // and all earlier turns retained. Missing turns and failed requests are explicit.
-export function measureConversations(rows, scenarios, site, aliases, originalSites = []) {
-  const queries = scenarios.flatMap((s) => s.turns.map((t) => ({ id: `${s.id}:${t.turn}` })));
-  const normalized = rows.map((row) => {
+export function measureConversations(
+  rows,
+  scenarios,
+  site,
+  aliases,
+  originalSites = [],
+  options = {},
+) {
+  const queries = scenarios.flatMap((s) =>
+    s.turns.map((t) => ({ id: `${s.id}:${t.turn}`, target: t.target })),
+  );
+  const normalized = versionedObservations(rows, options).map((row) => {
     const scenario = scenarios.find((s) => s.id === row.scenarioId);
     const turn = scenario?.turns.find((t) => t.turn === row.turn);
     if (
@@ -17,7 +31,7 @@ export function measureConversations(rows, scenarios, site, aliases, originalSit
       throw new Error('Invalid conversation identity, prompt, or history');
     return { ...row, queryId: `${row.scenarioId}:${row.turn}`, runId: row.conversationId };
   });
-  const metrics = measureObservations(normalized, queries, site, aliases, originalSites);
+  const metrics = measureObservations(normalized, queries, site, aliases, originalSites, options);
   const conditionFields = [
     'engine',
     'period',
@@ -31,10 +45,10 @@ export function measureConversations(rows, scenarios, site, aliases, originalSit
   const cited = (row) =>
     row.status === 'ok' &&
     row.citations.some((url) =>
-      [site, ...originalSites].some((s) => citationBelongsToSite(url, s)),
+      [site, ...(options.legacySites ?? []), ...originalSites].some((s) =>
+        citationBelongsToSite(url, s),
+      ),
     );
-  const mentioned = (row) =>
-    aliases.some((a) => row.answer.toLocaleLowerCase().includes(a.toLocaleLowerCase()));
   const rate = (matching, denominator) => (denominator ? matching / denominator : null);
   return metrics.map((metric) => {
     const group = normalized.filter((r) => belongs(r, metric));
@@ -73,6 +87,7 @@ export function measureConversations(rows, scenarios, site, aliases, originalSit
     const eligibleQueries = scenarios
       .filter((s) => s.language === metric.language)
       .flatMap((s) => s.turns);
+    const spontaneous = mentionRates(unprompted, aliases, options.siteAliases);
     return {
       ...metric,
       queryCoverage: rate(new Set(valid.map((r) => r.queryId)).size, eligibleQueries.length),
@@ -87,7 +102,9 @@ export function measureConversations(rows, scenarios, site, aliases, originalSit
       retainedCitedTransitions,
       continuedCitationRate: rate(retainedCitedTransitions, priorCitedTransitions),
       unpromptedAnswers: unprompted.length,
-      unpromptedBrandMentionRate: rate(unprompted.filter(mentioned).length, unprompted.length),
+      unpromptedBrandMentionRate: spontaneous.brandMentionRate,
+      unpromptedSiteMentionRate: spontaneous.siteMentionRate,
+      unpromptedClinicMentionRate: spontaneous.clinicMentionRate,
     };
   });
 }

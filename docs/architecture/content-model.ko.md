@@ -1,6 +1,6 @@
 # 콘텐츠 모델과 변경 계약
 
-기준일: 2026-11-16. 실행 가능한 상세 계약은 `web/scripts/content-contract.mjs`, 공개 범위는 `public-content-policy.mjs`, 추가 환자 자료는 `patient-additions-contract.mjs`가 기준이다.
+원장 기준일은 2026-12-30이다. 실행 가능한 상세 계약은 `web/scripts/content-contract.mjs`, 공개 범위는 `public-content-policy.mjs`, 추가 환자 자료는 `patient-additions-contract.mjs`가 기준이다.
 
 ## 1. 원장의 소유 정보
 
@@ -9,15 +9,16 @@
 | `site.json` | TOP 건강백과 이름·운영자 표시 | 브랜드·메타·JSON-LD |
 | `clinic.json` | 병원 사실·주소 부품·시간 구간·원 사이트 | 전화·방문·병원 엔터티 |
 | `physicians.json` | 의료진 2명의 실제 프로필·이미지 종류 | 목록·상세·Person |
-| `pages.json` | 136개 경로·원고·질문·출처·색인 설정 | 화면·SEO·검색·빌드 |
+| `pages.json` | 293개 경로·원고·질문·출처·색인 설정 | 화면·SEO·검색·빌드 |
 | `page-intents.json` | 경로별 환자 필요 | 내부 콘텐츠 범위 검사 |
 | `encyclopedia-categories.json`, `search-aliases.json` | 환자용 분류·검색 용어 | 허브·검색 |
+| `arrhythmia.json`, `cardiomyopathy.json` | 부정맥·심근병증의 하위 글과 탐색 정보 | 질환별 허브·내비게이션·경로표 |
 | `assets.json`, `visuals.json` | 자산 출처·해시·크기, 배너·도해 연결 | 자산 검사·본문·대표 이미지 |
 | `notices.json` | 자체 환자 안내 6편의 목록·기간·문서 정보 | 공지 UI·공지 상세 |
 | `official-channels.json`, `case-links.json` | 공식 채널 3개·원 사례 25개 연결 | 외부 링크 |
 | `reviews.json`, `publication-approval.json` | 실제 검토 이력·사용자 공개 확인 | production 검증, 공개 검토자 표시 조건 |
 | `analytics.json` | 태그 ID와 설정 모드 | production 분석 컴포넌트 |
-| `measurement-queries.json`, `measurement-conversations.json` | 평가 질문 73개·대화 13개(39턴) | 내부 수동 관측 집계 |
+| `measurement-queries.json`, `measurement-conversations.json` | 평가 질문 106개·대화 24개(72턴) | 내부 수동 관측 집계 |
 
 내부 원장 전체를 `public/`에 복사하지 않는다. 검색 JSON은 검색에 필요한 환자용 내용을 변환한 별도 공개 자원이다.
 

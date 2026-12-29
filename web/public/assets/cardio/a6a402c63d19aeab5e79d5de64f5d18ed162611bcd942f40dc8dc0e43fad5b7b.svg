@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" font-family="Pretendard,Noto Sans CJK KR,Apple SD Gothic Neo,Malgun Gothic,sans-serif">
+<rect width="960" height="550" fill="#f3f9f9"/>
+<g fill="#103d52" font-weight="bold" font-size="30"><text x="44" y="58">승모판 혈류 도플러</text><text x="44" y="327">승모판륜 조직 도플러</text></g>
+<g fill="#344f60" font-size="25"><text x="44" y="101">좌심실로 들어오는 피의 속도</text><text x="44" y="370">승모판 둘레가 움직이는 속도</text></g>
+<path d="M44 263H916" stroke="#b8d5d4" stroke-width="2"/>
+<path d="M420 204H910M420 376H910" stroke="#667e8a" stroke-width="2"/>
+<path d="M580 93V391M782 160V402" stroke="#8bb7b6" stroke-width="2" stroke-dasharray="6 8"/>
+<path d="M444 204H526 Q551 199 580 69 Q612 186 647 204H729 Q752 199 782 157 Q803 191 833 204H877" fill="#c4ebe5" stroke="#00776c" stroke-linejoin="round" stroke-width="5"/>
+<path d="M444 376H526Q546 380 580 410 Q610 380 647 376H729 Q751 379 782 400 Q801 381 833 376H877" stroke="#22659b" fill="#b4d6e8" stroke-linejoin="round" stroke-width="5"/>
+<g text-anchor="middle" font-size="33" font-weight="bold"><text x="580" y="52" fill="#00645d">E</text><text x="782" y="139" fill="#00645d">A</text><text x="580" y="450" fill="#215680">e′</text><text x="782" y="440" fill="#215680">a′</text></g>
+<g font-size="23" font-weight="bold" fill="#1b5c64"><text x="44" y="162">E　이완 초기에 높은 파형</text><text x="44" y="206">A　심방 수축 때의 파형</text><text x="44" y="428" fill="#215680">e′　이완 초기에 작은 파형</text></g>
+<rect y="481" width="960" height="69" fill="#103d52"/><text x="480" y="525" font-size="24" text-anchor="middle" fill="white">동율동에서의 예시　·　두 검사의 속도 눈금은 서로 다릅니다.</text>
+</svg>

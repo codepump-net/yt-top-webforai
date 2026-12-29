@@ -1,5 +1,8 @@
 import fs from 'node:fs/promises';
-import { articleFragment } from '../src/lib/article-fragment.mjs';
+import { articleFragment, articleMediaPath } from '../src/lib/article-fragment.mjs';
+import arrhythmia from '../../content/arrhythmia.json' with { type: 'json' };
+import cardiomyopathy from '../../content/cardiomyopathy.json' with { type: 'json' };
+import cardioImages from '../../content/cardio-images.json' with { type: 'json' };
 import sharp from 'sharp';
 import { loadContent } from './data.mjs';
 import { sha256, pageDigest, validateContent } from './content-contract.mjs';
@@ -8,16 +11,50 @@ import { validateClinicFavicon } from './clinic-favicon-contract.mjs';
 const data = await loadContent();
 const mode = process.argv[2] ?? 'review';
 const errors = validateContent(data.pages, { ...data, mode });
-const articleFiles = new Set();
+const articleFiles = new Set([
+  arrhythmia.image.src,
+  ...cardiomyopathy.cards.map((card) => card.image),
+]);
 for (const page of data.pages) {
   for (const block of page.blocks.filter((b) => b.bodyHtml)) {
     for (const file of articleFragment(block.bodyHtml).media) articleFiles.add(file);
   }
 }
 for (const file of articleFiles) {
+  if (!articleMediaPath.test(file)) throw new Error('Invalid article media path: ' + file);
   const bytes = await fs.readFile('public' + file);
   if (sha256(bytes) !== file.split('/').pop().split('.')[0])
     errors.push('Article media integrity: ' + file);
+}
+for (const [id, image] of Object.entries(cardioImages)) {
+  if (
+    !data.pages.some((page) => page.id === id) ||
+    !articleFiles.has(image.file) ||
+    !/\.(jpg|svg)$/.test(image.file) ||
+    !image.caption?.trim()
+  ) {
+    errors.push('Invalid cardio image selection: ' + id);
+    continue;
+  }
+  const original = await sharp('public' + image.file).metadata();
+  if (original.width !== image.width || original.height !== image.height)
+    errors.push('Cardio image dimensions: ' + id);
+  if (image.file.endsWith('.svg') || image.preview) {
+    if (!/^\/assets\/cardio-previews\/[a-f0-9]{64}\.png$/.test(image.preview)) {
+      errors.push('Missing diagram preview: ' + id);
+      continue;
+    }
+    const bytes = await fs.readFile('public' + image.preview);
+    const meta = await sharp(bytes).metadata();
+    if (
+      !image.preview.endsWith(sha256(bytes) + '.png') ||
+      meta.format !== 'png' ||
+      meta.width !== image.previewWidth ||
+      meta.height !== image.previewHeight ||
+      meta.width * image.height !== meta.height * image.width
+    )
+      errors.push('Invalid diagram preview: ' + id);
+  }
 }
 const suppliedSources = new Map();
 try {

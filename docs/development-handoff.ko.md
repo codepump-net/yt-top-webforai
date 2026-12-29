@@ -1,6 +1,6 @@
 # 영통탑내과 정적 홈페이지 개발·운영 인수 문서
 
-> 2026-11-16 현행 안내: [문서 색인](README.md), [현재 아키텍처](architecture/system.ko.md), [개발·검사](development/testing.ko.md), [운영 런북](operations/runbook.ko.md), [기능별 명세](features/README.md)를 먼저 읽는다. 아래는 여러 시점의 인수·작업 기록을 보존한 문서다. 45개 경로·과거 도메인·`PUBLICATION_MODE` 선택 등 당시 설명을 현재 설정으로 사용하지 않는다. 현재 원장 135개·색인 후보 132개이며 main은 production 검증을 수행한다. 실제 배포 상태는 해당 실행의 증거로 확인한다.
+> 2026-12-30 현행 안내: [문서 색인](README.md), [현재 아키텍처](architecture/system.ko.md), [개발·검사](development/testing.ko.md), [운영 런북](operations/runbook.ko.md), [기능별 명세](features/README.md)를 먼저 읽는다. 아래는 여러 시점의 인수·작업 기록을 보존한 문서다. 45개 경로·과거 도메인·`PUBLICATION_MODE` 선택 등 당시 설명을 현재 설정으로 사용하지 않는다. 현재 경로와 색인 후보 수는 [구현 인벤토리](architecture/inventory.json)를 참고한다. main은 production 검증을 수행한다. 실제 배포 상태는 해당 실행의 증거로 확인한다.
 
 작성일: 2026-09-11. 실제 구현의 기준 문서입니다. 사전 개발 계획과 다른 점은 이 문서와 코드가 우선합니다. 공개 콘텐츠는 [환자용 기준](patient-content-policy.ko.md)과 [전수 정리 결과](client-requests/content-audit-2026-09-11/README.md)를 따릅니다. 사이트는 기존 `yttop.co.kr`과 함께 운영하는 병원 홈페이지입니다.
 

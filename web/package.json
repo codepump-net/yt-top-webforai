@@ -19,6 +19,7 @@
     "test": "vitest run",
     "audit:static": "node scripts/audit.mjs",
     "audit:discovery": "node scripts/discovery-audit.mjs",
+    "audit:seo": "node scripts/seo-review.mjs",
     "test:e2e": "playwright test",
     "test:performance": "node scripts/performance.mjs",
     "serve": "node scripts/serve.mjs",
@@ -43,6 +44,7 @@
     "@types/react-dom": "^19.0.0",
     "cheerio": "^1.1.0",
     "chrome-launcher": "1.2.1",
+    "domutils": "file:tools/cheerio-domutils",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.5",
     "lighthouse": "13.4.1",
@@ -56,6 +58,11 @@
   "overrides": {
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
-    }
+    },
+    "cheerio": {
+      "css-what": "8.1.0",
+      "parse5": "8.1.1"
+    },
+    "domutils": "$domutils"
   }
 }

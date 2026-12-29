@@ -1,0 +1,230 @@
+{
+  "cardio-arrhythmia": {
+    "file": "/assets/cardio/d3d61cb054435845a5f447aa5a54d25b917269323d185b8a5074e8bdbb559642.svg",
+    "width": 510,
+    "height": 555,
+    "caption": "동방결절과 심실로 이어지는 심장의 전도계",
+    "previewWidth": 1020,
+    "previewHeight": 1110,
+    "preview": "/assets/cardio-previews/a5a701855c1bb535725fddbde1751ffe3185019df42181cd11f8b95fcce2eda4.png"
+  },
+  "cardio-atrial-fibrillation": {
+    "file": "/assets/cardio/111184e62b2bab5b6ea1c18a1440d513aeb22a63f2fa27588f2884865f206c55.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "심방세동 때 심실에 전달되는 불규칙한 신호"
+  },
+  "cardio-atrial-flutter": {
+    "file": "/assets/cardio/4a1e93efd5f7ce43961f33472f5c79807598eb57799f71f1e200bb750f983e26.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "심방조동에서 우심방의 큰 회로를 따라 도는 신호"
+  },
+  "cardio-premature-atrial-contractions": {
+    "file": "/assets/cardio/91b04b7b60cc47101694ad9189214d98b68a38012dab5da1149ef9da4e2b4882.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "심방조기수축으로 예정보다 먼저 도착하는 신호"
+  },
+  "cardio-premature-ventricular-contractions": {
+    "file": "/assets/cardio/5249ea61cf14625d6474bdb52b72fb8ef55366d9d4a6039f65060203ee642273.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "심실조기수축에서 심실이 먼저 박동하는 모습"
+  },
+  "cardio-supraventricular-tachycardia": {
+    "file": "/assets/cardio/e8ee9d2746e0a93e0263e79893042ad305bca3f90d5ad02c6550f0a5e1c84ef6.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "방실결절 부근에서 신호가 도는 발작성 상심실성 빈맥"
+  },
+  "cardio-atrial-tachycardia": {
+    "file": "/assets/cardio/e724c35ba3b12a1f2313eb26529661ca87c3b08600275f7d35fb561c83947121.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "심방빈맥에서 한 곳에서 반복되는 빠른 신호"
+  },
+  "cardio-wpw-syndrome": {
+    "file": "/assets/cardio/cbd7978ae62cb5699c14568b9e25a3ffdb31e9270e8e96c18b049cbfc17c681a.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "WPW 증후군의 부전도로와 방실회귀빈맥"
+  },
+  "cardio-ventricular-tachycardia": {
+    "file": "/assets/cardio/6e93571fe33df187a25ff0540312ea01d682bb7b7e00ab82a480b0721011c077.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "심실빈맥에서 흉터 주변을 도는 전기 신호"
+  },
+  "cardio-sudden-cardiac-death-arrhythmias": {
+    "file": "/assets/cardio/b5b3d4960f3fb800d0695d5cf52f5632080a406d6610faf0817660fb8ecae80a.svg",
+    "width": 1200,
+    "height": 676,
+    "caption": "심실세동과 제세동 후 혈액순환 회복 과정의 예",
+    "previewWidth": 1200,
+    "previewHeight": 676,
+    "preview": "/assets/cardio-previews/2d0c0f7714412bc9625308093762702f7e3b24f014b8a9bf111af1700b0fe9c4.png"
+  },
+  "cardio-ventricular-fibrillation": {
+    "file": "/assets/cardio/fa07f697192d79d434bcc0ad683484626809cda7b75f034b1ddcefa2fee02e7e.svg",
+    "width": 1200,
+    "height": 676,
+    "caption": "심실세동에서 전기 신호가 여러 방향으로 갈라지는 과정",
+    "previewWidth": 1200,
+    "previewHeight": 676,
+    "preview": "/assets/cardio-previews/01955f09ef0467ebae509d136f409c21c7e1a4880148c8fdbebde9a042c743e9.png"
+  },
+  "cardio-long-qt-syndrome": {
+    "file": "/assets/cardio/597f41e4a0d85fd33f65e71ca60bd6046dffb4bd0aadddd8ebc25ec52e1b25a4.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "긴 QT 증후군에서 심근 세포의 회복과 심전도의 관계"
+  },
+  "cardio-short-qt-syndrome": {
+    "file": "/assets/cardio/16f89bc40dfa740f49e6d37d6aa4806b19dbb072b0cc19e8ac6a4ec1aa0ffb76.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "짧은 QT 증후군에서 심근의 회복과 전기 신호의 관계"
+  },
+  "cardio-brugada-syndrome": {
+    "file": "/assets/cardio/1109f2c547aa63e18988e02a292f2f5f57c961278d50a6fd373fe39ac9d50c9d.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "브루가다 증후군과 우심실 유출로의 전기 신호"
+  },
+  "cardio-catecholaminergic-polymorphic-ventricular-tachycardia": {
+    "file": "/assets/cardio/4421950cd6bdcc5f003acc6c399dab90316507b554190d11af6309c4622d7601.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "운동 자극에 따른 칼슘 조절과 CPVT의 발생 기전"
+  },
+  "cardio-early-repolarization-syndrome": {
+    "file": "/assets/cardio/99712e08ec9db489dc5a59f965552071399cce2b5b54708049498d0e4e0bba29.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "조기 재분극에서 심실 근육의 회복과 J파의 관계"
+  },
+  "cardio-bradyarrhythmia": {
+    "file": "/assets/cardio/7affc71f91ec2e3fdc4450317cb9e0f9baa2f990e44d23107a9e0816258ca815.svg",
+    "width": 1440,
+    "height": 617,
+    "caption": "운동 강도에 따른 심박수 변화의 두 가지 예",
+    "previewWidth": 1440,
+    "previewHeight": 617,
+    "preview": "/assets/cardio-previews/9ad2cd8a21bc3a498c23bf5589f8da75488d12dd319abe1388114b41083f8e3c.png"
+  },
+  "cardio-sinus-bradycardia": {
+    "file": "/assets/cardio/8184752a3fec4b71ff3d606f8c1fde7c2b955370230db0c4944336ea5643be63.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "동성서맥과 정상 동리듬의 박동 간격 비교"
+  },
+  "cardio-first-degree-av-block": {
+    "file": "/assets/cardio/8ff5a883784a2934af3a60d441e5e4f28f94442193cd6a9a5fb81b9deaff4f1a.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "1도 방실차단과 정상 전도의 PR 간격 비교"
+  },
+  "cardio-second-degree-av-block": {
+    "file": "/assets/cardio/ee3a29087fd36bebb8605ade220a55a50efcd4f0b8013605807b2dde880d786f.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "2도 방실차단에서 심방 신호와 심실 박동의 관계"
+  },
+  "cardio-secondary-bradycardia": {
+    "file": "/assets/cardio/9cb3bad6b190634d4231df7a2668fe8bc6952544d1939f81983a1ba5512469fe.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "서맥의 원인에 따라 달라지는 심방 신호와 심실 박동"
+  },
+  "cardio-sinus-node-dysfunction": {
+    "file": "/assets/cardio/4b68d8c061b35e86f27adbe8a3ab3c70912684eb0729edfe3705cbe6fdde2a92.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "동기능부전과 동방결절의 전기 신호"
+  },
+  "cardio-atrial-fibrillation-slow-ventricular-response": {
+    "file": "/assets/cardio/9dd4303f75d2d916bc7a892196e58ef2717c0deeec20963e68dcdac4ce9b1d07.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "심방세동에서 심실 반응이 느려지는 과정"
+  },
+  "cardio-two-to-one-av-block": {
+    "file": "/assets/cardio/2f00f26c4c803b45b3235375d832bef4bb3569264149b9de589f2387b2e6d0e4.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "2대1 방실차단에서 심실로 전달되는 신호"
+  },
+  "cardio-mobitz-type-ii-av-block": {
+    "file": "/assets/cardio/52b74c9568832fa283ca098293a2f3cc598a9b12ac4eded216682b669b5ac56e.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "모비츠 Ⅱ형 방실차단에서 신호가 전달되다가 끊기는 과정"
+  },
+  "cardio-high-grade-av-block": {
+    "file": "/assets/cardio/cedf3b51b46ea5ab224d8e0b9a86edbc6dcf90624470cb6d2024b49c3d4f0fd3.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "고도 방실차단에서 연속으로 차단되는 심방 신호"
+  },
+  "cardio-complete-av-block": {
+    "file": "/assets/cardio/f308da90b056563c0f96f00c444bebc284efd8fdf737d5909bb947d12f4feb0f.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": "완전 방실차단에서 따로 뛰는 심방과 심실"
+  },
+  "cardio-arrhythmia-tests": {
+    "file": "/assets/cardio/4fe6db61225435d6c2c3c7d7e49cc7d756f2f645b5e1100191a3b23bb021a1bc.svg",
+    "width": 1200,
+    "height": 676,
+    "caption": "심전도에서 QT 간격과 RR 간격을 재는 위치",
+    "previewWidth": 1200,
+    "previewHeight": 676,
+    "preview": "/assets/cardio-previews/6823df0dab883066363d6d30c6930472d37d3ccbaa384de31199f3813bb33c52.png"
+  },
+  "cardio-cardiomyopathy": {
+    "file": "/assets/cardio/12ee01cb6b0f7dd0b27953e5106277f6da5807ea3cebfa7f8d351340d818f600.svg",
+    "width": 220,
+    "height": 228,
+    "caption": "심근병증의 네 가지 유형 중 좌심실이 늘어난 확장성 심근병증의 예",
+    "previewWidth": 660,
+    "previewHeight": 684,
+    "preview": "/assets/cardio-previews/f18ab28ed51ab9efb800742374b24a3855ff9e88087bf5acbefc3578288d09bb.png"
+  },
+  "cardio-dilated-cardiomyopathy": {
+    "file": "/assets/cardio/9f1f0cdc559feb2dd635112d9360fbc1525b776a3ad1460d194dcf8ad6bf0f38.svg",
+    "width": 1203,
+    "height": 672,
+    "caption": "확장성 심근병증에서 수축 전후 좌심실의 크기 변화",
+    "previewWidth": 1203,
+    "previewHeight": 672,
+    "preview": "/assets/cardio-previews/138811d9e4a239c6bdfe1606a6f7349fb704743f763aa2469b3e61b890d508b4.png"
+  },
+  "cardio-hypertrophic-cardiomyopathy": {
+    "file": "/assets/cardio/4e82809c6667f697c3ce4aecc66bd472342a567f3411e95e866050bc80a5cf89.svg",
+    "width": 220,
+    "height": 228,
+    "caption": "비후성 심근병증에서 두꺼워진 심장 근육",
+    "previewWidth": 660,
+    "previewHeight": 684,
+    "preview": "/assets/cardio-previews/de9a5a4f3aa33e0cb067d2793542619fe1b3fbe4a9fbddf89fc9a341d2d44144.png"
+  },
+  "cardio-restrictive-cardiomyopathy": {
+    "file": "/assets/cardio/de6a5759eff8175167c7bb1d9631d6b2d55d7f73d9218c0abc367b7bdd7c5392.svg",
+    "width": 220,
+    "height": 228,
+    "caption": "제한성 심근병증에서 혈액이 심실로 들어가는 모습",
+    "previewWidth": 660,
+    "previewHeight": 684,
+    "preview": "/assets/cardio-previews/a32a365818083f015b414ca182c4249d3443553f83c53e721b5d43739be457c6.png"
+  },
+  "cardio-arrhythmogenic-cardiomyopathy": {
+    "file": "/assets/cardio/035e972cf179b37aa0f830372739a168d3c1310cc3f41dd55862c607d5c5721f.svg",
+    "width": 1240,
+    "height": 608,
+    "caption": "부정맥유발성 심근병증에서 흉터 주변을 도는 전기 신호",
+    "previewWidth": 1240,
+    "previewHeight": 608,
+    "preview": "/assets/cardio-previews/89856025dd2bb9161bd21c067f138b158a734dab082e9289c0b4748d8c40dd73.png"
+  }
+}

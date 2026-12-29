@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import { load } from 'cheerio';
 import { sha256 } from './content-contract.mjs';
+import { checkVideoRange, exportedVideoPaths, videoListMatches } from './video-range.mjs';
 const expectedSha = process.env.EXPECTED_SHA ?? process.env.GITHUB_SHA;
 const expectedMode = process.env.EXPECTED_MODE;
 // The expected manifest comes from this run's CI evidence artifact, outside the deployed web root.
@@ -34,6 +35,8 @@ for (let start = 0; start < manifest.routes.length; start += 4) {
         throw new Error(`${route.path}: canonical mismatch`);
       if (sha256(html) !== route.sha256)
         throw new Error(`${route.path}: deployed HTML differs from manifest`);
+      if (!videoListMatches(route.videoPaths, exportedVideoPaths(html, manifest.basePath)))
+        throw new Error(`${route.path}: video sources differ from manifest`);
       if (!route.indexable && !$('meta[name=robots]').attr('content')?.includes('noindex'))
         throw new Error(`${route.path}: noindex missing`);
       const robots =
@@ -52,6 +55,27 @@ for (let start = 0; start < manifest.routes.length; start += 4) {
   );
   for (const r of checked)
     r.status === 'fulfilled' ? results.push(r.value) : failures.push(String(r.reason));
+}
+// Verify every occurrence above, but request each file only once across all pages.
+const paths = [...new Set(manifest.routes.flatMap((route) => route.videoPaths ?? []))];
+const videos = [];
+for (let start = 0; start < paths.length; start += 4) {
+  const checks = await Promise.all(
+    paths
+      .slice(start, start + 4)
+      .map((path) =>
+        /^\/assets\/cardio\/[\w.-]+\.(?:mp4|webm)$/.test(path)
+          ? checkVideoRange(site + path.slice(1), manifest.videos?.[path])
+          : { url: path, ok: false, error: 'Unexpected video location' },
+      ),
+  );
+  for (const check of checks) {
+    videos.push(check);
+    if (!check.ok)
+      failures.push(
+        `${check.url}: video range check failed (${check.error ?? 'HTTP ' + check.status})`,
+      );
+  }
 }
 const missing = await fetch(site + 'verification-nonexistent-path/', {
   signal: AbortSignal.timeout(30_000),
@@ -95,6 +119,7 @@ await fs.writeFile(
       commit: manifest.commit,
       mode: manifest.mode,
       results,
+      videos,
       failures,
       sitemapUrls,
       robots: { status: robotsResponse.status, text: robotsText },
@@ -108,5 +133,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `Live verification passed: ${results.length} pages, real 404, commit ${manifest.commit}.`,
+  `Live verification passed: ${results.length} pages, ${videos.length} videos, real 404, commit ${manifest.commit}.`,
 );

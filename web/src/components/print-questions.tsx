@@ -13,7 +13,9 @@ export function PrintQuestions() {
     };
     const expand = () => {
       document
-        .querySelectorAll<HTMLDetailsElement>('.qa-list details, .article-clinic')
+        .querySelectorAll<HTMLDetailsElement>(
+          '.qa-list details, .article-clinic, .rhythm-body details',
+        )
         .forEach((element) => {
           if (!original.has(element)) original.set(element, element.open);
           element.open = true;

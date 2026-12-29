@@ -1,7 +1,13 @@
 import { articleFragment } from './article-fragment.mjs';
 import aliases from '../../../content/search-aliases.json' with { type: 'json' };
 import notices from '../../../content/notices.json' with { type: 'json' };
-import { directoryTerms, discoverable, guideRole, sectionId } from './information-architecture.mjs';
+import {
+  arrhythmiaSearchTerms,
+  directoryTerms,
+  discoverable,
+  guideRole,
+  sectionId,
+} from './information-architecture.mjs';
 
 const categories = {
   symptoms: '증상',
@@ -34,6 +40,7 @@ export function searchItems(pages, href = (path) => path) {
     description: page.description,
     category: searchCategory(page),
     aliases: [...directoryTerms(page.id), ...(aliases[page.id] ?? [])].join(' '),
+    exactTerms: arrhythmiaSearchTerms(page.id),
     guideRole: guideRole(page.id),
     url: href(page.path),
     headings: [...page.blocks.map((b) => b.heading), ...page.questions.map((q) => q.question)].join(

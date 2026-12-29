@@ -1,14 +1,20 @@
-// Read-only analysis of the final export and the locally retained comparison samples.
-// Run from web/: node scripts/seo-review.mjs. Reports are not part of the deployed site.
+// npm run audit:seo [-- --compare] after a build. Historical comparisons are optional.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { gzipSync } from 'node:zlib';
 import { loadContent } from './data.mjs';
 import { sha256 } from './content-contract.mjs';
-const folder = process.argv[2] ?? '../docs/client-requests/seo-aeo-geo-review-2026-09-11';
-if (!path.resolve(folder).startsWith(path.resolve('../docs') + path.sep))
-  throw new Error('Audit reports must stay in docs');
+import { renderedMetrics } from './seo-page-metrics.mjs';
+const args = process.argv.slice(2);
+const compare = args.includes('--compare');
+const folder = args.find((arg) => !arg.startsWith('--')) ?? 'reports/seo-review';
+if (
+  ![path.resolve('reports'), path.resolve('../docs')].some((root) =>
+    path.resolve(folder).startsWith(root + path.sep),
+  )
+)
+  throw new Error('Audit reports must stay in reports or docs');
 await fs.mkdir(folder, { recursive: true });
 const read = async (file) => JSON.parse(await fs.readFile(file, 'utf8'));
 const data = await loadContent();
@@ -32,12 +38,12 @@ for (const route of manifest.routes) {
     .toArray()
     .flatMap((el) => flatten(JSON.parse($(el).text())));
   const clinics = graph.filter((n) => hasType(n, 'MedicalClinic'));
-  const answers = page.questions.map((q) => q.answer);
-  const blocks = new Set(page.blocks.map((b) => b.text));
-  const externalSources = page.sources.filter((s) => new URL(s.url).hostname !== 'yttop.co.kr');
-  const contentOnly = $('.main-article').clone();
-  contentOnly.find('.provenance').remove();
-  const bodyText = contentOnly.text().replace(/\s+/g, ' ').trim();
+  const { sourceLinkUrls, ...rendered } = renderedMetrics($);
+  const sources = new Set([...page.sources.map((s) => s.url), ...sourceLinkUrls]);
+  const externalSources = [...sources].filter((url) => {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return host !== 'yttop.co.kr' && host !== 'yttop.kr';
+  });
   const contentLinks = $('main a[href]')
     .toArray()
     .map((a) => $(a).attr('href'));
@@ -63,18 +69,11 @@ for (const route of manifest.routes) {
     h2Count: $('main h2').length,
     htmlBytes: Buffer.byteLength(raw),
     htmlGzipBytes: gzipSync(raw).length,
-    mainTextChars: $('main').text().replace(/\s+/g, ' ').trim().length,
-    ownArticleTextCharsExcludingSources: bodyText.length,
-    authoredIntroAndBlocksChars: [page.intro, ...page.blocks.map((b) => b.text)].join(' ').length,
-    questionCount: answers.length,
-    answersRepeatingBody: answers.filter((a) => blocks.has(a)).length,
-    sourceLinkedBlocks: page.blocks.filter((b) => b.sourceIds?.length).length,
-    sourceLinkedQuestions: page.questions.filter((q) => q.sourceIds?.length).length,
-    comparisonTables: $('main table.answer-table').length,
-    contextualLinks: $('main .context-links a').length,
-    sourceCount: page.sources.length,
+    ...rendered,
+    declaredSourceCount: page.sources.length,
+    sourceCount: sources.size,
     externalSourceCount: externalSources.length,
-    externalSourceUrls: externalSources.map((s) => s.url),
+    externalSourceUrls: externalSources,
     clinicIds: clinics.map((n) => n['@id']),
     clinicSchemaKeys: Object.keys(clinics[0] ?? {}),
     schemaTypes: [...new Set(graph.flatMap((n) => n['@type'] ?? []))],
@@ -104,8 +103,15 @@ for (const p of data.pages)
   for (const q of p.questions)
     questionCounts.set(q.question, (questionCounts.get(q.question) ?? 0) + 1);
 const baselines = [];
-for (const name of ['2026-09-11-thegungang365', '2026-09-11-olympicpark365']) {
-  const samples = (await read(`../research/${name}/evidence/audit.json`)).filter((p) => p.raw);
+const missingBaselines = [];
+for (const name of compare ? ['2026-09-11-thegungang365', '2026-09-11-olympicpark365'] : []) {
+  const evidence = await read(`../research/${name}/evidence/audit.json`).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+    missingBaselines.push(name);
+    return null;
+  });
+  if (evidence === null) continue;
+  const samples = evidence.filter((p) => p.raw);
   const flattened = samples.flatMap((p) => flatten(p.raw.jsonld));
   const home = samples.find((p) => new URL(p.url).pathname === '/');
   const meta = (p, key) => p.raw.meta.find((m) => m.name === key)?.content;
@@ -163,6 +169,14 @@ const summary = {
     .map((r) => r.path),
   questionPages: rows.filter((r) => r.questionCount).length,
   questionCount: rows.reduce((s, r) => s + r.questionCount, 0),
+  questionHeadingCount: rows.reduce((s, r) => s + r.questionHeadingCount, 0),
+  faqCount: rows.reduce((s, r) => s + r.faqCount, 0),
+  inlineCitationCount: rows.reduce((s, r) => s + r.inlineCitationCount, 0),
+  footerSourceLinkCount: rows.reduce((s, r) => s + r.footerSourceLinkCount, 0),
+  referenceLinkCount: rows.reduce((s, r) => s + r.referenceLinkCount, 0),
+  supportingSourceLinkCount: rows.reduce((s, r) => s + r.supportingSourceLinkCount, 0),
+  mediaSourceLinkCount: rows.reduce((s, r) => s + r.mediaSourceLinkCount, 0),
+  sourceLinkCount: rows.reduce((s, r) => s + r.sourceLinkCount, 0),
   answersRepeatingBody: rows.reduce((s, r) => s + r.answersRepeatingBody, 0),
   sourceLinkedBlocks: rows.reduce((s, r) => s + r.sourceLinkedBlocks, 0),
   sourceLinkedQuestions: rows.reduce((s, r) => s + r.sourceLinkedQuestions, 0),
@@ -182,14 +196,20 @@ const summary = {
   reviewRecords: data.reviews.length,
   operationReviewPresent: !!data.clinic.operationsReview,
   activeSitemapUrls: ((await fs.readFile('out/sitemap.xml', 'utf8')).match(/<loc>/g) ?? []).length,
-  plannedSitemapUrls: (
-    (await fs.readFile('reports/planned-sitemap.xml', 'utf8')).match(/<loc>/g) ?? []
-  ).length,
+  plannedSitemapUrls:
+    manifest.mode === 'review'
+      ? ((await fs.readFile('reports/planned-sitemap.xml', 'utf8')).match(/<loc>/g) ?? []).length
+      : null,
   home: { htmlBytes: home.htmlBytes, htmlGzipBytes: home.htmlGzipBytes, images: home.imageCount },
   baselines,
+  comparisonRequested: compare,
+  missingBaselines,
   caveats: [
     'Counts describe implementation, not rankings or citation rates.',
-    'Historical external sample sizes differ from the 45-route full local audit.',
+    'Question count combines question headings and rendered FAQ items. Repeated questions are checked within FAQs.',
+    'Table counts include all tables in main. An inline citation is a linked superscript in an article section.',
+    'Source links combine footer, cited references and supporting links. Media credits are separate. URLs are deduplicated per page before summing.',
+    'Source counts combine declared and rendered sources. External sources exclude the clinic and guide sites. Unmarked links are included in bodyExternalLinks only.',
     'HTML bytes are uncompressed document bytes, not total page load or clinical content quality.',
     'Duplicate answers are an editorial completeness signal, not an automatic search penalty.',
   ],
@@ -206,6 +226,18 @@ const fields = [
   'htmlBytes',
   'authoredIntroAndBlocksChars',
   'questionCount',
+  'questionHeadingCount',
+  'faqCount',
+  'comparisonTables',
+  'sourceLinkedBlocks',
+  'inlineCitationCount',
+  'footerSourceLinkCount',
+  'referenceLinkCount',
+  'supportingSourceLinkCount',
+  'mediaSourceLinkCount',
+  'sourceLinkCount',
+  'declaredSourceCount',
+  'sourceCount',
   'answersRepeatingBody',
   'externalSourceCount',
   'hasSchemaAuthor',

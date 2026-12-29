@@ -10,9 +10,9 @@
 
 | 구분 | 위치 |
 |---|---|
-| 원장 | `pages.json`, `encyclopedia-categories.json`, `search-aliases.json` |
+| 원장 | `pages.json`, `encyclopedia-categories.json`, `search-aliases.json`, `arrhythmia.json`, `cardiomyopathy.json` |
 | 분류 | `information-architecture.mjs`의 `hubGroups`, `directoryTerms`, `guideRole` |
-| 화면 | `content.tsx`의 `HubDirectory`, `Cards`; `search.tsx` |
+| 화면 | `content.tsx`의 `HubDirectory`, `Cards`와 `search.tsx`, `arrhythmia.tsx`, `cardiomyopathy.tsx` |
 | 목록 의미 | `structured-data.mjs`의 `childPages` |
 
 ## 완료 조건
@@ -25,7 +25,7 @@
 
 ## 상태·작업 예시·검증
 
-심장·혈관 증상 20편과 질환 20편이 있으나 모든 분류의 원고가 완비된 것은 아니다. 과거 원고 공급 계획의 수치를 현재 콘텐츠 수로 사용하지 않는다.
+부정맥(`/diseases/cardio/arrhythmia/`)과 심근병증(`/diseases/cardio/cardiomyopathy/`)은 `disease-hub` 템플릿을 쓰며 [경로표](../product/route-catalog.csv)에서 F03에 속한다. 심장·혈관 증상 20편과 질환 설명 48편이 있고 부정맥 검사 안내는 별도다. 과거 원고 공급 계획의 수치를 현재 콘텐츠 수로 사용하지 않는다.
 
 작업 예시: 기존 원고 한 편을 관련 분야에 추가 연결 → 잘못된 중복·사례 포함 여부 확인 → 검색 별칭·역할 라벨·JSON-LD 확인. 새 의료 원고가 필요하면 F04의 근거·공개 조건을 적용한다.
 

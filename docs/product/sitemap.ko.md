@@ -1,12 +1,12 @@
 # 사이트맵과 정보구조
 
-기준일: 2026-11-16. 실제 경로 원장은 `content/pages.json`, 목적 원장은 `content/page-intents.json`이다. 이 문서는 분류를 설명하며 새 공개 페이지를 추가하지 않는다.
+경로 기준일은 2026-12-30이다. 실제 경로 원장은 `content/pages.json`, 목적 원장은 `content/page-intents.json`이다. 이 문서는 분류를 설명하며 새 공개 페이지를 추가하지 않는다.
 
 ## 1. 세 종류의 사이트맵
 
 | 종류 | 독자·목적 | 구현·저장 위치 |
 |---|---|---|
-| 설계 사이트맵 | 개발자가 사용자 여정과 기능 책임을 이해 | 이 문서와 [136개 전체 경로표](route-catalog.csv) |
+| 설계 사이트맵 | 개발자가 사용자 여정과 기능 책임을 이해 | 이 문서와 [전체 경로표](route-catalog.csv) |
 | HTML 사이트맵 | 방문자가 안내를 탐색 | `/sitemap/`, `siteMapGroups()` |
 | XML 사이트맵 | 검색엔진에 색인 대상 후보를 알림 | production `web/out/sitemap.xml` |
 
@@ -20,9 +20,11 @@
 TOP 건강백과 /
 ├─ 증상백과 /symptoms/
 │  ├─ 심장·혈관 증상 /symptoms/cardio/.../ (20편)
-│  └─ 복통·기침·암 치료 증상 등 관련 기존 안내 연결
+│  └─ 소화기·호흡기·암·내분비·혈액·신장·목·류마티스 증상 (115편)
 ├─ 질환백과 /diseases/
-│  ├─ 심장·혈관 질환 /diseases/cardio/.../ (20편)
+│  ├─ 심장·혈관 질환 /diseases/cardio/.../ (질환 설명 48편, 아래 허브의 질환 설명 포함)
+│  │  ├─ 부정맥 /diseases/cardio/arrhythmia/ (질환 설명 26편, 별도 검사 안내 1편)
+│  │  └─ 심근병증 /diseases/cardio/cardiomyopathy/ (질환 설명 4편)
 │  └─ 소화기·감염·내분비 등 관련 안내 연결
 ├─ 진료분야 /conditions/
 │  ├─ 심장·소화기·호흡기·만성질환

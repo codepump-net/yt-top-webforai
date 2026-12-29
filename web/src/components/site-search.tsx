@@ -53,7 +53,14 @@ export function SiteSearch({
           <a href={sitemapUrl}>전체 페이지 보기</a>
         </p>
       )}
-      <Search items={items} filter categories={categories} idlePrompt sitemapUrl={sitemapUrl} />
+      <Search
+        items={items}
+        indexReady={status === 'ready'}
+        filter
+        categories={categories}
+        idlePrompt
+        sitemapUrl={sitemapUrl}
+      />
     </>
   );
 }

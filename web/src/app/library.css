@@ -871,3 +871,466 @@
 .article-manuscript th {
   background: #edf5f3;
 }
+
+/* Cardiovascular collections and long-form ECG guides */
+.heart-collections,
+.heart-collections strong,
+.heart-collections a,
+.rhythm-links,
+.rhythm-links a,
+.rhythm-body .quick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.heart-collections {
+  padding: 14px 20px;
+  gap: 12px;
+  border: 1px solid #d4e4dc;
+  border-radius: 10px;
+  background: #f3f8f5;
+  margin-bottom: 28px;
+}
+.heart-collections strong {
+  margin-right: 12px;
+  color: #245944;
+}
+.heart-collections a,
+.rhythm-links a,
+.rhythm-body .quick a,
+.medicine-lookup > a {
+  background: white;
+  color: #155444;
+  padding: 9px 14px;
+  border: 1px solid #b1cfc2;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.heart-collections a:hover,
+.rhythm-links a:hover,
+.rhythm-body .quick a:hover,
+.medicine-lookup > a:hover {
+  border-color: #2f7662;
+  background: #e8f4ef;
+}
+.directory-heading .container:has(> .rhythm-diagram) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 0 32px;
+  align-items: center;
+}
+.rhythm-diagram {
+  width: 100%;
+  height: auto;
+  grid-column: 2;
+  grid-row: 2 / span 3;
+}
+.directory-heading .container:has(> .rhythm-diagram) .page-category {
+  justify-self: start;
+}
+.rhythm-links {
+  margin: 16px 0 32px;
+}
+.rhythm-links a:first-child {
+  color: #8b3422;
+  border-color: #e3bdae;
+}
+.search-reset {
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+  padding: 10px 0;
+  font-weight: 650;
+  color: #195d4b;
+  cursor: pointer;
+}
+.article-toc:has(.more-sections) nav {
+  max-height: 65dvh;
+  overflow: auto;
+}
+.article-toc .more-sections summary {
+  line-height: 1.55;
+  color: #195d4b;
+  padding: 10px 6px;
+}
+.article-toc .more-sections a {
+  margin-inline-start: 8px;
+}
+.article-toc a[aria-current='location'] {
+  font-weight: 700;
+  color: #14533f;
+  background: #ddefe6;
+  border-radius: 5px;
+}
+.article-toc details:has([aria-current='location']) summary {
+  color: #14533f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rhythm-term {
+  margin-top: 10px;
+  color: #315e52;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.rhythm-term span {
+  display: inline-block;
+  margin-right: 0.5em;
+  font-weight: 700;
+}
+.rhythm-body {
+  font-size: 18px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+.main-article:has(.cardio-viewer)
+  :is(.article-section, .article-section > h2, .qa-list details, .rhythm-body [id]) {
+  scroll-margin-top: 16px;
+}
+.rhythm-body ol {
+  list-style: decimal;
+  padding-left: 1.6em;
+}
+.rhythm-body ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.rhythm-body li + li {
+  margin-top: 0.4em;
+}
+.rhythm-body .quick {
+  margin-block: 20px;
+}
+.rhythm-body a {
+  color: #126051;
+}
+.rhythm-body a + sup > a {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  margin-inline-start: 4px;
+  line-height: 24px;
+  text-align: center;
+}
+.rhythm-body .lead {
+  font-size: 1.03em;
+}
+.rhythm-body .warn,
+.rhythm-body .note,
+.rhythm-body .tip,
+.rhythm-body .decision,
+.rhythm-body .dxunit,
+.rhythm-body .medicine-lookup,
+.rhythm-body .atlab {
+  margin: 1.3em 0;
+  padding: 18px 22px;
+  background: #f2f7f4;
+  border-radius: 8px;
+}
+.rhythm-body .warn {
+  border-left: 4px solid #b1543e;
+  color: #71301d;
+  background: #fff4ed;
+}
+.rhythm-body .warn strong:first-child,
+.rhythm-body .guide-row strong:first-child {
+  margin-right: 0.4em;
+}
+.rhythm-body .note,
+.rhythm-body .tip,
+.rhythm-body .decision {
+  border-left: 4px solid #77a99b;
+}
+.rhythm-body summary {
+  font-weight: 650;
+  cursor: pointer;
+  color: #165443;
+  padding: 6px 0;
+}
+.rhythm-body .lead > small,
+.rhythm-body .dxflag,
+.rhythm-body .capId,
+.rhythm-body .clipby,
+.rhythm-body .mvtop span,
+.rhythm-body .mv-title small {
+  display: block;
+  font-size: 14px;
+  color: #356554;
+  font-weight: 650;
+}
+.rhythm-body figure {
+  margin: 28px 0;
+  border: 1px solid #d9e4de;
+  padding: clamp(12px, 2.2vw, 24px);
+  border-radius: 10px;
+  background: white;
+  min-width: 0;
+}
+.rhythm-body figure h3:first-child {
+  margin-top: 0;
+}
+.rhythm-body .mvtop,
+.rhythm-body .mv-title,
+.rhythm-body .capId {
+  margin-bottom: 14px;
+  font-weight: 650;
+}
+.rhythm-body figure a.cardio-zoom {
+  display: block;
+  cursor: zoom-in;
+}
+.rhythm-body figure a.cardio-zoom::after {
+  display: block;
+  content: '그림 확대 ↗';
+  text-align: right;
+  font-size: 14px;
+}
+.rhythm-body video {
+  max-height: 65vh;
+  width: 100%;
+  background: #162d33;
+}
+.rhythm-body figcaption,
+.rhythm-body .credit,
+.rhythm-body .ed,
+.rhythm-body .refs-extra,
+.rhythm-body ol.refs,
+.rhythm-body .sources,
+.rhythm-body .sourcecopy {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #3d5550;
+}
+.rhythm-body .refs-extra,
+.rhythm-body .credit,
+.rhythm-body .ed {
+  margin-top: 14px;
+}
+.rhythm-body figcaption small {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.rhythm-body .ytshot {
+  display: none;
+}
+@media (scripting: none), print {
+  .rhythm-body iframe[data-embed] {
+    display: none;
+  }
+}
+.rhythm-body .fit a,
+.rhythm-body .rxpanel a {
+  display: inline-block;
+  margin-right: 1em;
+}
+.rhythm-body .table-wrap {
+  margin: 20px 0;
+}
+.rhythm-body table {
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: normal;
+}
+.rhythm-body table tr > * {
+  min-width: 8em;
+  text-align: left;
+  vertical-align: top;
+}
+.rhythm-body table tr > *:last-child {
+  min-width: 12em;
+}
+.rhythm-body .table-wrap:has(:target) {
+  outline: 2px solid #508675;
+}
+.rhythm-body tr:has(:target),
+.rhythm-body li:target {
+  background: #fff4cf;
+}
+.rhythm-body .meditem small {
+  display: block;
+}
+.rhythm-body dl > div {
+  border-top: 1px solid #dae5df;
+  padding: 18px 0;
+}
+.rhythm-body dt {
+  font-weight: bold;
+}
+.rhythm-body dd {
+  margin: 6px 0;
+}
+.rhythm-body .cardio-switch,
+.medicine-lookup > a {
+  display: inline-block;
+  padding: 9px 14px;
+  margin: 10px 8px 0 0;
+  color: #155444;
+  border: 1px solid #a5c5b8;
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+}
+.rhythm-body .cardio-switch[hidden] {
+  display: none;
+}
+.medicine-lookup label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.medicine-lookup .search-field {
+  background: #fff;
+}
+.medicine-lookup p {
+  font-size: 15px;
+}
+.rhythm-body .atlab {
+  min-inline-size: 0;
+  border: 1px solid #aacabe;
+}
+.atlab legend {
+  font-weight: bold;
+}
+.atlab input {
+  accent-color: #17634e;
+  margin-right: 6px;
+}
+.atlab label {
+  cursor: pointer;
+  display: inline-block;
+  margin: 12px 18px 12px 0;
+}
+.atlab .cblock {
+  display: none;
+}
+#at014-c1:checked ~ .cb1,
+#at014-c2:checked ~ .cb2,
+#at014-c3:checked ~ .cb3 {
+  display: block;
+}
+.atlab .cplot {
+  display: grid;
+  grid-template-columns: 5em repeat(6, 1fr);
+  align-items: center;
+  justify-items: center;
+  background: white;
+  border-radius: 6px;
+  padding: 14px 5px;
+  margin-block: 12px;
+  font-size: 16px;
+}
+.cplot i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #b84e3c;
+}
+.cplot .pass {
+  color: #186452;
+}
+.cplot .v {
+  background: #186452;
+}
+.cardio-viewer {
+  margin: auto;
+}
+.cardio-viewer .image-dialog-bar {
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.cardio-viewer .image-dialog-bar button:last-child {
+  margin-left: auto;
+}
+.cardio-viewer .image-dialog-bar button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.cardio-viewer .image-dialog-scroll {
+  max-height: 60dvh;
+}
+@media (max-width: 700px) {
+  .directory-heading .container:has(> .rhythm-diagram) {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    column-gap: 6px;
+  }
+  .rhythm-diagram {
+    grid-row: 2 / span 2;
+  }
+  .directory-heading .container:has(> .rhythm-diagram) .page-intro {
+    grid-column: 1/-1;
+  }
+  .heart-collections {
+    padding: 12px;
+    gap: 8px;
+  }
+  .heart-collections strong {
+    width: 100%;
+  }
+  .rhythm-links {
+    margin: 12px 0 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rhythm-links a {
+    min-height: 46px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .rhythm-links svg {
+    flex-shrink: 0;
+  }
+  .rhythm-directory .filter-row button {
+    padding-inline: 10px;
+  }
+  .rhythm-body {
+    font-size: 16px;
+  }
+  .rhythm-body .dxunit,
+  .rhythm-body .note,
+  .rhythm-body .warn,
+  .rhythm-body .tip,
+  .rhythm-body .medicine-lookup,
+  .rhythm-body .atlab {
+    padding: 12px;
+  }
+  .rhythm-body table,
+  .rhythm-body figcaption {
+    font-size: 15px;
+  }
+  .cardio-viewer {
+    padding: 10px;
+  }
+  .cardio-viewer .image-dialog-bar button {
+    min-width: 44px;
+    font-size: 14px;
+  }
+}
+@media print {
+  .rhythm-body .cardio-switch,
+  .rhythm-body .quick,
+  .rhythm-body .medicine-lookup,
+  .rhythm-body figure a.cardio-zoom::after,
+  .atlab input,
+  .atlab label {
+    display: none;
+  }
+  .atlab .cblock {
+    display: block;
+  }
+  .rhythm-body .ytshot {
+    display: block;
+  }
+  .rhythm-body details::details-content {
+    content-visibility: visible;
+  }
+}

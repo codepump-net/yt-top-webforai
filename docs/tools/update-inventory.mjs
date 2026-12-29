@@ -29,6 +29,8 @@ const sourceFiles = [
   "web/package.json",
   "web/src/lib/information-architecture.mjs",
   "content/encyclopedia-categories.json",
+  "content/arrhythmia.json",
+  "content/cardiomyopathy.json",
   "docs/features/catalog.json",
   "docs/tools/update-inventory.mjs",
 ];
@@ -86,7 +88,8 @@ function primaryFeature(page) {
     "not-found": "F12",
   };
   if (explicit[page.id]) return explicit[page.id];
-  if (page.template === "article-index") return "F03";
+  if (page.template === "article-index" || page.template === "disease-hub")
+    return "F03";
   if (page.template === "article-detail") return "F04";
   if (page.template.startsWith("physician-")) return "F05";
   if (/^(?:condition|service)-/.test(page.template)) return "F06";

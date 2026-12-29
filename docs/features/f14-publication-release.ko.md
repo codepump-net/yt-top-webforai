@@ -13,7 +13,7 @@
 | 데이터·공개 계약 | `scripts/data.mjs`, `content-contract.mjs`, `public-content-policy.mjs` |
 | 근거 | `reviews.json`, `publication-approval.json`, 원고·병원·자산·목적 원장 |
 | 빌드·감사 | `build.mjs`, `validate.mjs`, `audit.mjs`, `discovery-audit.mjs` |
-| 배포·실제 대조 | `.github/workflows/pages.yml`, `verify-live.mjs` |
+| 배포·실제 대조 | `.github/workflows/pages.yml`, `verify-live.mjs`, `video-range.mjs` |
 
 ## 완료 조건
 
@@ -21,7 +21,7 @@
 - AC02: 승인 범위·내용·공통 사실·renderer digest·유효기간이 어긋나면 production을 거절한다.
 - AC03: `out/`에는 환자용 파일만, 매니페스트·계획 XML·검사 증거는 `reports/`에 둔다.
 - AC04: root/project 두 검사와 최신 main SHA 확인이 배포 전에 수행된다.
-- AC05: 같은 실행 artifact의 매니페스트로 실제 HTML 해시·URL·색인 지시·XML·robots·404를 대조한다.
+- AC05: 같은 실행 artifact의 매니페스트로 실제 HTML 해시·URL·색인 지시·XML·robots·404를 대조한다. 동영상은 페이지별 소스 목록과 파일별 Range 응답의 구간·유형·크기·표본 해시도 확인한다.
 
 ## 상태·작업 예시·검증
 

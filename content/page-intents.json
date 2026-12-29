@@ -402,22 +402,22 @@
   {
     "id": "cardio-atrial-fibrillation",
     "path": "/diseases/cardio/atrial-fibrillation/",
-    "patientNeed": "리듬 관리와 뇌졸중 예방의 목적 차이"
+    "patientNeed": "스마트워치 기록의 의미를 이해하고 뇌졸중 예방과 리듬 관리의 목적을 구분한다."
   },
   {
     "id": "cardio-supraventricular-tachycardia",
     "path": "/diseases/cardio/supraventricular-tachycardia/",
-    "patientNeed": "발작성 빈맥의 기록과 치료 선택 이유"
+    "patientNeed": "갑자기 시작됐다가 멎는 두근거림을 기록하고 치료 선택지를 비교한다."
   },
   {
     "id": "cardio-premature-ventricular-contractions",
     "path": "/diseases/cardio/premature-ventricular-contractions/",
-    "patientNeed": "하루 횟수와 전체 박동 중 비율의 차이"
+    "patientNeed": "홀터검사에서 조기수축의 횟수와 비율, 심장 기능을 함께 보는 이유를 이해한다."
   },
   {
     "id": "cardio-bradyarrhythmia",
     "path": "/diseases/cardio/bradyarrhythmia/",
-    "patientNeed": "느린 맥박과 전도 문제를 평가하는 이유"
+    "patientNeed": "느린 맥박을 관찰해도 되는 경우와 신속히 진료받을 상황을 구분하고 관련 글을 찾는다."
   },
   {
     "id": "cardio-mitral-regurgitation",
@@ -442,7 +442,7 @@
   {
     "id": "cardio-dilated-cardiomyopathy",
     "path": "/diseases/cardio/dilated-cardiomyopathy/",
-    "patientNeed": "심장 크기·수축 기능·가족력을 평가하는 이유"
+    "patientNeed": "좌심실 크기와 박출률을 이해하고 치료·추적·가족검진 질문을 준비한다."
   },
   {
     "id": "cardio-carotid-stenosis",
@@ -1323,5 +1323,145 @@
     "id": "cardio-myocardial-bridge",
     "path": "/diseases/cardio/myocardial-bridge/",
     "patientNeed": "심근교가 우연히 발견된 경우와 흉통을 동반하는 경우의 평가 차이를 이해한다."
+  },
+  {
+    "id": "cardio-arrhythmia-tests",
+    "path": "/diseases/cardio/arrhythmia/tests/",
+    "patientNeed": "두근거림을 기록하는 방법과 홀터·심장초음파·혈액검사의 역할을 알아보고 진료를 준비한다."
+  },
+  {
+    "id": "cardio-atrial-flutter",
+    "path": "/diseases/cardio/atrial-flutter/",
+    "patientNeed": "심방조동이 있어도 맥박이 규칙적으로 느껴질 수 있는 이유를 알아본다."
+  },
+  {
+    "id": "cardio-premature-atrial-contractions",
+    "path": "/diseases/cardio/premature-atrial-contractions/",
+    "patientNeed": "맥이 건너뛰는 듯한 느낌과 심전도에 나타나는 조기수축을 비교한다."
+  },
+  {
+    "id": "cardio-atrial-tachycardia",
+    "path": "/diseases/cardio/atrial-tachycardia/",
+    "patientNeed": "심방 신호가 전달되는 비율에 따른 맥박 변화를 보고 홀터검사 결과를 이해한다."
+  },
+  {
+    "id": "cardio-wpw-syndrome",
+    "path": "/diseases/cardio/wpw-syndrome/",
+    "patientNeed": "검진에서 발견한 조기흥분 소견과 실제 빈맥 발작을 구분한다."
+  },
+  {
+    "id": "cardio-ventricular-tachycardia",
+    "path": "/diseases/cardio/ventricular-tachycardia/",
+    "patientNeed": "심실빈맥 발작이 멎은 뒤에도 어떤 검사를 받는지 알아본다."
+  },
+  {
+    "id": "cardio-sudden-cardiac-death-arrhythmias",
+    "path": "/diseases/cardio/sudden-cardiac-death-arrhythmias/",
+    "patientNeed": "심정지와 관련된 부정맥과 유전성 질환을 비교해 필요한 설명을 찾는다."
+  },
+  {
+    "id": "cardio-ventricular-fibrillation",
+    "path": "/diseases/cardio/ventricular-fibrillation/",
+    "patientNeed": "심실세동의 응급 대처와 소생 후 검사·치료를 구분한다."
+  },
+  {
+    "id": "cardio-long-qt-syndrome",
+    "path": "/diseases/cardio/long-qt-syndrome/",
+    "patientNeed": "QT 연장의 의미와 가족검진의 필요성을 살펴보고 주의할 약 성분을 찾는다."
+  },
+  {
+    "id": "cardio-short-qt-syndrome",
+    "path": "/diseases/cardio/short-qt-syndrome/",
+    "patientNeed": "심전도에서 QT 간격이 짧게 측정됐을 때 추가로 확인할 사항을 알아본다."
+  },
+  {
+    "id": "cardio-brugada-syndrome",
+    "path": "/diseases/cardio/brugada-syndrome/",
+    "patientNeed": "발열 때의 심전도 변화와 실신을 어떻게 평가하는지 알아본다."
+  },
+  {
+    "id": "cardio-catecholaminergic-polymorphic-ventricular-tachycardia",
+    "path": "/diseases/cardio/catecholaminergic-polymorphic-ventricular-tachycardia/",
+    "patientNeed": "운동 중 실신을 겪은 뒤 운동부하검사와 가족검진에 관한 상담을 준비한다."
+  },
+  {
+    "id": "cardio-early-repolarization-syndrome",
+    "path": "/diseases/cardio/early-repolarization-syndrome/",
+    "patientNeed": "심전도의 조기 재분극 소견과 조기 재분극 증후군을 구별한다."
+  },
+  {
+    "id": "cardio-sinus-bradycardia",
+    "path": "/diseases/cardio/sinus-bradycardia/",
+    "patientNeed": "검진에서 맥박이 느리다는 말을 들었을 때 확인할 증상과 상황을 알아본다."
+  },
+  {
+    "id": "cardio-first-degree-av-block",
+    "path": "/diseases/cardio/first-degree-av-block/",
+    "patientNeed": "심전도에서 PR 간격을 측정하는 방법과 추가 평가가 필요한 경우를 알아본다."
+  },
+  {
+    "id": "cardio-second-degree-av-block",
+    "path": "/diseases/cardio/second-degree-av-block/",
+    "patientNeed": "모비츠 I형과 II형의 심전도 파형을 비교한다."
+  },
+  {
+    "id": "cardio-secondary-bradycardia",
+    "path": "/diseases/cardio/secondary-bradycardia/",
+    "patientNeed": "느린 맥박의 원인을 찾기 위해 복용약과 검사 결과에서 확인할 점을 알아본다."
+  },
+  {
+    "id": "cardio-sinus-node-dysfunction",
+    "path": "/diseases/cardio/sinus-node-dysfunction/",
+    "patientNeed": "맥이 느렸다가 빨라지는 일이 반복될 때 어떤 기록을 남길지 확인한다."
+  },
+  {
+    "id": "cardio-atrial-fibrillation-slow-ventricular-response",
+    "path": "/diseases/cardio/atrial-fibrillation-slow-ventricular-response/",
+    "patientNeed": "심방세동에서 맥이 느려질 때 약물과 전도 문제를 구분하고 치료 방법을 알아본다."
+  },
+  {
+    "id": "cardio-two-to-one-av-block",
+    "path": "/diseases/cardio/two-to-one-av-block/",
+    "patientNeed": "2대1 방실차단의 위치와 유형을 구분하는 과정을 이해한다."
+  },
+  {
+    "id": "cardio-mobitz-type-ii-av-block",
+    "path": "/diseases/cardio/mobitz-type-ii-av-block/",
+    "patientNeed": "모비츠 II형과 2대1 방실차단의 차이를 알아본다."
+  },
+  {
+    "id": "cardio-high-grade-av-block",
+    "path": "/diseases/cardio/high-grade-av-block/",
+    "patientNeed": "신호가 연달아 차단돼도 일부는 전달되는 모습을 심전도에서 확인한다."
+  },
+  {
+    "id": "cardio-complete-av-block",
+    "path": "/diseases/cardio/complete-av-block/",
+    "patientNeed": "방실해리와 보충율동의 의미를 이해하고 심박동기 상담을 준비한다."
+  },
+  {
+    "id": "cardio-arrhythmia",
+    "path": "/diseases/cardio/arrhythmia/",
+    "patientNeed": "검사 결과의 진단명이나 증상, 약어로 부정맥 글을 찾아 검사와 진료 준비를 확인한다."
+  },
+  {
+    "id": "cardio-cardiomyopathy",
+    "path": "/diseases/cardio/cardiomyopathy/",
+    "patientNeed": "심근병증 네 유형을 비교하고 질환명이나 검사 결과로 해당 설명을 바로 찾는다."
+  },
+  {
+    "id": "cardio-hypertrophic-cardiomyopathy",
+    "path": "/diseases/cardio/hypertrophic-cardiomyopathy/",
+    "patientNeed": "심장 벽 두께와 유출로 압력차를 살펴보고 운동과 가족검진 상담을 준비한다."
+  },
+  {
+    "id": "cardio-restrictive-cardiomyopathy",
+    "path": "/diseases/cardio/restrictive-cardiomyopathy/",
+    "patientNeed": "박출률과 숨참의 관계를 이해하고 도플러·MRI 설명과 추적 항목을 확인한다."
+  },
+  {
+    "id": "cardio-arrhythmogenic-cardiomyopathy",
+    "path": "/diseases/cardio/arrhythmogenic-cardiomyopathy/",
+    "patientNeed": "심전도·홀터·우심실 영상 해설을 보고 운동과 가족검진 질문을 준비한다."
   }
 ]

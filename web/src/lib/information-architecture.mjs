@@ -1,8 +1,27 @@
 // Shared navigation, visible hub lists and JSON-LD use the same editorial grouping.
 import categories from '../../../content/encyclopedia-categories.json' with { type: 'json' };
 import pages from '../../../content/pages.json' with { type: 'json' };
+import arrhythmia from '../../../content/arrhythmia.json' with { type: 'json' };
+import cardiomyopathy from '../../../content/cardiomyopathy.json' with { type: 'json' };
+
+export const cardioCollections = [
+  { id: 'cardio-arrhythmia', title: '부정맥', cards: arrhythmia.cards },
+  { id: 'cardio-cardiomyopathy', title: '심근병증', cards: cardiomyopathy.cards },
+];
+export const cardioParent = (id) =>
+  cardioCollections.find((collection) => collection.cards.some((card) => card.id === id))?.id;
+export const arrhythmiaCard = (id) => arrhythmia.cards.find((card) => card.id === id);
+export function arrhythmiaSearchTerms(id) {
+  const card = arrhythmiaCard(id);
+  return card && [card.number, `${card.number}편`, ...card.term.split(' · ')];
+}
 export const cardiovascularIds = pages
-  .filter((page) => page.path.startsWith('/diseases/cardio/'))
+  .filter(
+    (page) =>
+      page.path.startsWith('/diseases/cardio/') &&
+      page.template === 'article-detail' &&
+      page.id !== 'cardio-arrhythmia-tests',
+  )
   .map((page) => page.id);
 export const discoverable = (page) => !['cases', 'not-found'].includes(page.id);
 const pagesUnder = (path) =>
@@ -175,6 +194,12 @@ export const homeGuideGroups = [
 ];
 /** @type {Record<string, {title: string, ids: string[]}[]>} */
 export const hubGroups = {
+  ...Object.fromEntries(
+    cardioCollections.map(({ id, title, cards }) => [
+      id,
+      [{ title, ids: cards.map((card) => card.id) }],
+    ]),
+  ),
   symptoms: directoryGroups(categories.symptomCategories, symptomMembers),
   diseases: directoryGroups(categories.diseaseCategories, diseaseMembers),
   conditions: [

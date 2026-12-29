@@ -7,13 +7,13 @@ const url = (path: string) => `http://127.0.0.1:3000${manifest.basePath}${path}`
 test('category aliases, actual counts and expanded symptom categories work', async ({ page }) => {
   await page.goto(url('/diseases/'));
   await page.getByLabel('어떤 질환이 궁금하신가요?').fill('심장혈관');
-  await expect(page.locator('.result-card')).toHaveCount(23);
-  await expect(page.locator('.result-count')).toContainText('23개');
-  await page.getByRole('button', { name: '심장·혈관 23개', exact: true }).click();
-  await expect(page.getByRole('button', { name: '심장·혈관 23개', exact: true })).toContainText(
-    '23',
+  await expect(page.locator('.result-card')).toHaveCount(48);
+  await expect(page.locator('.result-count')).toContainText('48개');
+  await page.getByRole('button', { name: '심장·혈관 48개', exact: true }).click();
+  await expect(page.getByRole('button', { name: '심장·혈관 48개', exact: true })).toContainText(
+    '48',
   );
-  await expect(page.locator('.result-count')).toHaveText('심장·혈관 · “심장혈관” 검색 결과 23개');
+  await expect(page.locator('.result-count')).toHaveText('심장·혈관 · “심장혈관” 검색 결과 48개');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.goto(url('/symptoms/'));
   await expect(page.locator('.filter-row button')).toHaveCount(12);

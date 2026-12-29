@@ -1,5 +1,6 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -21,6 +22,7 @@ export async function serve({
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.mp4': 'video/mp4',
+    '.webm': 'video/webm',
     '.pdf': 'application/pdf',
     '.svg': 'image/svg+xml',
     '.xml': 'application/xml; charset=utf-8',
@@ -63,8 +65,33 @@ export async function serve({
         }
         file = path.join(file, 'index.html');
       }
-      const buffer = await fs.readFile(file);
       const contentType = types[path.extname(file)] ?? 'application/octet-stream';
+      if (contentType.startsWith('video/')) {
+        const { size } = stat;
+        const range = req.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+        const partial = req.method === 'GET' && range && (range[1] || range[2]);
+        const headers = { 'Content-Type': contentType, 'Accept-Ranges': 'bytes' };
+        let start = 0;
+        let end = size - 1;
+        if (partial) {
+          start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+          if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+          if (start > end) {
+            res.writeHead(416, { ...headers, 'Content-Range': 'bytes */' + size });
+            res.end();
+            return;
+          }
+          headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size;
+        }
+        res.writeHead(partial ? 206 : 200, { ...headers, 'Content-Length': end - start + 1 });
+        if (req.method === 'HEAD') return res.end();
+        const stream = createReadStream(file, { start, end });
+        res.on('close', () => stream.destroy());
+        stream.on('error', (err) => res.destroy(err));
+        stream.pipe(res);
+        return;
+      }
+      const buffer = await fs.readFile(file);
       const compress =
         /text|json|xml|svg|javascript/.test(contentType) &&
         /gzip/.test(req.headers['accept-encoding'] ?? '');

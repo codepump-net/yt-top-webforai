@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { loadContent } from '../../scripts/data.mjs';
 import {
   hubIds,
+  cardiovascularIds,
   hubGroups,
   sectionId,
   siteMapGroups,
@@ -11,10 +12,10 @@ import { articleGuidance, guidanceLabels } from '../../src/lib/article-guidance.
 import { createStructuredData } from '../../src/lib/structured-data.mjs';
 const data = await loadContent();
 const page = (id) => data.pages.find((p) => p.id === id);
-const diseases = data.pages.filter((p) => p.path.startsWith('/diseases/cardio/'));
+const diseases = data.pages.filter((p) => cardiovascularIds.includes(p.id));
 
-it('provides twenty-three distinct medical disease guides with all sixty manuscript answers and existing URL syntax', () => {
-  expect(diseases).toHaveLength(23);
+it('provides 48 medical guides with the original sixty manuscript answers and existing URL syntax', () => {
+  expect(diseases).toHaveLength(48);
   expect(
     diseases.reduce(
       (n, p) => n + p.questions.filter((q) => q.id?.startsWith('question-')).length,
