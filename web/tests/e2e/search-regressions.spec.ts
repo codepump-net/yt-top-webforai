@@ -163,15 +163,47 @@ test('skip links keep the edited query, filter and expanded results', async ({ p
     await filter.click();
     await expect(filter).toHaveAttribute('aria-pressed', 'true');
     if (path === './search/') await page.getByRole('button', { name: /더 보기 \(/ }).click();
+    // The directories show title matches before the full-text index adds body matches.
+    await expect(page.getByText('본문에서도 검색하고 있습니다.')).toHaveCount(0);
+    await expect(page.getByText(/본문 검색을 불러오지 못했습니다/)).toHaveCount(0);
     const cards = page.locator('.result-card');
-    const count = await cards.count();
+    const urls = () => cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+    const before = await urls();
     await page.locator('.skip-link').focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#main$/);
     await expect(search).toHaveValue('심');
     await expect(filter).toHaveAttribute('aria-pressed', 'true');
-    await expect(cards).toHaveCount(count);
+    await expect.poll(urls).toEqual(before);
   }
+});
+
+test('a skip link keeps a pending directory search active until body matches arrive', async ({
+  page,
+}) => {
+  const gate = Promise.withResolvers<void>();
+  await page.route('**/search-index.json', async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const input = page.locator('#site-query');
+  const pending = page.getByText('본문에서도 검색하고 있습니다.');
+  const match = page.locator('.result-card[href$="/cardio/hypertension/"]');
+  try {
+    await page.goto('./diseases/');
+    await input.fill('이완기혈압은');
+    await expect(pending).toBeVisible();
+    await expect(match).toHaveCount(0);
+    await page.locator('.skip-link').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#main$/);
+    await expect(pending).toBeVisible();
+  } finally {
+    gate.resolve();
+  }
+  await expect(pending).toHaveCount(0);
+  await expect(input).toHaveValue('이완기혈압은');
+  await expect(match).toBeVisible();
 });
 
 test('recovers the locally edited result order without persisting the search term', async ({
